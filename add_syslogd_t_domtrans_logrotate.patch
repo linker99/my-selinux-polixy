@@ -1,0 +1,15 @@
+diff --git a/policy/modules/system/logging.te b/policy/modules/system/logging.te
+index 37a1c06..c524b01 100644
+--- a/policy/modules/system/logging.te
++++ b/policy/modules/system/logging.te
+@@ -696,6 +696,10 @@ optional_policy(`
+ ')
+ 
+ optional_policy(`
++	logrotate_domtrans(syslogd_t)
++')
++
++optional_policy(`
+ 	udev_read_db(syslogd_t)
+ ')
+ 
