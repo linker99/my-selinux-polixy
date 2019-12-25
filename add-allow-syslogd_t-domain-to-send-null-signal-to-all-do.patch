@@ -1,0 +1,28 @@
+From aa8aaac6c35fd2cc53fa35000088773935afbd1f Mon Sep 17 00:00:00 2001
+From: zhangchenfeng <zhangchenfeng1@huawei.com>
+Date: Fri, 6 Sep 2019 11:06:51 +0800
+Subject: [PATCH] Allow syslogd_t domain to send null signal to all domains on
+ system
+
+Allow syslogd_t domain to send null signal to all domains on
+ system
+
+---
+ policy/modules/system/logging.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/logging.te b/policy/modules/system/logging.te
+index 93c5b94..03a4c99 100644
+--- a/policy/modules/system/logging.te
++++ b/policy/modules/system/logging.te
+@@ -568,6 +568,7 @@ dev_read_kmsg(syslogd_t)
+ 
+ domain_read_all_domains_state(syslogd_t)
+ domain_getattr_all_domains(syslogd_t)
++domain_signull_all_domains(syslogd_t)
+ domain_use_interactive_fds(syslogd_t)
+ 
+ files_read_etc_files(syslogd_t)
+-- 
+1.8.3.1
+
