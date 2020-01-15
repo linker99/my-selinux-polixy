@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 45
+Release: 46
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -422,8 +422,8 @@ exit 0
 Summary: SELinux policy documentation
 Requires: selinux-policy = %{version}-%{release}
 
-Provides: selinux-policy-doc
-Obsoletes: selinux-policy-doc
+Provides: selinux-policy-doc = %{version}-%{release}
+Obsoletes: selinux-policy-doc < %{version}-%{release}
 
 %description help
 SELinux policy documentation package
@@ -660,6 +660,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Jan 15 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-46
+- clean code
+
 * Fri Jan 10 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-45
 - update container-selinux.tgz
 
