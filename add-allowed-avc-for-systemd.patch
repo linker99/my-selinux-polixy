@@ -1,0 +1,89 @@
+diff --git a/policy/modules/kernel/kernel.if b/policy/modules/kernel/kernel.if
+index cb9602c..87a28cf 100644
+--- a/policy/modules/kernel/kernel.if
++++ b/policy/modules/kernel/kernel.if
+@@ -4107,4 +4107,13 @@ interface(`kernel_unlabeled_entry_type',`
+ 	allow $1 unlabeled_t:file entrypoint;
+ 	allow $1 unlabeled_t:file { mmap_exec_file_perms ioctl lock };
+ ')
++#####
++##
++####
++interface(`kernel_file_mounton','
++	gen_require(`
++		type sysctl_kernel_t;
++	')
+ 
++	allow $1 sysctl_kernel_t:file mounton;
++')	
+diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
+index 64a34dd..5d7080e 100644
+--- a/policy/modules/system/init.te
++++ b/policy/modules/system/init.te
+@@ -224,6 +224,7 @@ kernel_mounton_systemd_ProtectKernelTunables(init_t)
+ kernel_read_core_if(init_t)
+ kernel_mounton_core_if(init_t)
+ kernel_get_sysvipc_info(init_t)
++kernel_file_mounton(init_t)
+
+ # There is bug in kernel in 4.16 where lot of domains requesting module_request, for now dontauditing
+ kernel_dontaudit_request_load_module(init_t)
+diff --git a/policy/modules/kernel/kernel.if b/policy/modules/kernel/kernel.if
+index 87a28cf..92c9525 100644
+--- a/policy/modules/kernel/kernel.if
++++ b/policy/modules/kernel/kernel.if
+@@ -4107,9 +4107,16 @@ interface(`kernel_unlabeled_entry_type',`
+ 	allow $1 unlabeled_t:file entrypoint;
+ 	allow $1 unlabeled_t:file { mmap_exec_file_perms ioctl lock };
+ ')
+-#####
+-##
+-####
++########################################
++## <summary>
++##     add for systemd mounton 
++## </summary>
++## <param name="domain">
++##     <summary>
++##     The domain for sysctl_kernel_t.
++##     </summary>
++## </param>
++#
+ interface(`kernel_file_mounton','
+ 	gen_require(`
+ 		type sysctl_kernel_t;
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 22ddccf..802056c 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1140,3 +1140,5 @@ optional_policy(`
+ optional_policy(`
+     gpg_exec(systemd_importd_t)
+ ')
++allow init_t systemd_logind_var_lib_t:dir { create mounton read };
++allow init_t systemd_logind_var_run_t:dir mounton;
+diff --git a/1.patch b/1.patch
+index c57689e..e69de29 100644
+--- a/1.patch
++++ b/1.patch
+@@ -1,10 +0,0 @@
+-diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+-index 22ddccf..802056c 100644
+---- a/policy/modules/system/systemd.te
+-+++ b/policy/modules/system/systemd.te
+-@@ -1140,3 +1140,5 @@ optional_policy(`
+- optional_policy(`
+-     gpg_exec(systemd_importd_t)
+- ')
+-+allow init_t systemd_logind_var_lib_t:dir { create mounton read };
+-+allow init_t systemd_logind_var_run_t:dir mounton;
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 802056c..03ab6bd 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1142,3 +1142,5 @@ optional_policy(`
+ ')
+ allow init_t systemd_logind_var_lib_t:dir { create mounton read };
+ allow init_t systemd_logind_var_run_t:dir mounton;
++allow init_t systemd_logind_inhibit_var_run_t:dir mounton;
++allow init_t systemd_logind_sessions_t:dir mounton;
