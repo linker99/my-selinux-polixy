@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 47
+Release: 48
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -49,16 +49,25 @@ Source24: rpm.macros
 # tar czvf container-selinux.tgz container.fc container.if container.te
 Source35: container-selinux.tgz
 
-Patch9000: add_userman_access_run_dir.patch
-Patch9001: add_syslogd_t_domtrans_logrotate.patch
-Patch9002: bugfix-add_syslogd_t_domtrans_logrotate.patch
-Patch9003: Fix-userdom_write_user_tmp_dirs-to-allow-caller-doma.patch
-Patch9004: Fixing-range-for-ephemeral-ports-BZ-1518807.patch
-Patch9005: Fix-userdom_admin_user_template-interface-by-adding-.patch
-Patch9006: Fix-bug-in-userdom_restricted_xwindows_user_template.patch
-Patch9007: add-allow-for-ldconfig-to-map-libsudo_util-so.patch
-Patch9008: add-allow-syslogd_t-domain-to-send-null-signal-to-all-do.patch
-Patch9009: add-allowed-avc-for-systemd.patch
+Patch0: add_userman_access_run_dir.patch
+Patch1: add_syslogd_t_domtrans_logrotate.patch
+Patch2: bugfix-add_syslogd_t_domtrans_logrotate.patch
+Patch3: Fix-userdom_write_user_tmp_dirs-to-allow-caller-doma.patch
+Patch4: Fixing-range-for-ephemeral-ports-BZ-1518807.patch
+Patch5: Fix-userdom_admin_user_template-interface-by-adding-.patch
+Patch6: Fix-bug-in-userdom_restricted_xwindows_user_template.patch
+Patch7: add-allow-for-ldconfig-to-map-libsudo_util-so.patch
+Patch8: add-allow-syslogd_t-domain-to-send-null-signal-to-all-do.patch
+Patch9: add-allowed-avc-for-systemd.patch
+Patch10: add-allow-to-be-access-to-sssd-dir-and-file.patch  
+Patch11: add-allow-to-plymouthd-stream-connect-for-agetty.patch
+Patch12: Allow-local_login-to-be-access-to-var-run-files-and-.patch
+Patch13: access-to-iptables-run-file.patch
+Patch14: add-avc-for-kmod.patch
+Patch15: add-access-to-faillog-file-for-systemd.patch
+Patch16: add-avc-for-systemd-journald.patch
+Patch17: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
+Patch18: add-allowed-avc-for-systemd-1.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -241,10 +250,12 @@ mkdir -p %{buildroot}/%{_libexecdir}/selinux/ \
 %setup -n %{name}-contrib-f9b7466780b5250bf94b5d40764277bc9c5b5f62 -q -b 1
 tar -xf %{SOURCE35}
 contrib_path=`pwd`
-%autosetup -n %{name}-38fa84dc715893cab1cc76aa9c43ba325b153e10 -p1
+%setup -n %{name}-38fa84dc715893cab1cc76aa9c43ba325b153e10 -q
 
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
+
+%autopatch -p1
 
 mkdir selinux_config
 for i in %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9} %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE17} %{SOURCE18} %{SOURCE19} %{SOURCE20}; do
@@ -653,6 +664,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Feb 26 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-48
+- update avc for openEuler
+
 * Sun Jan 19 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-47
 - set selinux to permissive
 
