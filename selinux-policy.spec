@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 49
+Release: 50
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -59,8 +59,6 @@ Patch6: Fix-bug-in-userdom_restricted_xwindows_user_template.patch
 Patch7: add-allow-for-ldconfig-to-map-libsudo_util-so.patch
 Patch8: add-allow-syslogd_t-domain-to-send-null-signal-to-all-do.patch
 Patch9: add-allowed-avc-for-systemd.patch
-Patch10: add-allow-to-be-access-to-sssd-dir-and-file.patch  
-Patch11: add-allow-to-plymouthd-stream-connect-for-agetty.patch
 Patch12: Allow-local_login-to-be-access-to-var-run-files-and-.patch
 Patch13: access-to-iptables-run-file.patch
 Patch14: add-avc-for-kmod.patch
@@ -664,6 +662,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Mar 12 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-50
+- fix upgrade error
+
 * Sat Feb 29 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-49
 - enable selinux
 
