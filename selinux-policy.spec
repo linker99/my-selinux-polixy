@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 50
+Release: 51
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -66,6 +66,7 @@ Patch15: add-access-to-faillog-file-for-systemd.patch
 Patch16: add-avc-for-systemd-journald.patch
 Patch17: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch18: add-allowed-avc-for-systemd-1.patch
+Patch19: add-allow-to-be-access-to-sssd-dir-and-file.patch  
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -662,6 +663,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Mar 17 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-51
+- fix upgrade error
+
 * Thu Mar 12 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-50
 - fix upgrade error
 
