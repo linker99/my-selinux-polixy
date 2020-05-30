@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 52
+Release: 53
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -67,6 +67,7 @@ Patch16: add-avc-for-systemd-journald.patch
 Patch17: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch18: add-allowed-avc-for-systemd-1.patch
 Patch19: add-allow-to-be-access-to-sssd-dir-and-file.patch  
+Patch20: add-allow-passwd-to-write-sssd-var-lib.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -663,6 +664,9 @@ exit 0
 %endif
 
 %changelog
+* Sat May 30 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-53
+- allow passwd to map and write sssd var lib
+
 * Fri Mar 20 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-52
 - use container-selinux.tgz of 2.73, the same version as package container-selinux
 
