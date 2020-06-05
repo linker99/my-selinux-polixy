@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 53
+Release: 54
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -67,7 +67,12 @@ Patch16: add-avc-for-systemd-journald.patch
 Patch17: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch18: add-allowed-avc-for-systemd-1.patch
 Patch19: add-allow-to-be-access-to-sssd-dir-and-file.patch  
-Patch20: add-allow-passwd-to-write-sssd-var-lib.patch
+Patch20: add-allow-shadow-tool-to-access-sssd-var-lib-file-di.patch
+Patch21: add-map-to-zerp-device-at-dev_rw_zero-interface.patch
+Patch22: allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
+Patch23: allow-systemd-to-mount-unlabeled-filesystemd.patch
+Patch24: fix-selinux-label-for-hostname-digest-list.patch
+Patch25: solve-shutdown-permission-denied-caused-by-dracut.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -664,6 +669,13 @@ exit 0
 %endif
 
 %changelog
+* Thu Jun 4 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-54
+- add map to zerp device at dev_rw_zero interface;
+  allow ipmievd to read the process state (/proc/pid) of init;
+  allow systemd to mount unlabeled filesystemd;
+  fix selinux label for hostname digest list;
+  solve shutdown permission denied caused by dracut
+
 * Sat May 30 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-53
 - allow passwd to map and write sssd var lib
 
