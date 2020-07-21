@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 54
+Release: 55
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -73,6 +73,7 @@ Patch22: allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
 Patch23: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch24: fix-selinux-label-for-hostname-digest-list.patch
 Patch25: solve-shutdown-permission-denied-caused-by-dracut.patch
+Patch26: Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -669,6 +670,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Jul 20 2020 steven <steven_ygui@163.com> - 3.14.2-55
+- add patch Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
+
 * Thu Jun 4 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-54
 - add map to zerp device at dev_rw_zero interface;
   allow ipmievd to read the process state (/proc/pid) of init;
