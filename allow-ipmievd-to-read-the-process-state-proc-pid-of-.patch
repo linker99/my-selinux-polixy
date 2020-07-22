@@ -1,6 +1,6 @@
-From d366d95268da066ab3e1655593010856ecead2d6 Mon Sep 17 00:00:00 2001
+From c0112cf106c1a8bc1a1e9497c025185dcb08b398 Mon Sep 17 00:00:00 2001
 From: guoxiaoqi <guoxiaoqi2@huawei.com>
-Date: Thu, 4 Jun 2020 20:22:30 +0800
+Date: Thu, 16 Jul 2020 17:27:24 +0800
 Subject: [PATCH] allow ipmievd to read the process state (/proc/pid) of init
 
 Signed-off-by: guoxiaoqi <guoxiaoqi2@huawei.com>
@@ -9,10 +9,10 @@ Signed-off-by: guoxiaoqi <guoxiaoqi2@huawei.com>
  1 file changed, 2 insertions(+)
 
 diff --git a/policy/modules/contrib/ipmievd.te b/policy/modules/contrib/ipmievd.te
-index d36f842..2c727c3 100644
+index 286165f..ecefff4 100644
 --- a/policy/modules/contrib/ipmievd.te
 +++ b/policy/modules/contrib/ipmievd.te
-@@ -46,6 +46,8 @@ dev_read_sysfs(ipmievd_t)
+@@ -52,6 +52,8 @@ dev_rw_watchdog(ipmievd_t)
  files_read_kernel_modules(ipmievd_t)
  files_map_kernel_modules(ipmievd_t)
  

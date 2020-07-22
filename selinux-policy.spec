@@ -5,9 +5,9 @@
 %define BUILD_TARGETED 1
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
-%define POLICYVER 31
-%define POLICYCOREUTILSVER 2.8
-%define CHECKPOLICYVER 2.8
+%define POLICYVER 32
+%define POLICYCOREUTILSVER 3.0
+%define CHECKPOLICYVER 3.0
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
@@ -16,8 +16,8 @@ Release: 55
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
-Source0: https://github.com/fedora-selinux/selinux-policy/archive/38fa84dc715893cab1cc76aa9c43ba325b153e10/selinux-policy-38fa84d.tar.gz
-Source1: https://github.com/fedora-selinux/selinux-policy-contrib/archive/f9b7466780b5250bf94b5d40764277bc9c5b5f62/selinux-policy-contrib-f9b7466.tar.gz
+Source0: https://github.com/fedora-selinux/selinux-policy/archive/9c84d687e0fef5d8e4e25273bd25f58c28a7c67c/selinux-policy-9c84d68.tar.gz
+Source1: https://github.com/fedora-selinux/selinux-policy-contrib/archive/27225b9de42be65760194536680c9d596f1a1895/selinux-policy-contrib-27225b9.tar.gz
 
 # We obtain Source2~Source24 from https://src.fedoraproject.org/rpms/selinux-policy/tree/master
 Source2: modules-targeted-base.conf
@@ -49,31 +49,20 @@ Source24: rpm.macros
 # tar czvf container-selinux.tgz container.fc container.if container.te
 Source35: container-selinux.tgz
 
-Patch0: add_userman_access_run_dir.patch
-Patch1: add_syslogd_t_domtrans_logrotate.patch
-Patch2: bugfix-add_syslogd_t_domtrans_logrotate.patch
-Patch3: Fix-userdom_write_user_tmp_dirs-to-allow-caller-doma.patch
-Patch4: Fixing-range-for-ephemeral-ports-BZ-1518807.patch
-Patch5: Fix-userdom_admin_user_template-interface-by-adding-.patch
-Patch6: Fix-bug-in-userdom_restricted_xwindows_user_template.patch
-Patch7: add-allow-for-ldconfig-to-map-libsudo_util-so.patch
-Patch8: add-allow-syslogd_t-domain-to-send-null-signal-to-all-do.patch
-Patch9: add-allowed-avc-for-systemd.patch
-Patch12: Allow-local_login-to-be-access-to-var-run-files-and-.patch
-Patch13: access-to-iptables-run-file.patch
-Patch14: add-avc-for-kmod.patch
-Patch15: add-access-to-faillog-file-for-systemd.patch
-Patch16: add-avc-for-systemd-journald.patch
-Patch17: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
-Patch18: add-allowed-avc-for-systemd-1.patch
-Patch19: add-allow-to-be-access-to-sssd-dir-and-file.patch  
-Patch20: add-allow-shadow-tool-to-access-sssd-var-lib-file-di.patch
-Patch21: add-map-to-zerp-device-at-dev_rw_zero-interface.patch
-Patch22: allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
-Patch23: allow-systemd-to-mount-unlabeled-filesystemd.patch
-Patch24: fix-selinux-label-for-hostname-digest-list.patch
-Patch25: solve-shutdown-permission-denied-caused-by-dracut.patch
-Patch26: Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
+Patch0:  Allow-local_login-to-be-access-to-var-run-files-and-.patch
+Patch1:  access-to-iptables-run-file.patch
+Patch2:  add-access-to-faillog-file-for-systemd.patch
+Patch3:  add-allow-to-be-access-to-sssd-dir-and-file.patch
+Patch4:  add-allow-shadow-tool-to-access-sssd-var-lib-file-di.patch
+Patch5:  fix-selinux-label-for-hostname-digest-list.patch
+Patch6:  solve-shutdown-permission-denied-caused-by-dracut.patch
+Patch7:  add-allow-for-ldconfig-to-map-libsudo_util-so.patch
+Patch8:  add-avc-for-kmod.patch
+Patch9:  allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
+Patch10: add-avc-for-systemd-journald.patch
+Patch11: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
+Patch12: add-avc-for-systemd.patch
+Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -84,9 +73,11 @@ Requires: rpm-plugin-selinux
 %description 
 SELinux Base package for SELinux Reference Policy - modular.
 
+%define common_params DISTRO=%{distro} UBAC=n DIRECT_INITRC=n MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024
+
 %define makeCmds() \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024 bare \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024  conf \
+%make_build %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 bare \
+%make_build %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 conf \
 cp -f selinux_config/booleans-%1.conf ./policy/booleans.conf \
 cp -f selinux_config/users-%1 ./policy/users \
 
@@ -99,12 +90,12 @@ if [ %3 == "contrib" ];then \
 fi; \
 
 %define installCmds() \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024 base.pp \
-make validate UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024 modules \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} MLS_CATS=1024 MCS_CATS=1024 install \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} MLS_CATS=1024 MCS_CATS=1024 install-appconfig \
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} MLS_CATS=1024 MCS_CATS=1024 SEMODULE="semodule -p %{buildroot} -X 100 " load \
-%{__mkdir} -p %{buildroot}/%{_sysconfdir}/selinux/%1/logins \
+%make_build %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 base.pp \
+%make_build %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 validate modules \
+make %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 DESTDIR=%{buildroot} install \
+make %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 DESTDIR=%{buildroot} install-appconfig \
+make %common_params UNK_PERMS=%3 NAME=%1 TYPE=%2 DESTDIR=%{buildroot} SEMODULE="%{_sbindir}/semodule -p %{buildroot} -X 100 " load \
+%{__mkdir} -p %{buildroot}%{_sysconfdir}/selinux/%1/logins \
 touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.subs \
 install -m0644 selinux_config/securetty_types-%1 %{buildroot}%{_sysconfdir}/selinux/%1/contexts/securetty_types \
 install -m0644 selinux_config/file_contexts.subs_dist %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files \
@@ -114,8 +105,8 @@ touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.bin \
 touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local \
 touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local.bin \
 cp %{SOURCE23} %{buildroot}%{_sysconfdir}/selinux/%1 \
-rm -f %{buildroot}/%{_usr}/share/selinux/%1/*pp*  \
-/usr/bin/sha512sum %{buildroot}%{_sysconfdir}/selinux/%1/policy/policy.%{POLICYVER} | cut -d' ' -f 1 > %{buildroot}%{_sysconfdir}/selinux/%1/.policy.sha512; \
+rm -f %{buildroot}%{_datadir}/selinux/%1/*pp*  \
+%{_bindir}/sha512sum %{buildroot}%{_sysconfdir}/selinux/%1/policy/policy.%{POLICYVER} | cut -d' ' -f 1 > %{buildroot}%{_sysconfdir}/selinux/%1/.policy.sha512; \
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/contexts/netfilter_contexts  \
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/modules/active/policy.kern \
 rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
@@ -123,7 +114,6 @@ rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
 
 %define fileList() \
 %defattr(-,root,root) \
-%{_datadir}/selinux/%1 \
 %dir %{_sysconfdir}/selinux/%1 \
 %config(noreplace) %{_sysconfdir}/selinux/%1/setrans.conf \
 %config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/selinux/%1/seusers \
@@ -171,6 +161,10 @@ rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
 %config(noreplace) %{_sysconfdir}/selinux/%1/contexts/users/xguest_u \
 %config(noreplace) %{_sysconfdir}/selinux/%1/contexts/users/user_u \
 %config(noreplace) %{_sysconfdir}/selinux/%1/contexts/users/staff_u \
+%{_datadir}/selinux/%1/base.lst \
+%{_datadir}/selinux/%1/modules-base.lst \
+%{_datadir}/selinux/%1/modules-contrib.lst \
+%{_datadir}/selinux/%1/nonbasemodules.lst \
 %{_sharedstatedir}/selinux/%1/active/commit_num \
 %{_sharedstatedir}/selinux/%1/active/users_extra \
 %{_sharedstatedir}/selinux/%1/active/homedir_template \
@@ -184,79 +178,117 @@ rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
 %nil
 
 %define relabel() \
-. %{_sysconfdir}/selinux/config; \
+if [ -s %{_sysconfdir}/selinux/config ]; then \
+    . %{_sysconfdir}/selinux/config &> /dev/null || true; \
+fi; \
 FILE_CONTEXT=%{_sysconfdir}/selinux/%1/contexts/files/file_contexts; \
-/usr/sbin/selinuxenabled; \
-if [ $? = 0  -a "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT}.pre ]; then \
-     /sbin/fixfiles -C ${FILE_CONTEXT}.pre restore &> /dev/null > /dev/null; \
+if %{_sbindir}/selinuxenabled && [ "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT}.pre ]; then \
+     %{_sbindir}/fixfiles -C ${FILE_CONTEXT}.pre restore &> /dev/null > /dev/null; \
      rm -f ${FILE_CONTEXT}.pre; \
 fi; \
-if /sbin/restorecon -e /run/media -R /root /var/log /var/run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null;then \
+if %{_sbindir}/restorecon -e /run/media -R /root /var/log /var/run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null;then \
     continue; \
-fi; \
+fi;
 
 %define preInstall() \
-if [ $1 -ne 1 ] && [ -s /etc/selinux/config ]; then \
-     if [ -d %{_sharedstatedir}/selinux/%1/active/modules/100/ganesha ]; then \
-        %{_sbindir}/semodule -n -d ganesha; \
-     fi; \
+if [ $1 -ne 1 ] && [ -s %{_sysconfdir}/selinux/config ]; then \
+     for MOD_NAME in ganesha ipa_custodia; do \
+        if [ -d %{_sharedstatedir}/selinux/%1/active/modules/100/$MOD_NAME ]; then \
+           %{_sbindir}/semodule -n -d $MOD_NAME; \
+        fi; \
+     done; \
      . %{_sysconfdir}/selinux/config; \
      FILE_CONTEXT=%{_sysconfdir}/selinux/%1/contexts/files/file_contexts; \
      if [ "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT} ]; then \
         [ -f ${FILE_CONTEXT}.pre ] || cp -f ${FILE_CONTEXT} ${FILE_CONTEXT}.pre; \
      fi; \
-     touch /etc/selinux/%1/.rebuild; \
-     if [ -e /etc/selinux/%1/.policy.sha512 ]; then \
-        POLICY_FILE=`ls /etc/selinux/%1/policy/policy.* | sort | head -1` \
+     touch %{_sysconfdir}/selinux/%1/.rebuild; \
+     if [ -e %{_sysconfdir}/selinux/%1/.policy.sha512 ]; then \
+        POLICY_FILE=`ls %{_sysconfdir}/selinux/%1/policy/policy.* | sort | head -1` \
         sha512=`sha512sum $POLICY_FILE | cut -d ' ' -f 1`; \
-	checksha512=`cat /etc/selinux/%1/.policy.sha512`; \
+	checksha512=`cat %{_sysconfdir}/selinux/%1/.policy.sha512`; \
 	if [ "$sha512" == "$checksha512" ] ; then \
-		rm /etc/selinux/%1/.rebuild; \
+		rm %{_sysconfdir}/selinux/%1/.rebuild; \
 	fi; \
    fi; \
 fi;
 
 %define postInstall() \
-. %{_sysconfdir}/selinux/config; \
-if [ -e /etc/selinux/%2/.rebuild ]; then \
-   rm /etc/selinux/%2/.rebuild; \
-   /usr/sbin/semodule -B -n -s %2; \
+if [ -s %{_sysconfdir}/selinux/config ]; then \
+    . %{_sysconfdir}/selinux/config &> /dev/null || true; \
 fi; \
-[ "${SELINUXTYPE}" == "%2" ] && selinuxenabled && load_policy; \
+if [ -e %{_sysconfdir}/selinux/%2/.rebuild ]; then \
+   rm %{_sysconfdir}/selinux/%2/.rebuild; \
+   %{_sbindir}/semodule -B -n -s %2; \
+fi; \
+[ "${SELINUXTYPE}" == "%2" ] && %{_sbindir}/selinuxenabled && load_policy; \
 if [ %1 -eq 1 ]; then \
-   /sbin/restorecon -R /root /var/log /run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null; \
+   %{_sbindir}/restorecon -R /root /var/log /run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null; \
 else \
 %relabel %2 \
 fi;
 
 %define modulesList() \
-awk '$1 !~ "/^#/" && $2 == "=" && $3 == "module" { printf "%%s ", $1 }' ./policy/modules-base.conf > %{buildroot}/%{_usr}/share/selinux/%1/modules-base.lst \
-awk '$1 !~ "/^#/" && $2 == "=" && $3 == "base" { printf "%%s ", $1 }' ./policy/modules-base.conf > %{buildroot}/%{_usr}/share/selinux/%1/base.lst \
+awk '$1 !~ "/^#/" && $2 == "=" && $3 == "module" { printf "%%s ", $1 }' ./policy/modules-base.conf > %{buildroot}%{_datadir}/selinux/%1/modules-base.lst \
+awk '$1 !~ "/^#/" && $2 == "=" && $3 == "base" { printf "%%s ", $1 }' ./policy/modules-base.conf > %{buildroot}%{_datadir}/selinux/%1/base.lst \
 if [ -e ./policy/modules-contrib.conf ];then \
-	awk '$1 !~ "/^#/" && $2 == "=" && $3 == "module" { printf "%%s ", $1 }' ./policy/modules-contrib.conf > %{buildroot}/%{_usr}/share/selinux/%1/modules-contrib.lst; \
+	awk '$1 !~ "/^#/" && $2 == "=" && $3 == "module" { printf "%%s ", $1 }' ./policy/modules-contrib.conf > %{buildroot}%{_datadir}/selinux/%1/modules-contrib.lst; \
 fi;
 
 %define nonBaseModulesList() \
-contrib_modules=`cat %{buildroot}/%{_usr}/share/selinux/%1/modules-contrib.lst` \
-base_modules=`cat %{buildroot}/%{_usr}/share/selinux/%1/modules-base.lst` \
+contrib_modules=`cat %{buildroot}%{_datadir}/selinux/%1/modules-contrib.lst` \
+base_modules=`cat %{buildroot}%{_datadir}/selinux/%1/modules-base.lst` \
 for i in $contrib_modules $base_modules; do \
     if [ $i != "sandbox" ];then \
-        echo "%verify(not md5 size mtime) %{_sharedstatedir}/selinux/%1/active/modules/100/$i" >> %{buildroot}/%{_usr}/share/selinux/%1/nonbasemodules.lst \
+        echo "%verify(not md5 size mtime) %{_sharedstatedir}/selinux/%1/active/modules/100/$i" >> %{buildroot}%{_datadir}/selinux/%1/nonbasemodules.lst \
     fi; \
 done;
 
-%define installFactoryResetFiles() \
-mkdir -p %{buildroot}%{_datadir}/selinux/%1/default \
-cp -R --preserve=mode,ownership,timestamps,links %{buildroot}%{_sharedstatedir}/selinux/%1/active %{buildroot}%{_datadir}/selinux/%1/default/ \
-find %{buildroot}%{_datadir}/selinux/%1/default/ -name hll | xargs rm \
-find %{buildroot}%{_datadir}/selinux/%1/default/ -name lang_ext | xargs sed -i 's/pp/cil/' \
-mkdir -p %{buildroot}/%{_libexecdir}/selinux/ \
+%define checkConfigConsistency() \
+if [ -f %{_sysconfdir}/selinux/.config_backup ]; then \
+    . %{_sysconfdir}/selinux/.config_backup; \
+else \
+    BACKUP_SELINUXTYPE=targeted; \
+fi; \
+if [ -s %{_sysconfdir}/selinux/config ]; then \
+    . %{_sysconfdir}/selinux/config; \
+    if ls %{_sysconfdir}/selinux/$BACKUP_SELINUXTYPE/policy/policy.* &>/dev/null; then \
+        if [ "$BACKUP_SELINUXTYPE" != "$SELINUXTYPE" ]; then \
+            sed -i 's/^SELINUXTYPE=.*/SELINUXTYPE='"$BACKUP_SELINUXTYPE"'/g' %{_sysconfdir}/selinux/config; \
+        fi; \
+    elif [ "%1" = "targeted" ]; then \
+        if [ "%1" != "$SELINUXTYPE" ]; then \
+            sed -i 's/^SELINUXTYPE=.*/SELINUXTYPE=%1/g' %{_sysconfdir}/selinux/config; \
+        fi; \
+    elif ! ls  %{_sysconfdir}/selinux/$SELINUXTYPE/policy/policy.* &>/dev/null; then \
+        if [ "%1" != "$SELINUXTYPE" ]; then \
+            sed -i 's/^SELINUXTYPE=.*/SELINUXTYPE=%1/g' %{_sysconfdir}/selinux/config; \
+        fi; \
+    fi; \
+fi;
+
+%define backupConfigLua() \
+local sysconfdir = rpm.expand("%{_sysconfdir}") \
+local config_file = sysconfdir .. "/selinux/config" \
+local config_backup = sysconfdir .. "/selinux/.config_backup" \
+os.remove(config_backup) \
+if posix.stat(config_file) then \
+    local f = assert(io.open(config_file, "r"), "Failed to read " .. config_file) \
+    local content = f:read("*all") \
+    f:close() \
+    local backup = content:gsub("SELINUX", "BACKUP_SELINUX") \
+    local bf = assert(io.open(config_backup, "w"), "Failed to open " .. config_backup) \
+    bf:write(backup) \
+    bf:close() \
+end
+
+%build
 
 %prep 
-%setup -n %{name}-contrib-f9b7466780b5250bf94b5d40764277bc9c5b5f62 -q -b 1
+%setup -n %{name}-contrib-27225b9de42be65760194536680c9d596f1a1895 -q -b 1
 tar -xf %{SOURCE35}
 contrib_path=`pwd`
-%setup -n %{name}-38fa84dc715893cab1cc76aa9c43ba325b153e10 -q
+%setup -n %{name}-9c84d687e0fef5d8e4e25273bd25f58c28a7c67c -q
 
 refpolicy_path=`pwd`
 cp $contrib_path/* $refpolicy_path/policy/modules/contrib
@@ -277,65 +309,64 @@ touch %{buildroot}%{_sysconfdir}/sysconfig/selinux
 mkdir -p %{buildroot}%{_usr}/lib/tmpfiles.d/
 cp %{SOURCE21} %{buildroot}%{_usr}/lib/tmpfiles.d/
 
-mkdir -p %{buildroot}%{_usr}/share/selinux/{targeted,mls,minimum,modules}/
+mkdir -p %{buildroot}%{_datadir}/selinux/{targeted,mls,minimum,modules}/
 mkdir -p %{buildroot}%{_sharedstatedir}/selinux/{targeted,mls,minimum,modules}/
-mkdir -p %{buildroot}%{_usr}/share/selinux/packages
+mkdir -p %{buildroot}%{_datadir}/selinux/packages
 
 make clean
 %if %{BUILD_TARGETED}
 cp %{SOURCE22} %{buildroot}/
-%makeCmds targeted mcs n allow
+%makeCmds targeted mcs allow
 %makeModulesConf targeted base contrib
-%installCmds targeted mcs n allow
-semodule -p %{buildroot} -X 100 -i %{buildroot}/permissivedomains.cil
+%installCmds targeted mcs allow
+%{_sbindir}/semodule -p %{buildroot} -X 100 -s targeted -i %{buildroot}/permissivedomains.cil
 rm -rf %{buildroot}/permissivedomains.cil
 rm -rf %{buildroot}%{_sharedstatedir}/selinux/targeted/active/modules/100/sandbox
-make UNK_PERMS=%4 NAME=%1 TYPE=%2 DISTRO=%{distro} UBAC=n DIRECT_INITRC=%3 MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} MLS_CATS=1024 MCS_CATS=1024 sandbox.pp
-mv sandbox.pp %{buildroot}/usr/share/selinux/packages/sandbox.pp
+%make_build %common_params UNK_PERMS=allow NAME=targeted TYPE=mcs sandbox.pp
+mv sandbox.pp %{buildroot}%{_datadir}/selinux/packages/sandbox.pp
 %modulesList targeted
 %nonBaseModulesList targeted
-%installFactoryResetFiles targeted
 %endif
 
 %if %{BUILD_MINIMUM}
-mkdir -p %{buildroot}%{_usr}/share/selinux/minimum
-%makeCmds minimum mcs n allow
+mkdir -p %{buildroot}%{_datadir}/selinux/minimum
+%makeCmds minimum mcs allow
 %makeModulesConf targeted base contrib
-%installCmds minimum mcs n allow
-rm -f %{buildroot}/%{_sysconfdir}/selinux/minimum/modules/active/modules/sandbox.pp
+%installCmds minimum mcs allow
+rm -f %{buildroot}%{_sysconfdir}/selinux/minimum/modules/active/modules/sandbox.pp
 rm -rf %{buildroot}%{_sharedstatedir}/selinux/minimum/active/modules/100/sandbox
 %modulesList minimum
 %nonBaseModulesList minimum
-%installFactoryResetFiles minimum
 %endif
 
 %if %{BUILD_MLS}
-%makeCmds mls mls n deny
+%makeCmds mls mls deny
 %makeModulesConf mls base contrib
-%installCmds mls mls n deny
+%installCmds mls mls deny
 %modulesList mls
 %nonBaseModulesList mls
-%installFactoryResetFiles mls
 %endif
+
+rm -rf %{buildroot}%{_sharedstatedir}/selinux/{minimum,targeted,mls}/previous
 
 mkdir -p %{buildroot}%{_mandir}
 cp -R  man/* %{buildroot}%{_mandir}
-make UNK_PERMS=allow NAME=targeted TYPE=mcs DISTRO=%{distro} UBAC=n DIRECT_INITRC=n MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} PKGNAME=%{name} MLS_CATS=1024 MCS_CATS=1024 install-docs
-make UNK_PERMS=allow NAME=targeted TYPE=mcs DISTRO=%{distro} UBAC=n DIRECT_INITRC=n MONOLITHIC=%{monolithic} DESTDIR=%{buildroot} PKGNAME=%{name} MLS_CATS=1024 MCS_CATS=1024 install-headers
-mkdir %{buildroot}%{_usr}/share/selinux/devel/
-mv %{buildroot}%{_usr}/share/selinux/targeted/include %{buildroot}%{_usr}/share/selinux/devel/include
-install -m 644 selinux_config/Makefile.devel %{buildroot}%{_usr}/share/selinux/devel/Makefile
-install -m 644 doc/example.* %{buildroot}%{_usr}/share/selinux/devel/
-install -m 644 doc/policy.* %{buildroot}%{_usr}/share/selinux/devel/
+make %common_params UNK_PERMS=allow NAME=targeted TYPE=mcs DESTDIR=%{buildroot} PKGNAME=%{name} install-docs
+make %common_params UNK_PERMS=allow NAME=targeted TYPE=mcs DESTDIR=%{buildroot} PKGNAME=%{name} install-headers
+mkdir %{buildroot}%{_datadir}/selinux/devel/
+mv %{buildroot}%{_datadir}/selinux/targeted/include %{buildroot}%{_datadir}/selinux/devel/include
+install -m 644 selinux_config/Makefile.devel %{buildroot}%{_datadir}/selinux/devel/Makefile
+install -m 644 doc/example.* %{buildroot}%{_datadir}/selinux/devel/
+install -m 644 doc/policy.* %{buildroot}%{_datadir}/selinux/devel/
 
 mkdir -p %{buildroot}%{_rpmconfigdir}/macros.d
 install -m 644 %{SOURCE24} %{buildroot}%{_rpmconfigdir}/macros.d/macros.selinux-policy
 sed -i 's/SELINUXPOLICYVERSION/%{version}-%{release}/' %{buildroot}%{_rpmconfigdir}/macros.d/macros.selinux-policy
 sed -i 's@SELINUXSTOREPATH@%{_sharedstatedir}/selinux@' %{buildroot}%{_rpmconfigdir}/macros.d/macros.selinux-policy
-rm -rf selinux_config
 
+rm -rf selinux_config
 %post
-if [ ! -s /etc/selinux/config ]; then
+if [ ! -s %{_sysconfdir}/selinux/config ]; then
 echo "
 # This file controls the state of SELinux on the system.
 # SELINUX= can take one of these three values:
@@ -349,22 +380,22 @@ SELINUX=enforcing
 #     mls - Multi Level Security protection.
 SELINUXTYPE=targeted
 
-" > /etc/selinux/config
+" > %{_sysconfdir}/selinux/config
 
-     ln -sf ../selinux/config /etc/sysconfig/selinux 
-     restorecon /etc/selinux/config 2> /dev/null || :
+     ln -sf ../selinux/config %{_sysconfdir}/sysconfig/selinux
+     %{_sbindir}/restorecon %{_sysconfdir}/selinux/config 2> /dev/null || :
 else
-     . /etc/selinux/config
+     . %{_sysconfdir}/selinux/config
 fi
 exit 0
 
 %postun
 if [ $1 = 0 ]; then
-     setenforce 0 2> /dev/null
-     if [ ! -s /etc/selinux/config ]; then
-          echo "SELINUX=disabled" > /etc/selinux/config
+     %{_sbindir}/setenforce 0 2> /dev/null
+     if [ ! -s %{_sysconfdir}/selinux/config ]; then
+          echo "SELINUX=disabled" > %{_sysconfdir}/selinux/config
      else
-          sed -i 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
+          sed -i 's/^SELINUX=.*/SELINUX=disabled/g' %{_sysconfdir}/selinux/config
      fi
 fi
 exit 0
@@ -461,57 +492,66 @@ Conflicts: container-selinux < 2:1.12.1-22
 %description targeted
 SELinux Reference policy targeted base module.
 
+%pretrans targeted -p <lua>
+%backupConfigLua
+
 %pre targeted
 %preInstall targeted
 
 %post targeted
+%checkConfigConsistency targeted
 %postInstall $1 targeted
 exit 0
 
+%posttrans targeted
+%checkConfigConsistency targeted
+
 %postun targeted
 if [ $1 = 0 ]; then
-    source /etc/selinux/config
+    if [ -s %{_sysconfdir}/selinux/config ]; then
+        source %{_sysconfdir}/selinux/config &> /dev/null || true
+    fi
     if [ "$SELINUXTYPE" = "targeted" ]; then
-        setenforce 0 2> /dev/null
-        if [ ! -s /etc/selinux/config ]; then
-            echo "SELINUX=disabled" > /etc/selinux/config
+        %{_sbindir}/setenforce 0 2> /dev/null
+        if [ ! -s %{_sysconfdir}/selinux/config ]; then
+            echo "SELINUX=disabled" > %{_sysconfdir}/selinux/config
         else
-            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
+            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' %{_sysconfdir}/selinux/config
         fi
     fi
 fi
 exit 0
 
 %triggerin -- pcre
-selinuxenabled && semodule -nB
+%{_sbindir}/selinuxenabled && %{_sbindir}/semodule -nB
 exit 0
 
 %triggerpostun -- selinux-policy-targeted < 3.12.1-74
-rm -f /etc/selinux/*/modules/active/modules/sandbox.pp.disabled 2>/dev/null
+rm -f %{_sysconfdir}/selinux/*/modules/active/modules/sandbox.pp.disabled 2>/dev/null
 exit 0
 
 %triggerpostun targeted -- selinux-policy-targeted < 3.13.1-138
 CR=$'\n'
 INPUT=""
-for i in `find /etc/selinux/targeted/modules/active/modules/ -name \*disabled`; do
+for i in `find %{_sysconfdir}/selinux/targeted/modules/active/modules/ -name \*disabled`; do
     module=`basename $i | sed 's/.pp.disabled//'`
-    if [ -d /var/lib/selinux/targeted/active/modules/100/$module ]; then
-        touch /var/lib/selinux/targeted/active/modules/disabled/$p
+    if [ -d %{_sharedstatedir}/selinux/targeted/active/modules/100/$module ]; then
+        touch %{_sharedstatedir}/selinux/targeted/active/modules/disabled/$p
     fi
 done
-for i in `find /etc/selinux/targeted/modules/active/modules/ -name \*.pp`; do
+for i in `find %{_sysconfdir}/selinux/targeted/modules/active/modules/ -name \*.pp`; do
     INPUT="${INPUT}${CR}module -N -a $i"
 done
-for i in $(find /etc/selinux/targeted/modules/active -name \*.local); do
-    cp $i /var/lib/selinux/targeted/active
+for i in $(find %{_sysconfdir}/selinux/targeted/modules/active -name \*.local); do
+    cp $i %{_sharedstatedir}/selinux/targeted/active
 done
 echo "$INPUT" | %{_sbindir}/semanage import -S targeted -N
-if /usr/sbin/selinuxenabled ; then
-        /usr/sbin/load_policy
+if %{_sbindir}/selinuxenabled ; then
+        %{_sbindir}/load_policy
 fi
 exit 0
 
-%files targeted -f %{buildroot}/%{_usr}/share/selinux/targeted/nonbasemodules.lst
+%files targeted -f %{buildroot}%{_datadir}/selinux/targeted/nonbasemodules.lst
 %config(noreplace) %{_sysconfdir}/selinux/targeted/contexts/users/unconfined_u
 %config(noreplace) %{_sysconfdir}/selinux/targeted/contexts/users/sysadm_u 
 %fileList targeted
@@ -532,80 +572,89 @@ Conflicts: container-selinux <= 1.9.0-9
 %description minimum
 SELinux Reference policy minimum base module.
 
+%pretrans minimum -p <lua>
+%backupConfigLua
+
 %pre minimum
 %preInstall minimum
 if [ $1 -ne 1 ]; then
-    /usr/sbin/semodule -s minimum --list-modules=full | awk '{ if ($4 != "disabled") print $2; }' > /usr/share/selinux/minimum/instmodules.lst
+    %{_sbindir}/semodule -s minimum --list-modules=full | awk '{ if ($4 != "disabled") print $2; }' > %{_datadir}/selinux/minimum/instmodules.lst
 fi
 
 %post minimum
-contribpackages=`cat /usr/share/selinux/minimum/modules-contrib.lst`
-basepackages=`cat /usr/share/selinux/minimum/modules-base.lst`
-if [ ! -d /var/lib/selinux/minimum/active/modules/disabled ]; then
-    mkdir /var/lib/selinux/minimum/active/modules/disabled
+%checkConfigConsistency minimum
+contribpackages=`cat %{_datadir}/selinux/minimum/modules-contrib.lst`
+basepackages=`cat %{_datadir}/selinux/minimum/modules-base.lst`
+if [ ! -d %{_sharedstatedir}/selinux/minimum/active/modules/disabled ]; then
+    mkdir %{_sharedstatedir}/selinux/minimum/active/modules/disabled
 fi
 if [ $1 -eq 1 ]; then
 for p in $contribpackages; do
-    touch /var/lib/selinux/minimum/active/modules/disabled/$p
+    touch %{_sharedstatedir}/selinux/minimum/active/modules/disabled/$p
 done
 for p in $basepackages apache dbus inetd kerberos mta nis; do
-    rm -f /var/lib/selinux/minimum/active/modules/disabled/$p
+    rm -f %{_sharedstatedir}/selinux/minimum/active/modules/disabled/$p
 done
-/usr/sbin/semanage import -S minimum -f - << __eof
+%{_sbindir}/semanage import -S minimum -f - << __eof
 login -m  -s unconfined_u -r s0-s0:c0.c1023 __default__
 login -m  -s unconfined_u -r s0-s0:c0.c1023 root
 __eof
-/sbin/restorecon -R /root /var/log /var/run 2> /dev/null
-/usr/sbin/semodule -B -s minimum
+%{_sbindir}/restorecon -R /root /var/log /var/run 2> /dev/null
+%{_sbindir}/semodule -B -s minimum
 else
-instpackages=`cat /usr/share/selinux/minimum/instmodules.lst`
+instpackages=`cat %{_datadir}/selinux/minimum/instmodules.lst`
 for p in $contribpackages; do
-    touch /var/lib/selinux/minimum/active/modules/disabled/$p
+    touch %{_sharedstatedir}/selinux/minimum/active/modules/disabled/$p
 done
 for p in $instpackages apache dbus inetd kerberos mta nis; do
-    rm -f /var/lib/selinux/minimum/active/modules/disabled/$p
+    rm -f %{_sharedstatedir}/selinux/minimum/active/modules/disabled/$p
 done
-/usr/sbin/semodule -B -s minimum
+%{_sbindir}/semodule -B -s minimum
 %relabel minimum
 fi
 exit 0
 
+%posttrans minimum
+%checkConfigConsistency minimum
+
 %postun minimum
 if [ $1 = 0 ]; then
-    source /etc/selinux/config
+    if [ -s %{_sysconfdir}/selinux/config ]; then
+        source %{_sysconfdir}/selinux/config &> /dev/null || true
+    fi
     if [ "$SELINUXTYPE" = "minimum" ]; then
-        setenforce 0 2> /dev/null
-        if [ ! -s /etc/selinux/config ]; then
-            echo "SELINUX=disabled" > /etc/selinux/config
+        %{_sbindir}/setenforce 0 2> /dev/null
+        if [ ! -s %{_sysconfdir}/selinux/config ]; then
+            echo "SELINUX=disabled" > %{_sysconfdir}/selinux/config
         else
-            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
+            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' %{_sysconfdir}/selinux/config
         fi
     fi
 fi
 exit 0
 
 %triggerpostun minimum -- selinux-policy-minimum < 3.13.1-138
-if [ `ls -A /var/lib/selinux/minimum/active/modules/disabled/` ]; then
-    rm -f /var/lib/selinux/minimum/active/modules/disabled/*
+if [ `ls -A %{_sharedstatedir}/selinux/minimum/active/modules/disabled/` ]; then
+    rm -f %{_sharedstatedir}/selinux/minimum/active/modules/disabled/*
 fi
 CR=$'\n'
 INPUT=""
-for i in `find /etc/selinux/minimum/modules/active/modules/ -name \*disabled`; do
+for i in `find %{_sysconfdir}/selinux/minimum/modules/active/modules/ -name \*disabled`; do
     module=`basename $i | sed 's/.pp.disabled//'`
-    if [ -d /var/lib/selinux/minimum/active/modules/100/$module ]; then
-        touch /var/lib/selinux/minimum/active/modules/disabled/$p
+    if [ -d %{_sharedstatedir}/selinux/minimum/active/modules/100/$module ]; then
+        touch %{_sharedstatedir}/selinux/minimum/active/modules/disabled/$p
     fi
 done
-for i in `find /etc/selinux/minimum/modules/active/modules/ -name \*.pp`; do
+for i in `find %{_sysconfdir}/selinux/minimum/modules/active/modules/ -name \*.pp`; do
     INPUT="${INPUT}${CR}module -N -a $i"
 done
 echo "$INPUT" | %{_sbindir}/semanage import -S minimum -N
-if /usr/sbin/selinuxenabled ; then
-    /usr/sbin/load_policy
+if %{_sbindir}/selinuxenabled ; then
+    %{_sbindir}/load_policy
 fi
 exit 0
 
-%files minimum -f %{buildroot}/%{_usr}/share/selinux/minimum/nonbasemodules.lst
+%files minimum -f %{buildroot}%{_datadir}/selinux/minimum/nonbasemodules.lst
 %config(noreplace) %{_sysconfdir}/selinux/minimum/contexts/users/unconfined_u
 %config(noreplace) %{_sysconfdir}/selinux/minimum/contexts/users/sysadm_u 
 %fileList minimum
@@ -625,22 +674,31 @@ Conflicts: container-selinux <= 1.9.0-9
 %description mls 
 SELinux Reference policy mls base module.
 
-%pre mls 
+%pretrans mls -p <lua>
+%backupConfigLua
+
+%pre mls
 %preInstall mls
 
-%post mls 
+%post mls
+%checkConfigConsistency mls
 %postInstall $1 mls
 exit 0
 
+%posttrans mls
+%checkConfigConsistency mls
+
 %postun mls
 if [ $1 = 0 ]; then
-    source /etc/selinux/config
+    if [ -s %{_sysconfdir}/selinux/config ]; then
+        source %{_sysconfdir}/selinux/config &> /dev/null || true
+    fi
     if [ "$SELINUXTYPE" = "mls" ]; then
-        setenforce 0 2> /dev/null
-        if [ ! -s /etc/selinux/config ]; then
-            echo "SELINUX=disabled" > /etc/selinux/config
+        %{_sbindir}/setenforce 0 2> /dev/null
+        if [ ! -s %{_sysconfdir}/selinux/config ]; then
+            echo "SELINUX=disabled" > %{_sysconfdir}/selinux/config
         else
-            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
+            sed -i 's/^SELINUX=.*/SELINUX=disabled/g' %{_sysconfdir}/selinux/config
         fi
     fi
 fi
@@ -649,29 +707,29 @@ exit 0
 %triggerpostun mls -- selinux-policy-mls < 3.13.1-138
 CR=$'\n'
 INPUT=""
-for i in `find /etc/selinux/mls/modules/active/modules/ -name \*disabled`; do
+for i in `find %{_sysconfdir}/selinux/mls/modules/active/modules/ -name \*disabled`; do
     module=`basename $i | sed 's/.pp.disabled//'`
-    if [ -d /var/lib/selinux/mls/active/modules/100/$module ]; then
-        touch /var/lib/selinux/mls/active/modules/disabled/$p
+    if [ -d %{_sharedstatedir}/selinux/mls/active/modules/100/$module ]; then
+        touch %{_sharedstatedir}/selinux/mls/active/modules/disabled/$p
     fi
 done
-for i in `find /etc/selinux/mls/modules/active/modules/ -name \*.pp`; do
+for i in `find %{_sysconfdir}/selinux/mls/modules/active/modules/ -name \*.pp`; do
     INPUT="${INPUT}${CR}module -N -a $i"
 done
 echo "$INPUT" | %{_sbindir}/semanage import -S mls -N
-if /usr/sbin/selinuxenabled ; then
-        /usr/sbin/load_policy
+if %{_sbindir}/selinuxenabled ; then
+        %{_sbindir}/load_policy
 fi
 exit 0
 
-%files mls -f %{buildroot}/%{_usr}/share/selinux/mls/nonbasemodules.lst
+%files mls -f %{buildroot}%{_datadir}/selinux/mls/nonbasemodules.lst
 %config(noreplace) %{_sysconfdir}/selinux/mls/contexts/users/unconfined_u
 %fileList mls
 %endif
 
 %changelog
-* Mon Jul 20 2020 steven <steven_ygui@163.com> - 3.14.2-55
-- add patch Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
+* Fri July 17 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-55
+- update selinux
 
 * Thu Jun 4 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-54
 - add map to zerp device at dev_rw_zero interface;
