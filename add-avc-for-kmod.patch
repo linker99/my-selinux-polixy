@@ -1,22 +1,21 @@
-From b7ba655387f31048655f4b8ad6173144237ae68f Mon Sep 17 00:00:00 2001
+From 9cc71f5e435a8cd95c1d186672ebbdb96e711a92 Mon Sep 17 00:00:00 2001
 From: guoxiaoqi <guoxiaoqi2@huawei.com>
-Date: Tue, 25 Feb 2020 20:54:43 +0800
+Date: Thu, 16 Jul 2020 18:45:34 +0800
 Subject: [PATCH] add avc for kmod
 
 Signed-off-by: guoxiaoqi <guoxiaoqi2@huawei.com>
 ---
- policy/modules/system/modutils.te            |  4 +++
- 1 files changed, 4 insertions(+)
+ policy/modules/system/modutils.te | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/policy/modules/system/modutils.te b/policy/modules/system/modutils.te
-index 4b7b884..1271b7a 100644
+index add5eca..d512b51 100644
 --- a/policy/modules/system/modutils.te
 +++ b/policy/modules/system/modutils.te
-@@ -367,3 +367,7 @@ ifdef(`distro_ubuntu',`
- 		unconfined_domain(update_modules_t)
+@@ -259,3 +259,6 @@ ifdef(`distro_gentoo',`
  	')
  ')
-+
+ 
 +# avc for openEuler
 +init_nnp_daemon_domain(insmod_t)
 +
