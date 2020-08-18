@@ -74,6 +74,7 @@ Patch23: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch24: fix-selinux-label-for-hostname-digest-list.patch
 Patch25: solve-shutdown-permission-denied-caused-by-dracut.patch
 Patch26: Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
+Patch27: add-avc-for-pam.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
