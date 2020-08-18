@@ -1,0 +1,24 @@
+From c94aecd75df0483a088dd30ec3394eabbeaaebb1 Mon Sep 17 00:00:00 2001
+From: HuaxinLuGitee <1539327763@qq.com>
+Date: Tue, 18 Aug 2020 16:50:52 +0800
+Subject: [PATCH] test2
+
+---
+ policy/modules/system/authlogin.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/authlogin.te b/policy/modules/system/authlogin.te
+index 0b4fec8..2949ac1 100644
+--- a/policy/modules/system/authlogin.te
++++ b/policy/modules/system/authlogin.te
+@@ -568,6 +568,7 @@ corecmd_getattr_all_executables(login_pgm)
+ domain_kill_all_domains(login_pgm)
+ 
+ allow login_pgm self:netlink_kobject_uevent_socket create_socket_perms;
++allow login_pgm self:netlink_selinux_socket create_socket_perms;
+ allow login_pgm self:capability ipc_lock;
+ dontaudit login_pgm self:capability net_admin;
+ allow login_pgm self:process setkeycreate;
+-- 
+1.8.3.1
+
