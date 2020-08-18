@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 55
+Release: 56
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -74,6 +74,7 @@ Patch23: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch24: fix-selinux-label-for-hostname-digest-list.patch
 Patch25: solve-shutdown-permission-denied-caused-by-dracut.patch
 Patch26: Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
+Patch27: add-avc-for-pam.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -670,6 +671,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Aug 18 2020 luhuaxin <luhuaxin1@huawei.com> - 3.14.2-56
+- add patch add-avc-for-pam.patch
+
 * Mon Jul 20 2020 steven <steven_ygui@163.com> - 3.14.2-55
 - add patch Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
 
