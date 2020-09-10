@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 56
+Release: 58
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -63,6 +63,8 @@ Patch10: add-avc-for-systemd-journald.patch
 Patch11: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch12: add-avc-for-systemd.patch
 Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
+Patch14: add_userman_access_run_dir.patch
+Patch15: add-firewalld-fc.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -728,6 +730,12 @@ exit 0
 %endif
 
 %changelog
+* Thu Sep 03 2020 Roberto Sassu <roberto.sassu@huawei.com> - 3.14.2-58
+- add patch add-firewalld-fc.patch
+
+* Fri Aug 28 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-57
+- add add_userman_access_run_dir.patch
+
 * Mon Jul 27 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-56
 - update selinux
 
