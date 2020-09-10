@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 57
+Release: 58
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -729,11 +729,14 @@ exit 0
 %endif
 
 %changelog
+* Wed Sep 2 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-58
+- fix spec changelog
+
 * Mon Aug 31 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-57
 - update selinux
 
-* Mon Jul 27 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-56
-- update selinux
+* Tue Aug 18 2020 luhuaxin <luhuaxin1@huawei.com> - 3.14.2-56
+- add patch add-avc-for-pam.patch
 
 * Mon Jul 20 2020 steven <steven_ygui@163.com> - 3.14.2-55
 - add patch Allow-systemd_logind_t-to-read-fixed-dist-device-BZ-.patch
