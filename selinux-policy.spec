@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 57
+Release: 58
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -64,6 +64,7 @@ Patch11: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch12: add-avc-for-systemd.patch
 Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch14: add_userman_access_run_dir.patch
+Patch15: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -729,6 +730,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Sep 10 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-58
+- add allow-systemd-machined-create-userdbd-runtime-sock-file.patch
+
 * Fri Aug 28 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-57
 - add add_userman_access_run_dir.patch
 
