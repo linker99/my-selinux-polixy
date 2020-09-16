@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 58
+Release: 59
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -730,6 +730,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Sep 16 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-59
+- set domains to permissive
+
 * Wed Sep 10 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-58
 - add allow-systemd-machined-create-userdbd-runtime-sock-file.patch
 
