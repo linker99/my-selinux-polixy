@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 62
+Release: 63
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -66,8 +66,10 @@ Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch14: add_userman_access_run_dir.patch
 Patch15: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
 Patch16: allow-systemd_machined_t-delete-userdbd-runtime-sock.patch
-Patch17: allow-systemd-hostnamed-and-logind-read-policy.patch
-Patch18: add-firewalld-fc.patch
+Patch17: add-firewalld-fc.patch
+Patch18: allow-systemd-domain-read-security-file.patch
+Patch19: allow-nsswitch_domain-to-connect-to-systemd-machined.patch
+Patch20: allow-all-users-to-connect-to-systemd-userdbd.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -733,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Sep 25 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-63
+- add rules for systemd
+
 * Fri Sep 25 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-62
 - set default SELinux mode to permissive
 
