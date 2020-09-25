@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 60
+Release: 61
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -67,6 +67,7 @@ Patch14: add_userman_access_run_dir.patch
 Patch15: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
 Patch16: allow-systemd_machined_t-delete-userdbd-runtime-sock.patch
 Patch17: allow-systemd-hostnamed-and-logind-read-policy.patch
+Patch18: add-firewalld-fc.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -732,6 +733,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Sep 24 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-61
+- add add-firewalld-fc.patch
+
 * Thu Sep 22 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-60
 - add allow-systemd-hostnamed-and-logind-read-policy.patch
 
