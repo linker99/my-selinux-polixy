@@ -1,0 +1,24 @@
+From ac696de1e2425cc774377cff570e916611b13a5c Mon Sep 17 00:00:00 2001
+From: HuaxinLuGitee <1539327763@qq.com>
+Date: Fri, 25 Sep 2020 16:34:18 +0800
+Subject: [PATCH] 2
+
+---
+ policy/modules/system/systemd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 7cb36c4..69b4d36 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1091,6 +1091,7 @@ optional_policy(`
+ allow systemd_domain self:process { setfscreate signal_perms };
+ allow systemd_domain self:unix_dgram_socket { create_socket_perms sendto };
+ dontaudit systemd_domain self:capability net_admin;
++allow systemd_domain security_t:file mmap_read_file_perms;
+ 
+ dev_read_urand(systemd_domain)
+ 
+-- 
+1.8.3.1
+
