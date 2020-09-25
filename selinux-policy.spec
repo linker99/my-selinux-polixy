@@ -411,7 +411,7 @@ exit 0
 %dir %{_usr}/share/selinux
 %dir %{_usr}/share/selinux/packages
 %dir %{_sysconfdir}/selinux
-%ghost %config(noreplace) %{_sysconfdir}/selinux/config
+%ghost %{_sysconfdir}/selinux/config
 %ghost %{_sysconfdir}/sysconfig/selinux
 %{_usr}/lib/tmpfiles.d/selinux-policy.conf
 %{_rpmconfigdir}/macros.d/macros.selinux-policy
