@@ -388,8 +388,6 @@ SELINUXTYPE=targeted
 else
      . %{_sysconfdir}/selinux/config
 fi
-
-touch /.autorelabel
 exit 0
 
 %postun
@@ -401,6 +399,9 @@ if [ $1 = 0 ]; then
           sed -i 's/^SELINUX=.*/SELINUX=disabled/g' %{_sysconfdir}/selinux/config
      fi
 fi
+
+touch /.autorelabel
+
 exit 0
 
 %files
