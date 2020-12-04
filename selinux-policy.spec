@@ -6,13 +6,13 @@
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
 %define POLICYVER 32
-%define POLICYCOREUTILSVER 3.0
+%define POLICYCOREUTILSVER 3.0-5
 %define CHECKPOLICYVER 3.0
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 63
+Release: 64
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -735,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Dec 4 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
+- rebuild selinuxpolicy with policycoreutils-3.1-5
+
 * Fri Sep 25 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-63
 - add rules for systemd
 
