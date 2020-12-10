@@ -735,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Dec 8 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-65
+- add allow systemd timedated to unlink etc link
+
 * Fri Dec 4 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
 - rebuild selinuxpolicy with policycoreutils-3.1-5
 
