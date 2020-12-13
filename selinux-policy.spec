@@ -69,6 +69,7 @@ Patch16: allow-systemd_machined_t-delete-userdbd-runtime-sock.patch
 Patch17: allow-systemd-hostnamed-and-logind-read-policy.patch
 Patch18: add-firewalld-fc.patch
 Patch19: add-allow-systemd-timedated-to-unlink-etc-link.patch
+Patch20: add-avc-for-openEuler-1.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -734,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
+- add avc for openEuler
+
 * Tue Dec 8 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-63
 - add allow systemd timedated to unlink etc link
 
