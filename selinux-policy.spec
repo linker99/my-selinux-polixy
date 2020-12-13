@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 64
+Release: 65
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -70,6 +70,7 @@ Patch17: add-firewalld-fc.patch
 Patch18: allow-systemd-domain-read-security-file.patch
 Patch19: allow-nsswitch_domain-to-connect-to-systemd-machined.patch
 Patch20: allow-all-users-to-connect-to-systemd-userdbd.patch
+Patch21: add-avc-for-openEuler-1.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -735,6 +736,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-66
+- add avc for openEuler
+
 * Tue Dec 8 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-65
 - add allow systemd timedated to unlink etc link
 
