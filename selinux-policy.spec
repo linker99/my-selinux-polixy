@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 63
+Release: 64
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -65,6 +65,7 @@ Patch12: add-avc-for-systemd.patch
 Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch14: add_userman_access_run_dir.patch
 Patch15: add-allow-systemd-timedated-to-unlink-etc-link.patch
+Patch16: add-avc-for-openEuler-1.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -731,6 +732,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
+- add avc for openEuler
+
 * Tue Dec 8 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-63
 - add allow systemd timedated to unlink etc file
 
