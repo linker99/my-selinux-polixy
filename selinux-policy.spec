@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 63
+Release: 65
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -735,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Feb 18 2021 sunguoshuai <sunguoshuai@huawei.com> - 3.14.2-65
+- selinux_requires macros shouldn't depends on policycoreutils-python
+
 * Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
 - add avc for openEuler
 
