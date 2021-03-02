@@ -64,13 +64,9 @@ Patch11: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
 Patch12: add-avc-for-systemd.patch
 Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch14: add_userman_access_run_dir.patch
-Patch15: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
-Patch16: allow-systemd_machined_t-delete-userdbd-runtime-sock.patch
-Patch17: add-firewalld-fc.patch
-Patch18: allow-systemd-domain-read-security-file.patch
-Patch19: allow-nsswitch_domain-to-connect-to-systemd-machined.patch
-Patch20: allow-all-users-to-connect-to-systemd-userdbd.patch
-Patch21: add-avc-for-openEuler-1.patch
+Patch15: add-allow-systemd-timedated-to-unlink-etc-link.patch
+Patch16: add-avc-for-openEuler-1.patch
+Patch17: backport-Allow-dovecot-bind-to-smtp-ports.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -736,7 +732,10 @@ exit 0
 %endif
 
 %changelog
-* Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-66
+* Tue Mar 2 2021 luhuaxin <1539327763@qq.com> - 3.14.2-65
+- add avc for allowing dovecot bind to smtp ports
+
+* Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
 - add avc for openEuler
 
 * Tue Dec 8 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-65
