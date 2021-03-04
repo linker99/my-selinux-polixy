@@ -66,7 +66,7 @@ Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
 Patch14: add_userman_access_run_dir.patch
 Patch15: add-allow-systemd-timedated-to-unlink-etc-link.patch
 Patch16: add-avc-for-openEuler-1.patch
-Patch17: backport-Allow-dovecot-bind-to-smtp-ports.patch
+Patch17: add-firewalld-fc.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -733,8 +733,8 @@ exit 0
 %endif
 
 %changelog
-* Tue Mar 2 2021 luhuaxin <1539327763@qq.com> - 3.14.2-65
-- add avc for allowing dovecot bind to smtp ports
+* Tue Dec 23 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-65
+- add add-firewalld-fc.patch
 
 * Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-64
 - add avc for openEuler
