@@ -1,0 +1,37 @@
+From f88337df43f6afce019ad8431815dde794a4f4d9 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@in.waw.pl>
+Date: Wed, 28 Oct 2020 09:26:42 +0100
+Subject: [PATCH] selinux: tweak selinux_get_enforce_mode() to allow status
+ page to be used
+
+https://github.com/SELinuxProject/refpolicy/pull/308/commits/24827d807379302f5e6d31389911292d304136a1
+creates a separate interface for this, but I don't think it makes sense
+to complicate things so much. The intent of selinux_get_enforce_mode()
+is allow status to be checked. Over time various code that checks it
+will transistion to the new more efficient interface. In the meantime, allow
+both. At some point in the future, selinux_get_enforce_mode() can be
+reduced to
+        dev_search_sysfs($1)
+	allow $1 security_t:dir list_dir_perms;
+	allow $1 security_t:file mmap_read_file_perms;
+like selinux_use_status_page() in refpolicy.
+---
+ policy/modules/kernel/selinux.if | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/policy/modules/kernel/selinux.if b/policy/modules/kernel/selinux.if
+index ac70efb08..a2ab3fca5 100644
+--- a/policy/modules/kernel/selinux.if
++++ b/policy/modules/kernel/selinux.if
+@@ -324,7 +324,7 @@ interface(`selinux_get_enforce_mode',`
+ 	dev_search_sysfs($1)
+ 	selinux_get_fs_mount($1)
+ 	allow $1 security_t:dir list_dir_perms;
+-	allow $1 security_t:file read_file_perms;
++	allow $1 security_t:file mmap_read_file_perms;
+ 	allow $1 security_t:lnk_file read_lnk_file_perms;
+ ')
+ 
+-- 
+2.23.0
+
