@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 65
+Release: 67
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -71,6 +71,8 @@ Patch18: allow-systemd-domain-read-security-file.patch
 Patch19: allow-nsswitch_domain-to-connect-to-systemd-machined.patch
 Patch20: allow-all-users-to-connect-to-systemd-userdbd.patch
 Patch21: add-avc-for-openEuler-1.patch
+Patch22: backport-systemd-allow-all-systemd-services-to-check-selinux-.patch
+Patch23: backport-Allow-dovecot-bind-to-smtp-ports.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -736,6 +738,11 @@ exit 0
 %endif
 
 %changelog
+* Fri Mar 5 2021 luhuaxin <1539327763@qq.com> - 3.14.2-67
+- selinux_requires macro shouldn't depend on policycoreutils-python
+- add avc for allowing systemd services to check selinux status
+- add avc for allowing dovecot to bind smtp port
+
 * Sun Dec 13 2020 luhuaxin <1539327763@qq.com> - 3.14.2-66
 - add avc for openEuler
 
