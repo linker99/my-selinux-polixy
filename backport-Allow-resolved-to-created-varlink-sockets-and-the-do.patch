@@ -1,0 +1,82 @@
+From 3d60f6dad3c1af246ecf11419cde5fc907aec8c1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@in.waw.pl>
+Date: Wed, 28 Oct 2020 09:41:40 +0100
+Subject: [PATCH] Allow resolved to created varlink sockets and the domain to
+ talk to it
+
+resolved creates /run/systemd/resolve/io.systemd.Resolve for varlink
+communication.
+---
+ policy/modules/kernel/domain.te  | 4 ++--
+ policy/modules/system/systemd.if | 7 ++++---
+ policy/modules/system/systemd.te | 1 +
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/policy/modules/kernel/domain.te b/policy/modules/kernel/domain.te
+index c77a6fe1d..859b96618 100644
+--- a/policy/modules/kernel/domain.te
++++ b/policy/modules/kernel/domain.te
+@@ -504,7 +504,7 @@ optional_policy(`
+ ')
+ 
+ optional_policy(`
+-	systemd_dbus_chat_resolved(domain)
++	systemd_chat_resolved(domain)
+ 	systemd_login_status(unconfined_domain_type)
+ 	systemd_login_reboot(unconfined_domain_type)
+ 	systemd_login_halt(unconfined_domain_type)
+@@ -512,7 +512,7 @@ optional_policy(`
+ 	systemd_filetrans_named_content(named_filetrans_domain)
+ 	systemd_filetrans_named_hostname(named_filetrans_domain)
+ 	systemd_filetrans_home_content(named_filetrans_domain)
+-    systemd_dontaudit_write_inherited_logind_sessions_pipes(domain)
++	systemd_dontaudit_write_inherited_logind_sessions_pipes(domain)
+ ')
+ 
+ optional_policy(`
+diff --git a/policy/modules/system/systemd.if b/policy/modules/system/systemd.if
+index 253396f1c..b5cebec8b 100644
+--- a/policy/modules/system/systemd.if
++++ b/policy/modules/system/systemd.if
+@@ -2291,8 +2291,8 @@ interface(`systemd_map_resolved_exec_files',`
+ 
+ ########################################
+ ## <summary>
+-##	Send and receive messages from
+-##	systemd resolved over dbus.
++##	Exchange messages with
++##	systemd resolved over dbus or varlink.
+ ## </summary>
+ ## <param name="domain">
+ ##	<summary>
+@@ -2300,13 +2300,14 @@ interface(`systemd_map_resolved_exec_files',`
+ ##	</summary>
+ ## </param>
+ #
+-interface(`systemd_dbus_chat_resolved',`
++interface(`systemd_chat_resolved',`
+ 	gen_require(`
+ 		type systemd_resolved_t;
+ 		class dbus send_msg;
+ 	')
+ 
+ 	allow $1 systemd_resolved_t:dbus send_msg;
++	allow $1 systemd_resolved_t:unix_stream_socket connectto;
+ 	allow systemd_resolved_t $1:dbus send_msg;
+ 	ps_process_pattern(systemd_resolved_t, $1)
+ ')
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index e6a27ade7..5a88f50ba 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1053,6 +1053,7 @@ allow systemd_resolved_t self:unix_dgram_socket create_socket_perms;
+ 
+ manage_dirs_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
+ manage_files_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
++manage_sock_files_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
+ init_pid_filetrans(systemd_resolved_t, systemd_resolved_var_run_t, dir)
+ 
+ list_dirs_pattern(systemd_resolved_t, systemd_networkd_var_run_t, systemd_networkd_var_run_t)
+-- 
+2.23.0
+
