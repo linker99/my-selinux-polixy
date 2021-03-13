@@ -39,7 +39,6 @@ Requires(post): selinux-policy-base >= %{_selinux_policy_version} \
 Requires(post): libselinux-utils \
 Requires(post): policycoreutils \
 Requires(post): policycoreutils-python-utils \
-%endif \
 %{nil}
 
 # %selinux_modules_install [-s <policytype>] [-p <modulepriority>] module [module]...

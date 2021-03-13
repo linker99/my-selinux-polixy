@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 66
+Release: 67
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -734,6 +734,9 @@ exit 0
 %endif
 
 %changelog
+* Sat Mar 13 2021 luhuaxin <1539327763@qq.com> - 3.14.2-67
+- fix rpm macros
+
 * Fri Mar 5 2021 luhuaxin <1539327763@qq.com> - 3.14.2-66
 - selinux_requires macro shouldn't depend on policycoreutils-python
 - add avc for allowing systemd services to check selinux status
