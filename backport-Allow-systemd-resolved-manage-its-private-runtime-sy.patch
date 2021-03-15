@@ -1,0 +1,25 @@
+From e785ace8ac4b409bcf245b846fba43627cf6d594 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Tue, 8 Dec 2020 15:53:05 +0100
+Subject: [PATCH] Allow systemd-resolved manage its private runtime symlinks
+
+Resolves: rhbz#1896796
+---
+ policy/modules/system/systemd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index eb70c7af7..62bb74e21 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1055,6 +1055,7 @@ allow systemd_resolved_t self:unix_dgram_socket create_socket_perms;
+ 
+ manage_dirs_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
+ manage_files_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
++manage_lnk_files_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
+ manage_sock_files_pattern(systemd_resolved_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t)
+ init_pid_filetrans(systemd_resolved_t, systemd_resolved_var_run_t, dir)
+ 
+-- 
+2.23.0
+
