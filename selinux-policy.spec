@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 68
+Release: 69
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -75,6 +75,7 @@ Patch22: backport-Allow-dovecot-bind-to-smtp-ports.patch
 Patch23: backport-selinux-tweak-selinux_get_enforce_mode-to-allow-stat.patch
 Patch24: backport-Allow-resolved-to-created-varlink-sockets-and-the-do.patch
 Patch25: backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
+Patch26: add-rw-perms-tpm-apache.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -740,6 +741,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Mar 16 2021 Roberto Sassu <roberto.sassu@huawei.com> - 3.14.2-69
+- add add-rw-perms-tpm-apache.patch
+
 * Sat Mar 13 2021 luhuaxin <1539327763@qq.com> - 3.14.2-68
 - add patches for system_resolved
 
