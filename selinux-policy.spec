@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 69
+Release: 70
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -76,6 +76,7 @@ Patch23: backport-selinux-tweak-selinux_get_enforce_mode-to-allow-stat.patch
 Patch24: backport-Allow-resolved-to-created-varlink-sockets-and-the-do.patch
 Patch25: backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
 Patch26: add-rw-perms-tpm-apache.patch
+Patch27: backport-Create-the-systemd_dbus_chat_resolved-compatibility-.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -741,6 +742,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Mar 18 2021 luhuaxin <1539327763@qq.com> - 3.14.2-70
+- add patches for creating compatibility interface of systemd_dbus_chat_resolved
+
 * Tue Mar 16 2021 Roberto Sassu <roberto.sassu@huawei.com> - 3.14.2-69
 - add add-rw-perms-tpm-apache.patch
 
