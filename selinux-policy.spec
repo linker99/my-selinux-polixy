@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 69
+Release: 70
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -69,6 +69,7 @@ Patch16: add-avc-for-openEuler-1.patch
 Patch17: add-firewalld-fc.patch
 Patch18: backport-systemd-allow-all-systemd-services-to-check-selinux-.patch
 Patch19: backport-Allow-dovecot-bind-to-smtp-ports.patch
+Patch20: allow-rpcbind-to-bind-all-port.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -735,6 +736,9 @@ exit 0
 %endif
 
 %changelog
+* Thu May 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-70
+- allow rpcbind to bind all port
+
 * Thu May 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-69
 - close selinux on sp2
 
