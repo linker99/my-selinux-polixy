@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 70
+Release: 71
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -77,6 +77,7 @@ Patch24: backport-Allow-resolved-to-created-varlink-sockets-and-the-do.patch
 Patch25: backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
 Patch26: add-rw-perms-tpm-apache.patch
 Patch27: backport-Create-the-systemd_dbus_chat_resolved-compatibility-.patch
+Patch28: allow-rpcbind-to-bind-all-port.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -742,6 +743,9 @@ exit 0
 %endif
 
 %changelog
+* Thu May 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-71
+- allow rpcbind to bind all port
+
 * Wed Mar 18 2021 luhuaxin <1539327763@qq.com> - 3.14.2-70
 - add patches for creating compatibility interface of systemd_dbus_chat_resolved
 
