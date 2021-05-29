@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 69
+Release: 70
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -70,6 +70,7 @@ Patch17: backport-Allow-dovecot-bind-to-smtp-ports.patch
 Patch18: backport-systemd-allow-all-systemd-services-to-check-selinux-.patch
 Patch19: add-firewalld-fc.patch
 Patch20: allow-rpcbind-to-bind-all-port.patch
+Patch21: backport-Allow-kdump_t-net_admin-capability.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -736,6 +737,9 @@ exit 0
 %endif
 
 %changelog
+* Sat May 29 2021 luhuaxin <1539327763@qq.com> - 3.14.2-70
+- allow kdump_t net_admin capability
+
 * Thu Mar 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-69
 - allow rpcbind to bind all port
 
