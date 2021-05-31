@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 71
+Release: 72
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -70,7 +70,43 @@ Patch17: add-firewalld-fc.patch
 Patch18: backport-systemd-allow-all-systemd-services-to-check-selinux-.patch
 Patch19: backport-Allow-dovecot-bind-to-smtp-ports.patch
 Patch20: allow-rpcbind-to-bind-all-port.patch
-Patch21: backport-Allow-kdump_t-net_admin-capability.patch
+Patch21: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
+
+Patch6000: backport-Allow-kdump_t-net_admin-capability.patch
+Patch6001: backport-Allow-systemd-logind-dbus-chat-with-fwupd.patch
+Patch6002: backport-Allow-auditd-manage-kerberos-host-rcache-files.patch
+Patch6003: backport-Add-dev_lock_all_blk_files-interface.patch
+Patch6005: backport-Define-named-file-transition-for-sshd-on-tmp-krb5_0..patch
+Patch6006: backport-Allow-nsswitch_domain-to-connect-to-systemd-machined.patch
+Patch6007: backport-Allow-unconfined_t-to-node_bind-icmp_sockets-in-node.patch
+Patch6008: backport-Create-macro-corenet_icmp_bind_generic_node.patch
+Patch6009: backport-Allow-traceroute_t-and-ping_t-to-bind-generic-nodes.patch
+Patch6010: backport-Allow-passwd-to-get-attributes-in-proc_t.patch
+Patch6011: backport-Allow-login_pgm-attribute-to-get-attributes-in-proc_.patch
+Patch6012: backport-Allow-syslogd_t-domain-to-read-write-tmpfs-systemd-b.patch
+Patch6013: backport-Allow-all-users-to-connect-to-systemd-userdbd-with-a.patch
+Patch6014: backport-Add-new-devices-and-filesystem-interfaces.patch
+Patch6015: backport-Add-lvm_dbus_send_msg-lvm_rw_var_run-interfaces.patch
+Patch6016: backport-Allow-domain-write-to-an-automount-unnamed-pipe.patch
+Patch6017: backport-Allow-dyntransition-from-sshd_t-to-unconfined_t.patch
+Patch6018: backport-Allow-initrc_t-create-run-chronyd-dhcp-directory-wit.patch
+Patch6019: backport-Update-systemd_resolved_read_pid-to-also-read-symlin.patch
+Patch6020: backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
+Patch6021: backport-Allow-systemd-logind-manage-init-s-pid-files.patch
+Patch6022: backport-Add-systemd_resolved_write_pid_sock_files-interface.patch
+Patch6023: backport-Allow-nsswitch-domain-write-to-systemd-resolved-PID-.patch
+Patch6024: backport-sysnetwork.if-avoid-directly-referencing-systemd_res.patch
+Patch6025: backport-Allow-stub-resolv.conf-to-be-a-symlink.patch
+Patch6026: backport-Allow-domain-stat-proc-filesystem.patch
+Patch6027: backport-Allow-domain-write-to-systemd-resolved-PID-socket-fi.patch
+Patch6028: backport-Allow-systemd-machined-manage-systemd-userdbd-runtim.patch
+Patch6029: backport-Allow-domain-stat-the-sys-filesystem.patch
+Patch6030: backport-Allow-login_userdomain-write-inaccessible-nodes.patch
+Patch6031: backport-Allow-local_login_t-get-attributes-of-tmpfs-filesyst.patch
+Patch6032: backport-Allow-dhcpc_t-domain-transition-to-chronyc_t.patch
+Patch6033: backport-Allow-nsswitch_domain-read-cgroup-files.patch
+Patch6034: backport-Allow-IPsec-and-certmonger-to-use-opencryptoki-servi.patch
+Patch6035: backport-Create-chronyd_pid_filetrans-interface.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -737,6 +773,44 @@ exit 0
 %endif
 
 %changelog
+* Mon May 31 2021 luhuaxin <1539327763@qq.com> - 3.14.2-72
+- backport some upstream patches
+  backport-Allow-systemd-logind-dbus-chat-with-fwupd.patch
+  backport-Allow-auditd-manage-kerberos-host-rcache-files.patch
+  backport-Add-dev_lock_all_blk_files-interface.patch
+  backport-Allow-systemd-machined-create-userdbd-runtime-sock-f.patch
+  backport-Define-named-file-transition-for-sshd-on-tmp-krb5_0..patch
+  backport-Allow-nsswitch_domain-to-connect-to-systemd-machined.patch
+  backport-Allow-unconfined_t-to-node_bind-icmp_sockets-in-node.patch
+  backport-Create-macro-corenet_icmp_bind_generic_node.patch
+  backport-Allow-traceroute_t-and-ping_t-to-bind-generic-nodes.patch
+  backport-Allow-passwd-to-get-attributes-in-proc_t.patch
+  backport-Allow-login_pgm-attribute-to-get-attributes-in-proc_.patch
+  backport-Allow-syslogd_t-domain-to-read-write-tmpfs-systemd-b.patch
+  backport-Allow-all-users-to-connect-to-systemd-userdbd-with-a.patch
+  backport-Add-new-devices-and-filesystem-interfaces.patch
+  backport-Add-lvm_dbus_send_msg-lvm_rw_var_run-interfaces.patch
+  backport-Allow-domain-write-to-an-automount-unnamed-pipe.patch
+  backport-Allow-dyntransition-from-sshd_t-to-unconfined_t.patch
+  backport-Allow-initrc_t-create-run-chronyd-dhcp-directory-wit.patch
+  backport-Update-systemd_resolved_read_pid-to-also-read-symlin.patch
+  backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
+  backport-Allow-systemd-logind-manage-init-s-pid-files.patch
+  backport-Add-systemd_resolved_write_pid_sock_files-interface.patch
+  backport-Allow-nsswitch-domain-write-to-systemd-resolved-PID-.patch
+  backport-sysnetwork.if-avoid-directly-referencing-systemd_res.patch
+  backport-Allow-stub-resolv.conf-to-be-a-symlink.patch
+  backport-Allow-domain-stat-proc-filesystem.patch
+  backport-Allow-domain-write-to-systemd-resolved-PID-socket-fi.patch
+  backport-Allow-systemd-machined-manage-systemd-userdbd-runtim.patch
+  backport-Allow-domain-stat-the-sys-filesystem.patch
+  backport-Allow-login_userdomain-write-inaccessible-nodes.patch
+  backport-Allow-local_login_t-get-attributes-of-tmpfs-filesyst.patch
+  backport-Allow-dhcpc_t-domain-transition-to-chronyc_t.patch
+  backport-Allow-nsswitch_domain-read-cgroup-files.patch
+  backport-Allow-IPsec-and-certmonger-to-use-opencryptoki-servi.patch
+  backport-Create-chronyd_pid_filetrans-interface.patch
+
 * Sat May 29 2021 luhuaxin <1539327763@qq.com> - 3.14.2-71
 - allow kdump_t net_admin capability
 
