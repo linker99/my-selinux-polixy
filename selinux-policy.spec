@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 73
+Release: 74
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -109,6 +109,7 @@ Patch6034: backport-Allow-IPsec-and-certmonger-to-use-opencryptoki-servi.patch
 Patch6035: backport-Create-chronyd_pid_filetrans-interface.patch
 Patch6036: backport-iptables.fc-Remove-duplicate-file-context-entries.patch
 Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
+Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -774,6 +775,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Jun 17 2021 luhuaxin <1539327763@qq.com> - 3.14.2-74
+- iptables.fc: Add missing legacy-restore and legacy-save entries
+
 * Mon Jun 7 2021 luhuaxin <1539327763@qq.com> - 3.14.2-73
 - fix context of ebtables
 
