@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 74
+Release: 75
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -420,7 +420,7 @@ echo "
 #     enforcing - SELinux security policy is enforced.
 #     permissive - SELinux prints warnings instead of enforcing.
 #     disabled - No SELinux policy is loaded.
-SELINUX=enforcing
+SELINUX=disabled
 # SELINUXTYPE= can take one of these three values:
 #     targeted - Targeted processes are protected,
 #     minimum - Modification of targeted policy. Only selected processes are protected. 
@@ -775,6 +775,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Jul 22 2021 luhuaxin <1539327763@qq.com> - 3.14.2-75
+- disable selinux on sp1
+
 * Thu Jun 17 2021 luhuaxin <1539327763@qq.com> - 3.14.2-74
 - iptables.fc: Add missing legacy-restore and legacy-save entries
 
