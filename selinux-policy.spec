@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 71
+Release: 72
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -112,6 +112,7 @@ Patch6035: backport-Create-chronyd_pid_filetrans-interface.patch
 Patch6036: backport-iptables.fc-Remove-duplicate-file-context-entries.patch
 Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
+Patch6039: add-qemu_exec_t-for-stratovirt.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -778,6 +779,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Aug 20 2021 mingyang <yangming73@huawei.com> -3.14.2-72
+- Add qemu_exec_t for stratovirt
+
 * Thu Jul 22 2021 lujie42 <572084868@qq.com> - 3.14.2-71
 - Add weak dep of selinux-policy-targeted
 
