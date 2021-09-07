@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 74
+Release: 75
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -116,6 +116,7 @@ Patch6039: backport-Allow-systemd-hostnamed-read-udev-runtime-data.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: add-avc-for-systemd-selinux-page.patch
+Patch9002: add-allow-rasdaemon-cap_sys_admin.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -782,6 +783,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Sep 7 2021 lujie42 <572084868@qq.com> - 3.14.2-75
+- Add allow rasdaemon cap_sys_admin
+
 * Sat Aug 28 2021 lujie42 <572084868@qq.com> - 3.14.2-74
 - Allow systemd hostnamed read udev runtime data
 
