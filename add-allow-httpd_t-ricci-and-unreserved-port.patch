@@ -1,0 +1,26 @@
+From 506238db3ce697e33fd55e0cf2c723675540d334 Mon Sep 17 00:00:00 2001
+From: lujie42 <572084868@qq.com>
+Date: Thu, 9 Sep 2021 17:02:15 +0800
+Subject: [PATCH] add allow httpd_t ricci and unreserved port
+
+Signed-off-by: lujie42 <572084868@qq.com>
+---
+ policy/modules/contrib/apache.te | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/policy/modules/contrib/apache.te b/policy/modules/contrib/apache.te
+index 390065c..f15bc7b 100644
+--- a/policy/modules/contrib/apache.te
++++ b/policy/modules/contrib/apache.te
+@@ -1842,3 +1842,8 @@ optional_policy(`
+         keystone_read_log(httpd_t)
+     ')
+ ')
++
++optional_policy(`
++    corenet_tcp_connect_ricci_port(httpd_t)
++    corenet_tcp_connect_unreserved_ports(httpd_t)
++')
+-- 
+1.8.3.1
+
