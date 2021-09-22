@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 75
+Release: 76
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -783,6 +783,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Sep 22 2021 lujie42 <572084868@qq.com> -3.14.2-76
+- Set httpd_can_network_connect bool true
+
 * Fri Sep 3 2021 lujie42 <572084868@qq.com> -3.14.2-75
 - Add allow rasdaemon cap_sys_admin
 
