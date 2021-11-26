@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 76
+Release: 77
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -113,6 +113,8 @@ Patch6036: backport-iptables.fc-Remove-duplicate-file-context-entries.patch
 Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
 Patch6039: backport-Allow-systemd-hostnamed-read-udev-runtime-data.patch
+Patch6040: backport-Add-file-context-for-.config-Yubico.patch
+Patch6041: backport-Change-transitions-for-.config-Yubico.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: add-avc-for-systemd-selinux-page.patch
@@ -783,6 +785,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Nov 26 2021 gaoyusong <gaoyusong1@huawei.com> - 3.14.2-77
+- Fix CVE-2020-24612
+
 * Wed Sep 15 2021 lujie42 <572084868@qq.com> - 3.14.2-76
 - set httpd_can_network_connect bool true
 
