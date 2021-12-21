@@ -1,80 +1,25 @@
-From 89ae7e3f5493d253cbe42e7950e426cd41433230 Mon Sep 17 00:00:00 2001
-From: guoxiaoqi <guoxiaoqi2@huawei.com>
-Date: Thu, 16 Jul 2020 19:09:57 +0800
+From dd92e4c3df1b07249810fb824bdddd2cee77c7eb Mon Sep 17 00:00:00 2001
+From: lujie42 <lujie42@huawei.com>
+Date: Tue, 21 Dec 2021 17:34:01 +0800
 Subject: [PATCH] add avc for systemd
 
-Signed-off-by: guoxiaoqi <guoxiaoqi2@huawei.com>
+Signed-off-by: lujie42 <lujie42@huawei.com>
 ---
- policy/modules/contrib/dbus.te   |  3 +++
- policy/modules/kernel/devices.if | 18 ++++++++++++++++++
- policy/modules/system/init.te    |  1 +
- policy/modules/system/systemd.te |  4 ++++
- 4 files changed, 26 insertions(+)
+ policy/modules/system/init.te | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/policy/modules/contrib/dbus.te b/policy/modules/contrib/dbus.te
-index 4cf41a5..2e2732d 100644
---- a/policy/modules/contrib/dbus.te
-+++ b/policy/modules/contrib/dbus.te
-@@ -384,6 +384,9 @@ optional_policy(`
- 	xserver_append_xdm_home_files(session_bus_type)
- ')
- 
-+# avc for openEuler
-+allow init_t session_dbusd_tmp_t:dir { read remove_name rmdir write };
-+allow init_t system_dbusd_var_run_t:sock_file read;
- ########################################
- #
- # Unconfined access to this module
-diff --git a/policy/modules/kernel/devices.if b/policy/modules/kernel/devices.if
-index eb8c5c6..846bb94 100644
---- a/policy/modules/kernel/devices.if
-+++ b/policy/modules/kernel/devices.if
-@@ -7361,3 +7361,21 @@ type kmsg_device_t;
- 
- allow $1 kmsg_device_t:chr_file read;
- ')
-+
-+########################################
-+## <summary>
-+##      Allow to read the clock device.
-+## </summary>
-+## <param name="domain">
-+##      <summary>
-+##      Domain to allow.
-+##      </summary>
-+## </param>
-+#
-+interface(`dev_read_clock_device',`
-+gen_require(`
-+type clock_device_t;
-+')
-+
-+allow $1 clock_device_t:chr_file read;
-+')
 diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
-index 6bccd0b..b7a4114 100644
+index 0aea278..b1ed998 100644
 --- a/policy/modules/system/init.te
 +++ b/policy/modules/system/init.te
-@@ -1951,3 +1951,4 @@ systemd_manage_faillog(init_t)
+@@ -735,6 +735,7 @@ auth_manage_passwd(init_t)
  kernel_netlink_audit_socket(init_t, getattr)
- dev_read_kernel_msg(init_t)
- logging_journal(init_t)
-+dev_read_clock_device(init_t)
-diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
-index 72f413c..0a65c1d 100644
---- a/policy/modules/system/systemd.te
-+++ b/policy/modules/system/systemd.te
-@@ -378,6 +378,10 @@ allow init_t systemd_logind_var_lib_t:dir { create mounton read };
- allow init_t systemd_logind_var_run_t:dir mounton;
- init_nnp_daemon_domain(systemd_hostnamed_t)
- init_nnp_daemon_domain(systemd_logind_t)
-+init_nnp_daemon_domain(systemd_coredump_t)
-+init_nnp_daemon_domain(systemd_initctl_t)
-+init_nnp_daemon_domain(systemd_localed_t)
-+init_nnp_daemon_domain(systemd_machined_t)
+ logging_access_journal(init_t)
+ dev_read_kmsg(init_t)
++dev_read_realtime_clock(init_t)
  
- ########################################
- #
+ ifdef(`distro_redhat',`
+     # it comes from setupr scripts used in systemd unit files
 -- 
 1.8.3.1
 
