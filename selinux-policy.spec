@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 75
+Release: 76
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -110,6 +110,8 @@ Patch6035: backport-Create-chronyd_pid_filetrans-interface.patch
 Patch6036: backport-iptables.fc-Remove-duplicate-file-context-entries.patch
 Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
+Patch6039: backport-Add-file-context-for-.config-Yubico.patch
+Patch6040: backport-Change-transitions-for-.config-Yubico.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -775,6 +777,9 @@ exit 0
 %endif
 
 %changelog
+* Sat Dec 25 2021 gaoyusong <gaoyusong1@huawei.com> - 3.14.2-76
+- Fix CVE-2020-24612
+
 * Thu Jun 17 2021 luhuaxin <1539327763@qq.com> - 3.14.2-75
 - iptables.fc: Add missing legacy-restore and legacy-save entries
 
