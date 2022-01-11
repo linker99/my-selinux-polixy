@@ -5,19 +5,22 @@
 %define BUILD_TARGETED 1
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
-%define POLICYVER 32
-%define POLICYCOREUTILSVER 3.0-5
-%define CHECKPOLICYVER 3.0
+%define POLICYVER 33
+%define POLICYCOREUTILSVER 3.2
+%define CHECKPOLICYVER 3.2
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
-Version: 3.14.2
-Release: 77
+Version: 35.5
+Release: 1
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
-Source0: https://github.com/fedora-selinux/selinux-policy/archive/9c84d687e0fef5d8e4e25273bd25f58c28a7c67c/selinux-policy-9c84d68.tar.gz
-Source1: https://github.com/fedora-selinux/selinux-policy-contrib/archive/27225b9de42be65760194536680c9d596f1a1895/selinux-policy-contrib-27225b9.tar.gz
+Source0: https://github.com/fedora-selinux/selinux-policy/archive/02b35cff10d8743e075379c062f565f2bb97c032/selinux-policy-02b35cf.tar.gz
+
+# Tool helps during policy development, to expand system m4 macros to raw allow rules
+# Git repo: https://github.com/fedora-selinux/macro-expander.git
+Source1: macro-expander
 
 # We obtain Source2~Source24 from https://src.fedoraproject.org/rpms/selinux-policy/tree/master
 Source2: modules-targeted-base.conf
@@ -50,75 +53,20 @@ Source24: rpm.macros
 Source35: container-selinux.tgz
 
 Patch0:  Allow-local_login-to-be-access-to-var-run-files-and-.patch
-Patch1:  access-to-iptables-run-file.patch
-Patch2:  add-access-to-faillog-file-for-systemd.patch
-Patch3:  add-allow-to-be-access-to-sssd-dir-and-file.patch
-Patch4:  add-allow-shadow-tool-to-access-sssd-var-lib-file-di.patch
-Patch5:  fix-selinux-label-for-hostname-digest-list.patch
-Patch6:  solve-shutdown-permission-denied-caused-by-dracut.patch
-Patch7:  add-allow-for-ldconfig-to-map-libsudo_util-so.patch
-Patch8:  add-avc-for-kmod.patch
-Patch9:  allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
-Patch10: add-avc-for-systemd-journald.patch
-Patch11: add-avc-for-systemd-hostnamed-and-systemd-logind.patch
-Patch12: add-avc-for-systemd.patch
-Patch13: allow-systemd-to-mount-unlabeled-filesystemd.patch
-Patch14: add_userman_access_run_dir.patch
-Patch15: allow-systemd-machined-create-userdbd-runtime-sock-file.patch
-Patch16: allow-systemd_machined_t-delete-userdbd-runtime-sock.patch
-Patch17: allow-systemd-hostnamed-and-logind-read-policy.patch
-Patch18: add-firewalld-fc.patch
-Patch19: add-allow-systemd-timedated-to-unlink-etc-link.patch
-Patch20: add-avc-for-openEuler-1.patch
-Patch21: backport-systemd-allow-all-systemd-services-to-check-selinux-.patch
-Patch22: backport-Allow-dovecot-bind-to-smtp-ports.patch
-Patch23: allow-rpcbind-to-bind-all-port.patch
+Patch1:  fix-selinux-label-for-hostname-digest-list.patch
+Patch2:  add-allow-for-ldconfig-to-map-libsudo_util-so.patch
+Patch3:  allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
+Patch4:  add_userman_access_run_dir.patch
+Patch5:  add-firewalld-fc.patch
+Patch6:  add-allow-systemd-timedated-to-unlink-etc-link.patch
+Patch7:  add-avc-for-openEuler-1.patch
+Patch8:  allow-rpcbind-to-bind-all-port.patch
+Patch9:  add-avc-for-systemd-journald.patch
+Patch10: add-avc-for-systemd.patch
 
-Patch6000: backport-Allow-kdump_t-net_admin-capability.patch
-Patch6001: backport-Allow-systemd-logind-dbus-chat-with-fwupd.patch
-Patch6002: backport-Allow-auditd-manage-kerberos-host-rcache-files.patch
-Patch6003: backport-Add-dev_lock_all_blk_files-interface.patch
-Patch6005: backport-Define-named-file-transition-for-sshd-on-tmp-krb5_0..patch
-Patch6006: backport-Allow-nsswitch_domain-to-connect-to-systemd-machined.patch
-Patch6007: backport-Allow-unconfined_t-to-node_bind-icmp_sockets-in-node.patch
-Patch6008: backport-Create-macro-corenet_icmp_bind_generic_node.patch
-Patch6009: backport-Allow-traceroute_t-and-ping_t-to-bind-generic-nodes.patch
-Patch6010: backport-Allow-passwd-to-get-attributes-in-proc_t.patch
-Patch6011: backport-Allow-login_pgm-attribute-to-get-attributes-in-proc_.patch
-Patch6012: backport-Allow-syslogd_t-domain-to-read-write-tmpfs-systemd-b.patch
-Patch6013: backport-Allow-all-users-to-connect-to-systemd-userdbd-with-a.patch
-Patch6014: backport-Add-new-devices-and-filesystem-interfaces.patch
-Patch6015: backport-Add-lvm_dbus_send_msg-lvm_rw_var_run-interfaces.patch
-Patch6016: backport-Allow-domain-write-to-an-automount-unnamed-pipe.patch
-Patch6017: backport-Allow-dyntransition-from-sshd_t-to-unconfined_t.patch
-Patch6018: backport-Allow-initrc_t-create-run-chronyd-dhcp-directory-wit.patch
-Patch6019: backport-Update-systemd_resolved_read_pid-to-also-read-symlin.patch
-Patch6020: backport-Allow-systemd-resolved-manage-its-private-runtime-sy.patch
-Patch6021: backport-Allow-systemd-logind-manage-init-s-pid-files.patch
-Patch6022: backport-Add-systemd_resolved_write_pid_sock_files-interface.patch
-Patch6023: backport-Allow-nsswitch-domain-write-to-systemd-resolved-PID-.patch
-Patch6024: backport-sysnetwork.if-avoid-directly-referencing-systemd_res.patch
-Patch6025: backport-Allow-stub-resolv.conf-to-be-a-symlink.patch
-Patch6026: backport-Allow-domain-stat-proc-filesystem.patch
-Patch6027: backport-Allow-domain-write-to-systemd-resolved-PID-socket-fi.patch
-Patch6028: backport-Allow-systemd-machined-manage-systemd-userdbd-runtim.patch
-Patch6029: backport-Allow-domain-stat-the-sys-filesystem.patch
-Patch6030: backport-Allow-login_userdomain-write-inaccessible-nodes.patch
-Patch6031: backport-Allow-local_login_t-get-attributes-of-tmpfs-filesyst.patch
-Patch6032: backport-Allow-dhcpc_t-domain-transition-to-chronyc_t.patch
-Patch6033: backport-Allow-nsswitch_domain-read-cgroup-files.patch
-Patch6034: backport-Allow-IPsec-and-certmonger-to-use-opencryptoki-servi.patch
-Patch6035: backport-Create-chronyd_pid_filetrans-interface.patch
-Patch6036: backport-iptables.fc-Remove-duplicate-file-context-entries.patch
-Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
-Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
-Patch6039: backport-Allow-systemd-hostnamed-read-udev-runtime-data.patch
-Patch6040: backport-Add-file-context-for-.config-Yubico.patch
-Patch6041: backport-Change-transitions-for-.config-Yubico.patch
+#Patch6000: backport-Allow-kdump_t-net_admin-capability.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
-Patch9001: add-avc-for-systemd-selinux-page.patch
-Patch9002: add-allow-rasdaemon-cap_sys_admin.patch 
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -243,13 +191,14 @@ if %{_sbindir}/selinuxenabled && [ "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT}.p
      %{_sbindir}/fixfiles -C ${FILE_CONTEXT}.pre restore &> /dev/null > /dev/null; \
      rm -f ${FILE_CONTEXT}.pre; \
 fi; \
+%{_sbindir}/restorecon -R /var/lib/rpm \
 if %{_sbindir}/restorecon -e /run/media -R /root /var/log /var/run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null;then \
     continue; \
 fi;
 
 %define preInstall() \
 if [ $1 -ne 1 ] && [ -s %{_sysconfdir}/selinux/config ]; then \
-     for MOD_NAME in ganesha ipa_custodia; do \
+     for MOD_NAME in ganesha ipa_custodia kdbus; do \
         if [ -d %{_sharedstatedir}/selinux/%1/active/modules/100/$MOD_NAME ]; then \
            %{_sbindir}/semodule -n -d $MOD_NAME; \
         fi; \
@@ -342,13 +291,8 @@ end
 %build
 
 %prep 
-%setup -n %{name}-contrib-27225b9de42be65760194536680c9d596f1a1895 -q -b 1
-tar -xf %{SOURCE35}
-contrib_path=`pwd`
-%setup -n %{name}-9c84d687e0fef5d8e4e25273bd25f58c28a7c67c -q
-
-refpolicy_path=`pwd`
-cp $contrib_path/* $refpolicy_path/policy/modules/contrib
+%setup -n %{name}-02b35cff10d8743e075379c062f565f2bb97c032 -q
+tar -C policy/modules/contrib -xf %{SOURCE35}
 
 %autopatch -p1
 
@@ -365,6 +309,8 @@ touch %{buildroot}%{_sysconfdir}/selinux/config
 touch %{buildroot}%{_sysconfdir}/sysconfig/selinux
 mkdir -p %{buildroot}%{_usr}/lib/tmpfiles.d/
 cp %{SOURCE21} %{buildroot}%{_usr}/lib/tmpfiles.d/
+mkdir -p %{buildroot}%{_bindir}
+install -m 755 %{SOURCE1} %{buildroot}%{_bindir}/
 
 mkdir -p %{buildroot}%{_datadir}/selinux/{targeted,mls,minimum,modules}/
 mkdir -p %{buildroot}%{_sharedstatedir}/selinux/{targeted,mls,minimum,modules}/
@@ -509,6 +455,7 @@ selinuxenabled && /usr/bin/sepolgen-ifgen 2>/dev/null
 exit 0
 
 %files devel
+%{_bindir}/macro-expander
 %dir %{_usr}/share/selinux/devel
 %dir %{_usr}/share/selinux/devel/include
 %{_usr}/share/selinux/devel/include/*
@@ -785,6 +732,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Jan 11 2022 lujie42 <lujie42@huawei.com> - 35.5-1
+- update selinux-policy-3.14.2 to selinux-policy-35.5-1
+
 * Fri Oct 8 2021 lujie42 <lujie42@huawei.com> -3.14.2-77
 - Fix CVE-2020-24612
 
@@ -853,7 +803,7 @@ exit 0
 * Sat May 29 2021 luhuaxin <1539327763@qq.com> - 3.14.2-67
 - allow kdump_t net_admin capability
 
-* Thu Mar 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-66
+* Sat Mar 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-66
 - allow rpcbind to bind all port
 
 * Fri Mar 5 2021 luhuaxin <1539327763@qq.com> - 3.14.2-65
@@ -873,7 +823,7 @@ exit 0
 * Thu Sep 24 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-61
 - add add-firewalld-fc.patch
 
-* Thu Sep 22 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-60
+* Tue Sep 22 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-60
 - add allow-systemd-hostnamed-and-logind-read-policy.patch
 
 * Thu Sep 17 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-59
