@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 1
+Release: 2
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -732,6 +732,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Feb 21 2022 lujie42 <lujie42@huawei.com> - 35.5-2
+- selinux-requires macro shouldn't depend on policycoreutils-python
+
 * Tue Jan 11 2022 lujie42 <lujie42@huawei.com> - 35.5-1
 - update selinux-policy-3.14.2 to selinux-policy-35.5-1
 
