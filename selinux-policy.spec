@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 2
+Release: 3
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -67,6 +67,7 @@ Patch10: add-avc-for-systemd.patch
 #Patch6000: backport-Allow-kdump_t-net_admin-capability.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
+Patch9001: fix-context-of-usr-bin-rpmdb.patch 
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -732,6 +733,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Feb 28 2022 lujie42 <lujie42@huawei.com> - 35.5-3
+- fix context of /usr/bin/rpmdb
+
 * Sat Feb 19 2022 lujie42 <lujie42@huawei.com> - 35.5-2
 - selinux_requires macro shouldn't depend on policycoreutils-python
 
