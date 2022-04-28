@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 3
+Release: 4
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -67,7 +67,8 @@ Patch10: add-avc-for-systemd.patch
 #Patch6000: backport-Allow-kdump_t-net_admin-capability.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
-Patch9001: fix-context-of-usr-bin-rpmdb.patch 
+Patch9001: fix-context-of-usr-bin-rpmdb.patch
+Patch9002: Add-permission-open-to-files_read_inherited_tmp_file.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -733,6 +734,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Apr 28 2022 luhuaxin <luhuaxin1@huawei.com> - 35.5-4
+- add open permission to files_read_inherited_tmp_file
+
 * Mon Feb 28 2022 lujie42 <lujie42@huawei.com> - 35.5-3
 - fix context of /usr/bin/rpmdb
 
