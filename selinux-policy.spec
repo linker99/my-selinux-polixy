@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 77
+Release: 78
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -112,6 +112,8 @@ Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
 Patch6039: backport-Add-file-context-for-.config-Yubico.patch
 Patch6040: backport-Change-transitions-for-.config-Yubico.patch
+
+Patch9000: allow-httpd-to-put-files-in-httpd-config-dir.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -777,6 +779,9 @@ exit 0
 %endif
 
 %changelog
+* Sat Jun 25 2022 luhuaxin <luhuaxin1@huawei.com> - 3.14.2-78
+- allow httpd create files in /etc/httpd
+
 * Sat Dec 25 2021 gaoyusong <gaoyusong1@huawei.com> - 3.14.2-77
 - fix CVE-2020-24612
 
