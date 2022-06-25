@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 4
+Release: 5
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -69,6 +69,7 @@ Patch10: add-avc-for-systemd.patch
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
 Patch9002: Add-permission-open-to-files_read_inherited_tmp_file.patch
+Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -734,6 +735,9 @@ exit 0
 %endif
 
 %changelog
+* Sat Jun 25 2022 luhuaxin <luhuaxin1@huawei.com> - 35.5-5
+- allow httpd to create files in /etc/httpd
+
 * Thu Apr 28 2022 luhuaxin <luhuaxin1@huawei.com> - 35.5-4
 - add open permission to files_read_inherited_tmp_file
 
