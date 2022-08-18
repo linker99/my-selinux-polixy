@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 6
+Release: 7
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -65,6 +65,7 @@ Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
 
 Patch6000: backport-Allow-domain-transition-to-sssd_t-and-role-access-to.patch
+Patch6001: backport-Allow-chage-domtrans-to-sssd.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -735,6 +736,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Aug 18 2022 xuwenlong <xuwenlong16@huawei.com> - 35.5-7
+- Allow chage domtrans to sssd
+
 * Mon Jun 27 2022 lujie <lujie54@huawei.com> - 35.5-6
 - Allow domain transition to sssd_t and role access to sssd 
 
