@@ -10,27 +10,57 @@ The dbus_delete_session_tmp_sock_files() interface was added.
 
 Addresses the following AVC denial:
 
-type=PROCTITLE msg=audit(13.1.2022 18:57:09.055:9086) : proctitle=/usr/lib/systemd/systemd-user-runtime-dir stop 1001
-type=PATH msg=audit(13.1.2022 18:57:09.055:9086) : item=1 name=bus inode=40 dev=00:3f mode=socket,666 ouid=staff ogid=staff rdev=00:00 obj=staff_u:object_r:session_dbusd_tmp_t:s0 nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
-type=PATH msg=audit(13.1.2022 18:57:09.055:9086) : item=0 name=/ inode=1 dev=00:3f mode=dir,700 ouid=staff ogid=staff rdev=00:00 obj=staff_u:object_r:user_tmp_t:s0 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
-type=SYSCALL msg=audit(13.1.2022 18:57:09.055:9086) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=0x3 a1=0x560b86610d9b a2=0x0 a3=0x78 items=2 ppid=1 pid=26510 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-user-ru exe=/usr/lib/systemd/systemd-user-runtime-dir subj=system_u:system_r:systemd_logind_t:s0 key=(null)
-type=AVC msg=audit(13.1.2022 18:57:09.055:9086) : avc:  denied  { unlink } for  pid=26510 comm=systemd-user-ru name=bus dev="tmpfs" ino=40 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=staff_u:object_r:session_dbusd_tmp_t:s0 tclass=sock_file permissive=1
+type=PROCTITLE msg=audit(13.1.2022 18:57:09.055:9086) : proctitle=/usr/lib/systemd/systemd-user-runtime-dir stop 100
+1
+type=PATH msg=audit(13.1.2022 18:57:09.055:9086) : item=1 name=bus inode=40 dev=00:3f mode=socket,666 ouid=staff ogi
+d=staff rdev=00:00 obj=staff_u:object_r:session_dbusd_tmp_t:s0 nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_
+fver=0 cap_frootid=0
+type=PATH msg=audit(13.1.2022 18:57:09.055:9086) : item=0 name=/ inode=1 dev=00:3f mode=dir,700 ouid=staff ogid=staf
+f rdev=00:00 obj=staff_u:object_r:user_tmp_t:s0 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_froo
+tid=0
+type=SYSCALL msg=audit(13.1.2022 18:57:09.055:9086) : arch=x86_64 syscall=unlinkat success=yes exit=0 a0=0x3 a1=0x56
+0b86610d9b a2=0x0 a3=0x78 items=2 ppid=1 pid=26510 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=
+root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-user-ru exe=/usr/lib/systemd/systemd-user-runtime-dir su
+bj=system_u:system_r:systemd_logind_t:s0 key=(null)
+type=AVC msg=audit(13.1.2022 18:57:09.055:9086) : avc:  denied  { unlink } for  pid=26510 comm=systemd-user-ru name=
+bus dev="tmpfs" ino=40 scontext=system_u:system_r:systemd_logind_t:s0 tcontext=staff_u:object_r:session_dbusd_tmp_t:
+s0 tclass=sock_file permissive=1
 
 Resolves: rhbz#2039671
 Signed-off-by: lujie54 <lujie54@huawei.com>
 ---
- policy/modules/contrib/dbus.if   | 18 ++++++++++++++++++
+ policy/modules/contrib/dbus.if   | 36 ++++++++++++++++++++++++++++++++++++
  policy/modules/system/systemd.te |  1 +
- 2 files changed, 19 insertions(+)
+ 2 files changed, 37 insertions(+)
 
 diff --git a/policy/modules/contrib/dbus.if b/policy/modules/contrib/dbus.if
-index 71c77a0..e04af61 100644
+index 6f923ad..70e7bcd 100644
 --- a/policy/modules/contrib/dbus.if
 +++ b/policy/modules/contrib/dbus.if
-@@ -883,6 +883,24 @@ interface(`dbus_write_session_tmp_sock_files',`
+@@ -863,6 +863,42 @@ interface(`dbus_manage_session_tmp_dirs',`
+ 	manage_dirs_pattern($1, session_dbusd_tmp_t, session_dbusd_tmp_t)
+ ')
  
- ########################################
- ## <summary>
++######################################
++## <summary>
++##      Write to session_dbusd tmp socket files.
++## </summary>
++## <param name="domain">
++##      <summary>
++##      Domain allowed access.
++##      </summary>
++## </param>
++#
++interface(`dbus_write_session_tmp_sock_files',`
++	gen_require(`
++		type session_dbusd_tmp_t;
++	')
++
++	write_sock_files_pattern($1, session_dbusd_tmp_t, session_dbusd_tmp_t)
++')
++
++########################################
++## <summary>
 +##      Delete session_dbusd tmp socket files.
 +## </summary>
 +## <param name="domain">
@@ -47,16 +77,14 @@ index 71c77a0..e04af61 100644
 +	delete_sock_files_pattern($1, session_dbusd_tmp_t, session_dbusd_tmp_t)
 +')
 +
-+########################################
-+## <summary>
+ ########################################
+ ## <summary>
  ## Allow systemctl dbus services
- ## </summary>
- ## <param name="domain">
 diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
-index 43fffdc..edd4354 100644
+index a62f1fe..2b54d0b 100644
 --- a/policy/modules/system/systemd.te
 +++ b/policy/modules/system/systemd.te
-@@ -364,6 +364,7 @@ optional_policy(`
+@@ -363,6 +363,7 @@ optional_policy(`
  optional_policy(`
  	dbus_connect_system_bus(systemd_logind_t)
  	dbus_system_bus_client(systemd_logind_t)
