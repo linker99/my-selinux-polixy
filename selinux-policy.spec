@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 9
+Release: 10
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -112,6 +112,28 @@ Patch6044: backport-Allow-login_userdomain-watch-various-files-and-dirs.patch
 Patch6045: backport-Allow-login_userdomain-watch-localization-directorie.patch
 Patch6046: backport-Allow-login_userdomain-watch-accountsd-lib-directori.patch
 Patch6047: backport-Allow-login_userdomain-watch-systemd-logind-PID-dire.patch
+Patch6048: backport-Allow-login_userdomain-watch-systemd-machined-PID-di.patch
+Patch6049: backport-Allow-login_userdomain-write-to-session_dbusd-tmp-so.patch
+Patch6050: backport-Allow-tumblerd-write-to-session_dbusd-tmp-socket-fil.patch
+Patch6051: backport-Allow-NetworkManager-talk-with-unconfined-user-over-.patch
+Patch6052: backport-Allow-timedatex-dbus-chat-with-xdm.patch
+Patch6053: backport-Allow-init-delete-generic-tmp-named-pipes.patch
+Patch6054: backport-Allow-alsa-bind-mixer-controls-to-led-triggers.patch
+Patch6055: backport-Allow-ModemManager-connect-to-the-unconfined-user-do.patch
+Patch6056: backport-Allow-systemd-services-watch-dbusd-pid-directory-and.patch
+Patch6057: backport-Allow-init-read-stratis-data-symlinks.patch
+Patch6058: backport-Allow-sanlock-get-attributes-of-filesystems-with-ext.patch
+Patch6059: backport-Add-the-map-permission-to-common_anon_inode_perm-per.patch
+Patch6060: backport-Update-chronyd_pid_filetrans-to-allow-create-dirs.patch
+Patch6061: backport-Allow-alsactl-set-group-Process-ID-of-a-process.patch
+Patch6062: backport-Allow-login_userdomain-read-systemd-runtime-files.patch
+Patch6063: backport-Allow-login_userdomain-watch-system-configuration-di.patch
+Patch6064: backport-Allow-login_userdomain-watch-library-and-fonts-dirs.patch
+Patch6065: backport-Allow-login_userdomain-map-var-lib-directories.patch
+Patch6066: backport-Allow-confined-sysadmin-to-use-tool-vipw.patch
+Patch6067: backport-Allow-sysadm_passwd_t-to-relabel-passwd-and-group-fi.patch
+Patch6068: backport-Allow-systemd-networkd-create-and-use-netlink-netfil.patch
+Patch6069: backport-Allow-iptables-list-cgroup-directories.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -782,6 +804,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-10
+- backport upstream patches
+
 * Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-9
 - backport upstream patches
 
