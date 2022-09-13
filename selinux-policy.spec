@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 7
+Release: 8
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -66,6 +66,30 @@ Patch10: add-avc-for-systemd.patch
 
 Patch6000: backport-Allow-domain-transition-to-sssd_t-and-role-access-to.patch
 Patch6001: backport-Allow-chage-domtrans-to-sssd.patch
+Patch6002: backport-Allow-domtrans-to-sssd_t-and-role-access-to-sssd.patch
+Patch6003: backport-Allow-tlp-dbus-chat-with-NetworkManager.patch
+Patch6004: backport-Allow-redis-get-attributes-of-filesystems-with-exten.patch
+Patch6005: backport-Allow-rpmdb-read-admin-home-config-files.patch
+Patch6006: backport-Allow-rpmdb-read-generic-SSL-certificates.patch
+Patch6007: backport-Allow-PID-1-and-dbus-broker-IPC-with-a-systemd-user-.patch
+Patch6008: backport-Allow-sudodomain-send-a-null-signal-to-sshd-processe.patch
+Patch6009: backport-Update-userdom_exec_user_tmp_files-with-an-entrypoin.patch
+Patch6010: backport-Allow-svnserve-send-mail-from-the-system.patch
+Patch6011: backport-Allow-cloud-init-dbus-chat-with-systemd-logind.patch
+Patch6012: backport-Allow-smbcontrol-use-additional-socket-types.patch
+Patch6013: backport-Allow-login_userdomain-open-read-map-system-journal.patch
+Patch6014: backport-Allow-lldpd-use-an-snmp-subagent-over-a-tcp-socket.patch
+Patch6015: backport-Allow-rhsmcertd-get-attributes-of-tmpfs_t-filesystem.patch
+Patch6016: backport-Allow-dnsmasq-watch-etc-dnsmasq.d-directories.patch
+Patch6017: backport-Allow-systemd-read-unlabeled-symbolic-links.patch
+Patch6018: backport-Allow-sudodomains-execute-passwd-in-the-passwd-domai.patch
+Patch6019: backport-Allow-userdomains-use-pam_ssh_agent_auth-for-passwor.patch
+Patch6020: backport-Allow-sysadm-execute-sysadmctl-in-sysadm_t-domain-us.patch
+Patch6021: backport-Allow-haproxy-get-attributes-of-cgroup-filesystems.patch
+Patch6022: backport-Allow-haproxy-get-attributes-of-filesystems-with-ext.patch
+Patch6023: backport-Allow-lldpd-connect-to-snmpd-with-a-unix-domain-stre.patch
+Patch6024: backport-Allow-admin-userdomains-use-socketpair.patch
+Patch6025: backport-Ensure-that-run-systemd-are-properly-labeled.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -736,6 +760,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Sep 2 2022 lujie <lujie54@huawei.com> - 35.5-8
+- backport upstream patches
+
 * Thu Aug 18 2022 xuwenlong <xuwenlong16@huawei.com> - 35.5-7
 - Allow chage domtrans to sssd
 
