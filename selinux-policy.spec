@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 8
+Release: 9
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -90,6 +90,28 @@ Patch6022: backport-Allow-haproxy-get-attributes-of-filesystems-with-ext.patch
 Patch6023: backport-Allow-lldpd-connect-to-snmpd-with-a-unix-domain-stre.patch
 Patch6024: backport-Allow-admin-userdomains-use-socketpair.patch
 Patch6025: backport-Ensure-that-run-systemd-are-properly-labeled.patch
+Patch6026: backport-Allow-fcoemon-request-the-kernel-to-load-a-module.patch
+Patch6027: backport-Allow-virt_domain-map-vhost-devices.patch
+Patch6028: backport-Allow-smbcontrol-read-the-network-state-information.patch
+Patch6029: backport-Allow-sssd_kcm-read-and-write-z90crypt-device.patch
+Patch6030: backport-Allow-gssproxy-read-and-write-z90crypt-device.patch
+Patch6031: backport-Allow-gssproxy-read-write-and-map-ica-tmpfs-files.patch
+Patch6032: backport-Allow-gssproxy-access-to-various-system-files.patch
+Patch6033: backport-Allow-tlp-read-its-systemd-unit.patch
+Patch6034: backport-Allow-sshd-read-filesystem-sysctl-files.patch
+Patch6035: backport-Allow-sysadm_t-start-and-stop-transient-services.patch
+Patch6036: backport-Allow-administrative-users-the-bpf-capability.patch
+Patch6037: backport-Allow-kpropd-get-attributes-of-cgroup-filesystems.patch
+Patch6038: backport-Allow-systemd-logind-delete-session_dbusd-tmp-socket.patch
+Patch6039: backport-Allow-login_userdomain-create-session_dbusd-tmp-sock.patch
+Patch6040: backport-Allow-systemd-coredump-read-and-write-usermodehelper.patch
+Patch6041: backport-Allow-systemd-coredump-userns-capabilities-and-root-.patch
+Patch6042: backport-Allow-systemd-io-bridge-ioctl-rpm_script_t.patch
+Patch6043: backport-Allow-login_userdomain-watch-generic-directories-in-.patch
+Patch6044: backport-Allow-login_userdomain-watch-various-files-and-dirs.patch
+Patch6045: backport-Allow-login_userdomain-watch-localization-directorie.patch
+Patch6046: backport-Allow-login_userdomain-watch-accountsd-lib-directori.patch
+Patch6047: backport-Allow-login_userdomain-watch-systemd-logind-PID-dire.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -760,6 +782,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-9
+- backport upstream patches
+
 * Fri Sep 2 2022 lujie <lujie54@huawei.com> - 35.5-8
 - backport upstream patches
 
