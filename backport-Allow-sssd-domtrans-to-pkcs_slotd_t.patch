@@ -1,0 +1,75 @@
+From b22b33e612363001d74e283e53b04192a51f7c5f Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 14 Apr 2022 19:31:18 +0200
+Subject: [PATCH] Allow sssd domtrans to pkcs_slotd_t
+
+Reference: https://gitbub.com/fedora-selinux/selinux-policy/commit/b22b33e612363001d74e283e53b04192a51f7c5f
+Conflict: NA
+
+When sssd is configured to use smart cards login, any authentication
+(e.g. sudo) will raise this AVC meaning smart card login was prevented
+from working:
+
+type=AVC msg=audit(1620803381.118:24793): avc:  denied  { getattr } for  pid=667312 comm="p11_child" path="/usr/sbin/pkcsslotd" dev="dm-1" ino=1581455 scontext=system_u:system_r:sssd_t:s0 tcontext=system_u:object_r:pkcs_slotd_exec_t:s0 tclass=file permissive=0
+
+Sudo uses pam to authenticate a user. In pam stack, there is the sssd
+pam module which talks through some IPC to sssd's p11_child.
+This sssd's p11_child loads through p11-kit every pkcs11 module
+installed in the system, which includes the opencryptoki pkcs11 module.
+Opencryptoki pkcs11 module talks through some IPC to pkcsslotd daemon,
+handling the communication with HW devices or soft tokens.
+
+The pkcs_domtrans() interface was added.
+
+Resolves: rhbz#1959705
+Signed-off-by: lujie54 <lujie54@huawei.com>
+---
+ policy/modules/contrib/pkcs.if | 19 +++++++++++++++++++
+ policy/modules/contrib/sssd.te |  1 +
+ 2 files changed, 20 insertions(+)
+
+diff --git a/policy/modules/contrib/pkcs.if b/policy/modules/contrib/pkcs.if
+index 423d061..eb97d23 100644
+--- a/policy/modules/contrib/pkcs.if
++++ b/policy/modules/contrib/pkcs.if
+@@ -118,6 +118,25 @@ interface(`pkcs_getattr_exec_files',`
+ 
+ ########################################
+ ## <summary>
++##	Transition to pkcs_slotd
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`pkcs_domtrans',`
++	gen_require(`
++		type pkcs_slotd_t, pkcs_slotd_exec_t;
++	')
++
++	corecmd_search_bin($1)
++	domtrans_pattern($1, pkcs_slotd_exec_t, pkcs_slotd_t)
++')
++
++########################################
++## <summary>
+ ##	Create specific objects in the tmpfs directories
+ ##	with a private type.
+ ## </summary>
+diff --git a/policy/modules/contrib/sssd.te b/policy/modules/contrib/sssd.te
+index 80c0b62..f5c7d98 100644
+--- a/policy/modules/contrib/sssd.te
++++ b/policy/modules/contrib/sssd.te
+@@ -221,6 +221,7 @@ optional_policy(`
+ ')
+ 
+ optional_policy(`
++	pkcs_domtrans(sssd_t)
+     pkcs_read_lock(sssd_t)
+ ')
+ 
+-- 
+1.8.3.1
+
