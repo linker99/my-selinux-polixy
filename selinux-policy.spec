@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 10
+Release: 11
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -134,6 +134,27 @@ Patch6066: backport-Allow-confined-sysadmin-to-use-tool-vipw.patch
 Patch6067: backport-Allow-sysadm_passwd_t-to-relabel-passwd-and-group-fi.patch
 Patch6068: backport-Allow-systemd-networkd-create-and-use-netlink-netfil.patch
 Patch6069: backport-Allow-iptables-list-cgroup-directories.patch
+Patch6070: backport-filesystem-add-fs_use_trans-for-ramfs.patch
+Patch6071: backport-Allow-userdomain-read-symlinks-in-var-lib.patch
+Patch6072: backport-Allow-systemd-sysctl-read-the-security-state-informa.patch
+Patch6073: backport-Allow-sosreport-dbus-chat-abrt-systemd-timedatex.patch
+Patch6074: backport-Allow-chronyd-send-a-message-to-sosreport-over-datag.patch
+Patch6075: backport-Allow-systemd-logind-dbus-chat-with-sosreport.patch
+Patch6076: backport-Allow-init-watch-and-watch_reads-user-ttys.patch
+Patch6077: backport-Allow-rngd-drop-privileges-via-setuid-setgid-setcap.patch
+Patch6078: backport-Allow-rpmdb-create-directory-in-usr-lib-sysimage.patch
+Patch6079: backport-Label-var-run-ecblp0-pipe-with-cupsd_var_run_t.patch
+Patch6080: backport-Add-systemd_getattr_generic_unit_files-interface.patch
+Patch6081: backport-Allow-chronyd-talk-with-unconfined-user-over-unix-do.patch
+Patch6082: backport-Add-the-init_append_stream_sockets-interface.patch
+Patch6083: backport-Add-the-corecmd_watch_bin_dirs-interface.patch
+Patch6084: backport-Allow-pcscd-the-sys_ptrace-userns-capability.patch
+Patch6085: backport-Allow-system-dbus-daemon-watch-generic-directories-i.patch
+Patch6086: backport-Allow-pppd-create-a-file-in-the-locks-directory.patch
+Patch6087: backport-Allow-keepalived-setsched-and-sys_nice.patch
+Patch6088: backport-Allow-sssd-domtrans-to-pkcs_slotd_t.patch
+Patch6089: backport-Allow-systemd-gpt-auto-generator-create-and-use-netl.patch
+Patch6090: backport-Support-using-systemd-update-helper-in-rpm-scriptlet.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -804,6 +825,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-11
+- backport upstream patches
+
 * Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-10
 - backport upstream patches
 
