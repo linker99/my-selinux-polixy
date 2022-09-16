@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 11
+Release: 12
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -155,6 +155,25 @@ Patch6087: backport-Allow-keepalived-setsched-and-sys_nice.patch
 Patch6088: backport-Allow-sssd-domtrans-to-pkcs_slotd_t.patch
 Patch6089: backport-Allow-systemd-gpt-auto-generator-create-and-use-netl.patch
 Patch6090: backport-Support-using-systemd-update-helper-in-rpm-scriptlet.patch
+Patch6091: backport-Allow-systemd-watch-and-watch_reads-user-ptys.patch
+Patch6092: backport-Allow-iscsid-the-sys_ptrace-userns-capability.patch
+Patch6093: backport-Allow-firewalld-read-the-contents-of-the-sysfs-files.patch
+Patch6094: backport-Allow-domain-use-userfaultfd-over-all-domains.patch
+Patch6095: backport-Add-permissions-to-manage-lnk_files-into-gnome_manag.patch
+Patch6096: backport-Allow-dhclient-manage-pid-files-used-by-chronyd.patch
+Patch6097: backport-Add-the-userdom_prog_run_bpf_userdomain-interface.patch
+Patch6098: backport-Allow-sysadm_t-to-run-bpftool-on-the-userdomain-attr.patch
+Patch6099: backport-Allow-pmie-read-network-state-information-and-networ.patch
+Patch6100: backport-Allow-pmdalinux-read-files-on-an-nfsd-filesystem.patch
+Patch6101: backport-Allow-some-domains-use-sd_notify.patch
+Patch6102: backport-Do-not-allow-login_userdomain-use-sd_notify.patch
+Patch6103: backport-Allow-services-execute-systemd-notify.patch
+Patch6104: backport-Allow-openvswitch-search-tracefs-dirs.patch
+Patch6105: backport-Allow-openvswitch-use-its-private-tmpfs-files-and-di.patch
+Patch6106: backport-Allow-openvswitch-fsetid-capability.patch
+Patch6107: backport-Allow-launch-xenstored-read-filesystem-sysctls.patch
+Patch6108: backport-Allow-login_userdomain-check-status-of-mount-units.patch
+Patch6109: backport-Allow-xdm-read-the-kernel-key-ring.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -825,6 +844,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Sep 15 2022 lujie <lujie54@huawei.com> - 35.5-12
+- backport upstream patches
+
 * Tue Sep 13 2022 lujie <lujie54@huawei.com> - 35.5-11
 - backport upstream patches
 
