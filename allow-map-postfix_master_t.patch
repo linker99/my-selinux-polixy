@@ -1,0 +1,24 @@
+From 88bba24aac779da470bcf30dcb851d64a2352e9b Mon Sep 17 00:00:00 2001
+From: xwx1057739 <xinghe2@h-partners.com>
+Date: Mon, 19 Sep 2022 15:37:00 +0800
+Subject: [PATCH] allow map postfix_master_t
+
+---
+ policy/modules/contrib/postfix.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/contrib/postfix.te b/policy/modules/contrib/postfix.te
+index 257b589..b160137 100644
+--- a/policy/modules/contrib/postfix.te
++++ b/policy/modules/contrib/postfix.te
+@@ -854,3 +854,7 @@ optional_policy(`
+ optional_policy(`
+ 	udev_read_db(postfix_domain)
+ ')
++
++optional_policy(`
++    mta_map_aliases(postfix_master_t)
++')
+-- 
+2.33.0
+
