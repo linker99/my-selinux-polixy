@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 13
+Release: 14
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -174,6 +174,23 @@ Patch6106: backport-Allow-openvswitch-fsetid-capability.patch
 Patch6107: backport-Allow-launch-xenstored-read-filesystem-sysctls.patch
 Patch6108: backport-Allow-login_userdomain-check-status-of-mount-units.patch
 Patch6109: backport-Allow-xdm-read-the-kernel-key-ring.patch
+Patch6110: backport-Allow-ssh-client-read-kerberos-homedir-config-files.patch
+Patch6111: backport-Allow-ipsec_t-read-write-tpm-devices.patch
+Patch6112: backport-Allow-httpd-read-network-sysctls.patch
+Patch6113: backport-Allow-pcp-pmcd-search-tracefs-and-acct_data-dirs.patch
+Patch6114: backport-Allow-systemd-gpt-auto-generator-to-check-for-empty-.patch
+Patch6115: backport-Allow-login_userdomain-watch-various-directories.patch
+Patch6116: backport-Allow-staff_u-and-user_u-users-write-to-bolt-pipe.patch
+Patch6117: backport-Allow-login_userdomain-write-to-boltd-named-pipes.patch
+Patch6118: backport-Allow-utempter-append-to-login_userdomain-stream.patch
+Patch6119: backport-blueman-mechanism-can-read-.local-lib-python-site-pa.patch
+Patch6120: backport-Allow-init-read-write-inherited-user-fifo-files.patch
+Patch6121: backport-Add-numad-the-ipc_owner-capability.patch
+Patch6122: backport-Add-bgpd-sys_chroot-capability.patch
+Patch6123: backport-Allow-init-remount-all-file_type-filesystems.patch
+Patch6124: backport-Allow-xenstored-change-its-hard-resource-limits.patch
+Patch6125: backport-Allow-init-map-its-private-tmp-files.patch
+Patch6126: backport-Allow-sss-daemons-read-write-unnamed-pipes-of-cloud-.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -845,6 +862,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Nov 27 2022 lujie <lujie54@huawei.com> - 35.5-14
+- backport upstream patches
+
 * Mon Sep 19 2022 xinghe <xinghe2@h-partners.com> - 35.5-13
 - allow map postfix_master_t
 
