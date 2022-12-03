@@ -1,7 +1,7 @@
 From 076002627934ea3f9ec59de1dde25a840bd1a452 Mon Sep 17 00:00:00 2001
 From: HuaxinLuGitee <1539327763@qq.com>
 Date: Sun, 13 Dec 2020 14:48:26 +0800
-Subject: [PATCH] add-avc-for-openEuler-1
+Subject: [PATCH] add-avc-for-os-1
 
 ---
  policy/modules/contrib/firewalld.te | 2 ++
