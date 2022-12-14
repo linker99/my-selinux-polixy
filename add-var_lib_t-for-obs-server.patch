@@ -1,0 +1,24 @@
+From 9e7850609bc85ac2f176393baa14edd364ce9ddd Mon Sep 17 00:00:00 2001
+From: wang--ge <wang__ge@126.com>
+Date: Tue, 13 Dec 2022 19:29:22 +0800
+Subject: [PATCH] add var_lib_t for obs server
+
+---
+ policy/modules/system/miscfiles.fc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/miscfiles.fc b/policy/modules/system/miscfiles.fc
+index a71b638..b731a4f 100644
+--- a/policy/modules/system/miscfiles.fc
++++ b/policy/modules/system/miscfiles.fc
+@@ -35,6 +35,7 @@ ifdef(`distro_redhat',`
+ #
+ /srv/([^/]*/)?ftp(/.*)?		gen_context(system_u:object_r:public_content_t,s0)
+ /srv/([^/]*/)?rsync(/.*)?	gen_context(system_u:object_r:public_content_t,s0)
++/srv/obs(/.*)?			gen_context(system_u:object_r:var_lib_t,s0)
+ 
+ #
+ # /usr
+-- 
+2.27.0
+
