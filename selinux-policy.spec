@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 75
+Release: 76
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -116,6 +116,7 @@ BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils
 Requires(pre):  policycoreutils >= %{POLICYCOREUTILSVER}
 Requires(post): /bin/awk /usr/bin/sha512sum
 Requires: rpm-plugin-selinux
+Suggests: selinux-policy-targeted
 
 %description 
 SELinux Base package for SELinux Reference Policy - modular.
@@ -775,6 +776,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Dec 23 2022 lixiao<lixiaoemail2017@163.com> - 3.14.2-76
+- add weak dep of selinux-policy-targeted
+
 * Thu Jun 17 2021 luhuaxin <1539327763@qq.com> - 3.14.2-75
 - iptables.fc: Add missing legacy-restore and legacy-save entries
 
