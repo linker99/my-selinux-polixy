@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 16
+Release: 17
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -197,6 +197,7 @@ Patch9001: fix-context-of-usr-bin-rpmdb.patch
 Patch9002: Add-permission-open-to-files_read_inherited_tmp_file.patch
 Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9004: allow-map-postfix_master_t.patch
+Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -865,6 +866,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Dec 29 2022 lixiao<lixiaoemail2017@163.com> - 35.5-17
+- add rule for hostnamed to rpmscript dbus chat
+
 * Sat Dec 24 2022 lixiao<lixiaoemail2017@163.com> - 35.5-16
 - add the dependency between packages
 
