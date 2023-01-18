@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 14
+Release: 15
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -59,7 +59,7 @@ Patch3:  allow-ipmievd-to-read-the-process-state-proc-pid-of-.patch
 Patch4:  add_userman_access_run_dir.patch
 Patch5:  add-firewalld-fc.patch
 Patch6:  add-allow-systemd-timedated-to-unlink-etc-link.patch
-Patch7:  add-avc-for-openEuler-1.patch
+Patch7:  add-avc-for-os-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
@@ -862,6 +862,9 @@ exit 0
 %endif
 
 %changelog
+* Sun Dec 3 2022 lujie <lujie54@huawei.com> - 35.5-15
+- modify the patch name for the problem of vendor hard code
+
 * Sun Nov 27 2022 lujie <lujie54@huawei.com> - 35.5-14
 - backport upstream patches
 
