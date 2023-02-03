@@ -6,17 +6,17 @@
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
 %define POLICYVER 33
-%define POLICYCOREUTILSVER 3.2
+%define POLICYCOREUTILSVER 3.4
 %define CHECKPOLICYVER 3.2
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
-Version: 35.5
-Release: 17
+Version: 38.6
+Release: 1
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
-Source0: https://github.com/fedora-selinux/selinux-policy/archive/02b35cff10d8743e075379c062f565f2bb97c032/selinux-policy-02b35cf.tar.gz
+Source0: https://github.com/fedora-selinux/selinux-policy/archive/refs/tags/v38.6.tar.gz
 
 # Tool helps during policy development, to expand system m4 macros to raw allow rules
 # Git repo: https://github.com/fedora-selinux/macro-expander.git
@@ -63,134 +63,6 @@ Patch7:  add-avc-for-os-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
-
-Patch6000: backport-Allow-domain-transition-to-sssd_t-and-role-access-to.patch
-Patch6001: backport-Allow-chage-domtrans-to-sssd.patch
-Patch6002: backport-Allow-domtrans-to-sssd_t-and-role-access-to-sssd.patch
-Patch6003: backport-Allow-tlp-dbus-chat-with-NetworkManager.patch
-Patch6004: backport-Allow-redis-get-attributes-of-filesystems-with-exten.patch
-Patch6005: backport-Allow-rpmdb-read-admin-home-config-files.patch
-Patch6006: backport-Allow-rpmdb-read-generic-SSL-certificates.patch
-Patch6007: backport-Allow-PID-1-and-dbus-broker-IPC-with-a-systemd-user-.patch
-Patch6008: backport-Allow-sudodomain-send-a-null-signal-to-sshd-processe.patch
-Patch6009: backport-Update-userdom_exec_user_tmp_files-with-an-entrypoin.patch
-Patch6010: backport-Allow-svnserve-send-mail-from-the-system.patch
-Patch6011: backport-Allow-cloud-init-dbus-chat-with-systemd-logind.patch
-Patch6012: backport-Allow-smbcontrol-use-additional-socket-types.patch
-Patch6013: backport-Allow-login_userdomain-open-read-map-system-journal.patch
-Patch6014: backport-Allow-lldpd-use-an-snmp-subagent-over-a-tcp-socket.patch
-Patch6015: backport-Allow-rhsmcertd-get-attributes-of-tmpfs_t-filesystem.patch
-Patch6016: backport-Allow-dnsmasq-watch-etc-dnsmasq.d-directories.patch
-Patch6017: backport-Allow-systemd-read-unlabeled-symbolic-links.patch
-Patch6018: backport-Allow-sudodomains-execute-passwd-in-the-passwd-domai.patch
-Patch6019: backport-Allow-userdomains-use-pam_ssh_agent_auth-for-passwor.patch
-Patch6020: backport-Allow-sysadm-execute-sysadmctl-in-sysadm_t-domain-us.patch
-Patch6021: backport-Allow-haproxy-get-attributes-of-cgroup-filesystems.patch
-Patch6022: backport-Allow-haproxy-get-attributes-of-filesystems-with-ext.patch
-Patch6023: backport-Allow-lldpd-connect-to-snmpd-with-a-unix-domain-stre.patch
-Patch6024: backport-Allow-admin-userdomains-use-socketpair.patch
-Patch6025: backport-Ensure-that-run-systemd-are-properly-labeled.patch
-Patch6026: backport-Allow-fcoemon-request-the-kernel-to-load-a-module.patch
-Patch6027: backport-Allow-virt_domain-map-vhost-devices.patch
-Patch6028: backport-Allow-smbcontrol-read-the-network-state-information.patch
-Patch6029: backport-Allow-sssd_kcm-read-and-write-z90crypt-device.patch
-Patch6030: backport-Allow-gssproxy-read-and-write-z90crypt-device.patch
-Patch6031: backport-Allow-gssproxy-read-write-and-map-ica-tmpfs-files.patch
-Patch6032: backport-Allow-gssproxy-access-to-various-system-files.patch
-Patch6033: backport-Allow-tlp-read-its-systemd-unit.patch
-Patch6034: backport-Allow-sshd-read-filesystem-sysctl-files.patch
-Patch6035: backport-Allow-sysadm_t-start-and-stop-transient-services.patch
-Patch6036: backport-Allow-administrative-users-the-bpf-capability.patch
-Patch6037: backport-Allow-kpropd-get-attributes-of-cgroup-filesystems.patch
-Patch6038: backport-Allow-systemd-logind-delete-session_dbusd-tmp-socket.patch
-Patch6039: backport-Allow-login_userdomain-create-session_dbusd-tmp-sock.patch
-Patch6040: backport-Allow-systemd-coredump-read-and-write-usermodehelper.patch
-Patch6041: backport-Allow-systemd-coredump-userns-capabilities-and-root-.patch
-Patch6042: backport-Allow-systemd-io-bridge-ioctl-rpm_script_t.patch
-Patch6043: backport-Allow-login_userdomain-watch-generic-directories-in-.patch
-Patch6044: backport-Allow-login_userdomain-watch-various-files-and-dirs.patch
-Patch6045: backport-Allow-login_userdomain-watch-localization-directorie.patch
-Patch6046: backport-Allow-login_userdomain-watch-accountsd-lib-directori.patch
-Patch6047: backport-Allow-login_userdomain-watch-systemd-logind-PID-dire.patch
-Patch6048: backport-Allow-login_userdomain-watch-systemd-machined-PID-di.patch
-Patch6049: backport-Allow-login_userdomain-write-to-session_dbusd-tmp-so.patch
-Patch6050: backport-Allow-tumblerd-write-to-session_dbusd-tmp-socket-fil.patch
-Patch6051: backport-Allow-NetworkManager-talk-with-unconfined-user-over-.patch
-Patch6052: backport-Allow-timedatex-dbus-chat-with-xdm.patch
-Patch6053: backport-Allow-init-delete-generic-tmp-named-pipes.patch
-Patch6054: backport-Allow-alsa-bind-mixer-controls-to-led-triggers.patch
-Patch6055: backport-Allow-ModemManager-connect-to-the-unconfined-user-do.patch
-Patch6056: backport-Allow-systemd-services-watch-dbusd-pid-directory-and.patch
-Patch6057: backport-Allow-init-read-stratis-data-symlinks.patch
-Patch6058: backport-Allow-sanlock-get-attributes-of-filesystems-with-ext.patch
-Patch6059: backport-Add-the-map-permission-to-common_anon_inode_perm-per.patch
-Patch6060: backport-Update-chronyd_pid_filetrans-to-allow-create-dirs.patch
-Patch6061: backport-Allow-alsactl-set-group-Process-ID-of-a-process.patch
-Patch6062: backport-Allow-login_userdomain-read-systemd-runtime-files.patch
-Patch6063: backport-Allow-login_userdomain-watch-system-configuration-di.patch
-Patch6064: backport-Allow-login_userdomain-watch-library-and-fonts-dirs.patch
-Patch6065: backport-Allow-login_userdomain-map-var-lib-directories.patch
-Patch6066: backport-Allow-confined-sysadmin-to-use-tool-vipw.patch
-Patch6067: backport-Allow-sysadm_passwd_t-to-relabel-passwd-and-group-fi.patch
-Patch6068: backport-Allow-systemd-networkd-create-and-use-netlink-netfil.patch
-Patch6069: backport-Allow-iptables-list-cgroup-directories.patch
-Patch6070: backport-filesystem-add-fs_use_trans-for-ramfs.patch
-Patch6071: backport-Allow-userdomain-read-symlinks-in-var-lib.patch
-Patch6072: backport-Allow-systemd-sysctl-read-the-security-state-informa.patch
-Patch6073: backport-Allow-sosreport-dbus-chat-abrt-systemd-timedatex.patch
-Patch6074: backport-Allow-chronyd-send-a-message-to-sosreport-over-datag.patch
-Patch6075: backport-Allow-systemd-logind-dbus-chat-with-sosreport.patch
-Patch6076: backport-Allow-init-watch-and-watch_reads-user-ttys.patch
-Patch6077: backport-Allow-rngd-drop-privileges-via-setuid-setgid-setcap.patch
-Patch6078: backport-Allow-rpmdb-create-directory-in-usr-lib-sysimage.patch
-Patch6079: backport-Label-var-run-ecblp0-pipe-with-cupsd_var_run_t.patch
-Patch6080: backport-Add-systemd_getattr_generic_unit_files-interface.patch
-Patch6081: backport-Allow-chronyd-talk-with-unconfined-user-over-unix-do.patch
-Patch6082: backport-Add-the-init_append_stream_sockets-interface.patch
-Patch6083: backport-Add-the-corecmd_watch_bin_dirs-interface.patch
-Patch6084: backport-Allow-pcscd-the-sys_ptrace-userns-capability.patch
-Patch6085: backport-Allow-system-dbus-daemon-watch-generic-directories-i.patch
-Patch6086: backport-Allow-pppd-create-a-file-in-the-locks-directory.patch
-Patch6087: backport-Allow-keepalived-setsched-and-sys_nice.patch
-Patch6088: backport-Allow-sssd-domtrans-to-pkcs_slotd_t.patch
-Patch6089: backport-Allow-systemd-gpt-auto-generator-create-and-use-netl.patch
-Patch6090: backport-Support-using-systemd-update-helper-in-rpm-scriptlet.patch
-Patch6091: backport-Allow-systemd-watch-and-watch_reads-user-ptys.patch
-Patch6092: backport-Allow-iscsid-the-sys_ptrace-userns-capability.patch
-Patch6093: backport-Allow-firewalld-read-the-contents-of-the-sysfs-files.patch
-Patch6094: backport-Allow-domain-use-userfaultfd-over-all-domains.patch
-Patch6095: backport-Add-permissions-to-manage-lnk_files-into-gnome_manag.patch
-Patch6096: backport-Allow-dhclient-manage-pid-files-used-by-chronyd.patch
-Patch6097: backport-Add-the-userdom_prog_run_bpf_userdomain-interface.patch
-Patch6098: backport-Allow-sysadm_t-to-run-bpftool-on-the-userdomain-attr.patch
-Patch6099: backport-Allow-pmie-read-network-state-information-and-networ.patch
-Patch6100: backport-Allow-pmdalinux-read-files-on-an-nfsd-filesystem.patch
-Patch6101: backport-Allow-some-domains-use-sd_notify.patch
-Patch6102: backport-Do-not-allow-login_userdomain-use-sd_notify.patch
-Patch6103: backport-Allow-services-execute-systemd-notify.patch
-Patch6104: backport-Allow-openvswitch-search-tracefs-dirs.patch
-Patch6105: backport-Allow-openvswitch-use-its-private-tmpfs-files-and-di.patch
-Patch6106: backport-Allow-openvswitch-fsetid-capability.patch
-Patch6107: backport-Allow-launch-xenstored-read-filesystem-sysctls.patch
-Patch6108: backport-Allow-login_userdomain-check-status-of-mount-units.patch
-Patch6109: backport-Allow-xdm-read-the-kernel-key-ring.patch
-Patch6110: backport-Allow-ssh-client-read-kerberos-homedir-config-files.patch
-Patch6111: backport-Allow-ipsec_t-read-write-tpm-devices.patch
-Patch6112: backport-Allow-httpd-read-network-sysctls.patch
-Patch6113: backport-Allow-pcp-pmcd-search-tracefs-and-acct_data-dirs.patch
-Patch6114: backport-Allow-systemd-gpt-auto-generator-to-check-for-empty-.patch
-Patch6115: backport-Allow-login_userdomain-watch-various-directories.patch
-Patch6116: backport-Allow-staff_u-and-user_u-users-write-to-bolt-pipe.patch
-Patch6117: backport-Allow-login_userdomain-write-to-boltd-named-pipes.patch
-Patch6118: backport-Allow-utempter-append-to-login_userdomain-stream.patch
-Patch6119: backport-blueman-mechanism-can-read-.local-lib-python-site-pa.patch
-Patch6120: backport-Allow-init-read-write-inherited-user-fifo-files.patch
-Patch6121: backport-Add-numad-the-ipc_owner-capability.patch
-Patch6122: backport-Add-bgpd-sys_chroot-capability.patch
-Patch6123: backport-Allow-init-remount-all-file_type-filesystems.patch
-Patch6124: backport-Allow-xenstored-change-its-hard-resource-limits.patch
-Patch6125: backport-Allow-init-map-its-private-tmp-files.patch
-Patch6126: backport-Allow-sss-daemons-read-write-unnamed-pipes-of-cloud-.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -313,6 +185,7 @@ rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
 %ghost %{_sharedstatedir}/selinux/%1/active/seusers.linked \
 %ghost %{_sharedstatedir}/selinux/%1/active/users_extra.linked \
 %verify(not md5 size mtime) %{_sharedstatedir}/selinux/%1/active/file_contexts.homedirs \
+%verify(not md5 size mtime) %{_sharedstatedir}/selinux/%1/active/modules_checksum \
 %nil
 
 %define relabel() \
@@ -424,7 +297,7 @@ end
 %build
 
 %prep 
-%setup -n %{name}-02b35cff10d8743e075379c062f565f2bb97c032 -q
+%setup -n %{name}-%{version} -q
 tar -C policy/modules/contrib -xf %{SOURCE35}
 
 %autopatch -p1
@@ -866,6 +739,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Feb 1 2023 zhangguangzhi<zhangguangzhi3@huawei.com> - 38.6-1
+- update version to 38.6
+
 * Thu Dec 29 2022 lixiao<lixiaoemail2017@163.com> - 35.5-17
 - add rule for hostnamed to rpmscript dbus chat
 
