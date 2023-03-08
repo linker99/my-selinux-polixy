@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 38.6
-Release: 2
+Release: 3
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -71,6 +71,7 @@ Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9004: allow-map-postfix_master_t.patch
 Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
 Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch 
+Patch9007: add-var_lib_t-for-obs-server.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -740,6 +741,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Mar 8 2023 caodongxia<caodongxia@h-partners.com> - 38.6-3
+- add var_lib_t for obs-server
+
 * Mon Feb 6 2023 luhuaxin<luhuaxin1@huawei.com> - 38.6-2
 - allow init_t create fifo file in net_conf dir
 
