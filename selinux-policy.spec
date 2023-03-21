@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 38.6
-Release: 3
+Release: 4
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -72,9 +72,11 @@ Patch9004: allow-map-postfix_master_t.patch
 Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
 Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch 
 Patch9007: add-var_lib_t-for-obs-server.patch
+Patch9008: Revert-Don-t-allow-kernel_t-to-execute-bin_t-usr_t-binaries.patch
+Patch9009: Policy-for-restoring-kernel_t.patch
 
 BuildArch: noarch
-BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
+BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc procps-ng
 Requires(pre):  policycoreutils >= %{POLICYCOREUTILSVER}
 Requires(post): /bin/awk /usr/bin/sha512sum
 Requires: rpm-plugin-selinux
@@ -741,6 +743,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Mar 20 2023 jinlun<jinlun@huawei.com> - 38.6-4
+- Don't allow kernel_t to execute bin_t/usr_t binaries without a transition
+
 * Wed Mar 8 2023 caodongxia<caodongxia@h-partners.com> - 38.6-3
 - add var_lib_t for obs-server
 
