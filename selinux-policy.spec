@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 15
+Release: 16
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -63,6 +63,8 @@ Patch7:  add-avc-for-os-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
+Patch11: backport-Allow-virt_domain-read-device-sysctls.patch
+Patch12: backport-Allow-icecast-rename-its-log-files.patch
 
 Patch6000: backport-Allow-domain-transition-to-sssd_t-and-role-access-to.patch
 Patch6001: backport-Allow-chage-domtrans-to-sssd.patch
@@ -862,6 +864,10 @@ exit 0
 %endif
 
 %changelog
+* Wed Mar 22 2023 jinlun<jinlun@huawei.com> - 35.5-16
+- backport patch Allow virt_domain read device sysctls
+                 Allow icecast rename its log files
+
 * Sun Dec 3 2022 lujie <lujie54@huawei.com> - 35.5-15
 - modify the patch name for the problem of vendor hard code
 
