@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 16
+Release: 17
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -63,6 +63,8 @@ Patch7:  add-avc-for-openEuler-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
+Patch11: backport-Allow-virt_domain-read-device-sysctls.patch
+Patch12: backport-Allow-icecast-rename-its-log-files.patch
 
 Patch6000: backport-Allow-domain-transition-to-sssd_t-and-role-access-to.patch
 Patch6001: backport-Allow-chage-domtrans-to-sssd.patch
@@ -866,6 +868,10 @@ exit 0
 %endif
 
 %changelog
+* Thu Mar 23 2023 wangjiang <wangjiang37@h-partners.com> - 35.5-17
+- backport patch Allow virt_domain read device sysctls
+                 Allow icecast rename its log files
+
 * Thu Dec 29 2022 lixiao<lixiaoemail2017@163.com> - 35.5-16
 - add rule for hostnamed to rpmscript dbus chat
 
