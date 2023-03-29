@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 38.6
-Release: 3
+Release: 4
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -63,6 +63,7 @@ Patch7:  add-avc-for-os-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
+Patch11: Allow-login_pgm-setcap-permission.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -742,6 +743,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Mar 29 2023 luhuaxin<luhuaxin1@huawei.com> - 38.6-4
+- allow login_pgm setcap permission
+
 * Mon Mar 20 2023 jinlun<jinlun@huawei.com> - 38.6-3
 - Don't allow kernel_t to execute bin_t/usr_t binaries without a transition
 
