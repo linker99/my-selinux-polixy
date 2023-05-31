@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 38.6
-Release: 4
+Release: 5
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -64,6 +64,11 @@ Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
 Patch11: Allow-login_pgm-setcap-permission.patch
+Patch12: Additional-support-for-rpmdb_migrate.patch
+Patch13: Add-initial-policy-for-the-usr-sbin-request-key-help.patch
+Patch14: Allow-nm-dispatcher-plugins-read-generic-files-in-pr.patch
+Patch15: Add-journalctl-the-sys_resource-capability.patch
+Patch16: Allow-certmonger-read-the-contents-of-the-sysfs-file.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -743,6 +748,9 @@ exit 0
 %endif
 
 %changelog
+* Wed May 31 2023 luhuaxin<luhuaxin1@huawei.com> - 38.6-5
+- backport some upstream patches
+
 * Wed Mar 29 2023 luhuaxin<luhuaxin1@huawei.com> - 38.6-4
 - allow login_pgm setcap permission
 
