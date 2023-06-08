@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 17
+Release: 18
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -200,6 +200,7 @@ Patch9002: Add-permission-open-to-files_read_inherited_tmp_file.patch
 Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9004: allow-map-postfix_master_t.patch
 Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
+Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -868,6 +869,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Jun 08 2023 jinlun <jinlun@huawei.com> - 35.5-18
+- allow init_t create fifo file in net_conf dir.
+
 * Thu Mar 23 2023 wangjiang <wangjiang37@h-partners.com> - 35.5-17
 - backport patch Allow virt_domain read device sysctls
                  Allow icecast rename its log files
