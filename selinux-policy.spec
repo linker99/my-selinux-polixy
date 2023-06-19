@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 16
+Release: 17
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -193,6 +193,85 @@ Patch6123: backport-Allow-init-remount-all-file_type-filesystems.patch
 Patch6124: backport-Allow-xenstored-change-its-hard-resource-limits.patch
 Patch6125: backport-Allow-init-map-its-private-tmp-files.patch
 Patch6126: backport-Allow-sss-daemons-read-write-unnamed-pipes-of-cloud-.patch
+Patch6127: backport-Allow-kpropd-read-network-sysctls.patch
+Patch6128: backport-Allow-cups-lpd-read-network-sysctls.patch
+Patch6129: backport-Allow-keepalived-read-the-contents-of-the-sysfs-filesystem.patch
+Patch6130: backport-Allow-cups-lpd-read-network-sysctls-1.patch
+Patch6131: backport-Allow-systemd_hostnamed-label-run-systemd-as-hostnamed_etc_t.patch
+Patch6132: backport-Allow-networkmanager-to-signal-unconfined-process.patch
+Patch6133: backport-Allow-systemd-modules-load-write-to-dev-kmsg-and-send-a-message-to-syslogd.patch
+Patch6134: backport-Allow-postfix-smtp-and-postfix-virtual-read-kerberos-key-table.patch
+Patch6135: backport-Allow-system_dbusd-ioctl-kernel-with-a-unix-stream-sockets.patch
+Patch6136: backport-Allow-chronyc-read-and-write-generic-pty-type.patch
+Patch6137: backport-Allow-gpg-read-and-write-generic-pty-type.patch
+Patch6138: backport-Add-userdom_view_all_users_keys-interface.patch
+Patch6139: backport-Add-gpg_filetrans_admin_home_content-interface.patch
+Patch6140: backport-Allow-unconfined-and-sysadm-users-transition-for-root-.gnupg.patch
+Patch6141: backport-Update-tor_bind_all_unreserved_ports-interface.patch
+Patch6142: backport-Allow-chronyd-send-and-receive-chronyd-ntp-client-packets.patch
+Patch6143: backport-Allow-systemd-permissions-needed-for-sandboxed-services.patch
+Patch6144: backport-Allow-tor-get-filesystem-attributes.patch
+Patch6145: backport-pidof-executed-by-abrt-can-readlink-proc-exe.patch
+Patch6146: backport-Allow-system_mail-t-read-network-sysctls.patch
+Patch6147: backport-Stop-ignoring-standalone-interface-files.patch
+Patch6148: backport-Allow-sbd-the-sys_ptrace-capability.patch
+Patch6149: backport-Allow-login_userdomain-dbus-chat-with-rhsmcertd.patch
+Patch6150: backport-Allow-pulseaudio-create-gnome-content-.config.patch
+Patch6151: backport-Allow-ftpd-map-ftpd_var_run-files.patch
+Patch6152: backport-Allow-vlock-search-the-contents-of-the-dev-pts-directory.patch
+Patch6153: backport-Allow-aide-to-connect-to-systemd_machined-with-a-unix-socket.patch
+Patch6154: backport-Allow-rotatelogs-read-httpd_log_t-symlinks.patch
+Patch6155: backport-Allow-dirsrv_snmp_t-to-manage-dirsrv_config_t-dirsrv_var_run_t-files.patch
+Patch6156: backport-Allow-fprintd-bpf-capability-to-run-bpf-programs.patch
+Patch6157: backport-Allow-keepalived-bpf-capability-to-run-bpf-programs.patch
+Patch6158: backport-Allow-lldpad-bpf-capability-to-run-bpf-programs.patch
+Patch6159: backport-Allow-pkcs_slotd_t-bpf-capability-to-run-bpf-program.patch
+Patch6160: backport-Allow-netutils-and-traceroute-bpf-capability-to-run-.patch
+Patch6161: backport-Allow-dhcpd-bpf-capability-to-run-bpf-programs.patch
+Patch6162: backport-Add-watch-interfaces.patch
+Patch6163: backport-Add-watch_sb-interfaces.patch
+Patch6164: backport-Add-interface-to-watch-all-filesystems.patch
+Patch6165: backport-Allow-sssd-dbus-chat-with-system-cronjobs.patch
+Patch6166: backport-Allow-systemd-hostnamed-dbus-chat-with-init-scripts.patch
+Patch6167: backport-Add-domain_unix_read_all_semaphores-interface.patch
+Patch6168: backport-Allow-rpc.gssd-read-network-sysctls.patch
+Patch6169: backport-Allow-syslogd-read-network-sysctls.patch
+Patch6170: backport-Allow-systemd-timedated-watch-init-runtime-dir.patch
+Patch6171: backport-Allow-journalctl-relabel-with-var_log_t-and-syslogd_.patch
+Patch6172: backport-Allow-systemd-resolved-watch-tmpfs-directories.patch
+Patch6173: backport-Allow-tlp-read-generic-SSL-certificates.patch
+Patch6174: backport-Allow-apcupsd-dbus-chat-with-systemd-logind.patch
+Patch6175: backport-Allow-systemd-rfkill-the-bpf-capability.patch
+Patch6176: backport-Allow-systemd-userdbd-the-sys_resource-capability.patch
+Patch6177: backport-Allow-systemd-resolved-send-a-datagram-to-journald.patch
+Patch6178: backport-Allow-system_cronjob_t-transition-to-rpm_script_t.patch
+Patch6179: backport-Allow-systemd-coredump-mounton-usr.patch
+Patch6180: backport-Add-journalctl-the-sys_resource-capability.patch
+Patch6181: backport-Allow-logrotate-dbus-chat-with-systemd-hostnamed.patch
+Patch6182: backport-Add-support-for-samba-dcerpcd.patch
+Patch6183: backport-Update-policy-for-samba-dcerpcd.patch
+Patch6184: backport-Update-samba-dcerpcd-policy-for-kerberos-usage.patch
+Patch6185: backport-Allow-winbind_rpcd_t-connect-to-self-over-a-unix_str.patch
+Patch6186: backport-Allow-samba-dcerpcd-work-with-sssd.patch
+Patch6187: backport-Update-samba-dcerpcd-policy-for-kerberos-usage-2.patch
+Patch6188: backport-Update-winbind_rpcd_t.patch
+Patch6189: backport-Allow-samba-bgqd-get-a-printer-list.patch
+Patch6190: backport-Allow-winbind-rpcd-write-to-winbind-pid-files.patch
+Patch6191: backport-Allow-samba-bgqd-to-read-a-printer-list.patch
+Patch6192: backport-Allow-smbd_t-process-noatsecure-permission-for-winbi.patch
+Patch6193: backport-Allow-winbind-rpcd-read-and-write-its-key-ring.patch
+Patch6194: backport-Allow-samba-dcerpcd-use-NSCD-services-over-a-unix-st.patch
+Patch6195: backport-Add-winbind-rpcd-to-samba_enable_home_dirs-boolean.patch
+Patch6196: backport-Allow-winbind-rpcd-use-the-terminal-multiplexor.patch
+Patch6197: backport-Allow-winbind-rpcd-get-attributes-of-device-and-pty-.patch
+Patch6198: backport-Allow-winbind-rpcd-manage-samba_share_t-files-and-di.patch
+Patch6199: backport-Allow-winbind-rpcd-make-a-TCP-connection-to-the-ldap.patch
+Patch6200: backport-Allow-samba-rpcd-work-with-passwords.patch
+Patch6201: backport-Allow-samba-dcerpcd-connect-to-systemd_machined-over.patch
+Patch6202: backport-Allow-rpcd_lsad-setcap-and-use-generic-ptys.patch
+Patch6203: backport-Allow-keepalived-to-set-resource-limits.patch
+Patch6204: backport-Add-the-kernel_read_proc_files-interface.patch
+Patch6205: backport-Allow-pcscd-bpf-capability-to-run-bpf-programs.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -865,6 +944,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Jun 13 2023 jinlun <jinlun@huawei.com> - 35.5-17
+- backport upstream patches.
+
 * Thu Mar 23 2023 wangjiang <wangjiang37@h-partners.com> - 35.5-16
 - backport patch Allow virt_domain read device sysctls
                  Allow icecast rename its log files

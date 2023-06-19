@@ -1,0 +1,30 @@
+From daca0f5683e2ed842c60d274f67fb0469afd3911 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 28 Apr 2023 17:30:22 +0200
+Subject: [PATCH] Allow logrotate dbus chat with systemd-hostnamed
+
+This denials appears when a service operating on a network is called
+from logrotate to perform an action, like ejabber to reopen its logs
+after logrotate finishes.
+
+The commit addresses the following USER_AVC denial:
+
+type=USER_AVC msg=audit(1676761204.161:9833): pid=543 uid=81 auid=4294967295 ses=4294967295 subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  denied  { send_msg } for  scontext=system_u:system_r:logrotate_t:s0 tcontext=system_u:system_r:systemd_hostnamed_t:s0 tclass=dbus permissive=0  exe="/usr/bin/dbus-broker" sauid=81 hostname=? addr=? terminal=?'UID="dbus" AUID="unset" SAUID="dbus"
+
+Resolves: rhbz#2171294
+---
+ policy/modules/contrib/logrotate.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/logrotate.te b/policy/modules/contrib/logrotate.te
+index fdd9039f8c..24bc2e72f3 100644
+--- a/policy/modules/contrib/logrotate.te
++++ b/policy/modules/contrib/logrotate.te
+@@ -178,6 +178,7 @@ systemd_reload_all_services(logrotate_t)
+ systemd_status_all_unit_files(logrotate_t)
+ systemd_dbus_chat_logind(logrotate_t)
+ systemd_config_generic_services(logrotate_t)
++systemd_dbus_chat_hostnamed(logrotate_t)
+ init_stream_connect(logrotate_t)
+ init_reload_transient_unit(logrotate_t)
+ 
