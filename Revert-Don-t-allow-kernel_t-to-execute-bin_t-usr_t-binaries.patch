@@ -5,15 +5,16 @@ Subject: [PATCH] Revert "Don't allow kernel_t to execute bin_t/usr_t binaries
  without a transition"
 
 This reverts commit 18c5559222ea3ca3588c8d32c06cddc41b66f688.
+
 ---
- policy/modules/kernel/kernel.te | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ policy/modules/kernel/kernel.te | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
 diff --git a/policy/modules/kernel/kernel.te b/policy/modules/kernel/kernel.te
-index f7ac8cd1f..2df33b0ac 100644
+index fc6f5f8..daf0801 100644
 --- a/policy/modules/kernel/kernel.te
 +++ b/policy/modules/kernel/kernel.te
-@@ -347,16 +347,10 @@ selinux_compute_create_context(kernel_t)
+@@ -351,18 +351,10 @@ selinux_compute_create_context(kernel_t)
  term_use_all_terms(kernel_t)
  term_use_ptmx(kernel_t)
  
@@ -28,10 +29,13 @@ index f7ac8cd1f..2df33b0ac 100644
 -role system_r types kernel_generic_helper_t;
 -corecmd_bin_entry_type(kernel_generic_helper_t)
 -corecmd_bin_domtrans(kernel_t, kernel_generic_helper_t)
+-
+-allow kernel_generic_helper_t kernel_t:fifo_file read_inherited_fifo_file_perms;
 +# /proc/sys/kernel/modprobe is set to /bin/true if not using modules.
 +corecmd_exec_bin(kernel_t)
  
  domain_use_all_fds(kernel_t)
  domain_signal_all_domains(kernel_t)
 -- 
-2.25.1
+2.27.0
+
