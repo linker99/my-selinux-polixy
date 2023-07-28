@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 18
+Release: 19
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -193,6 +193,16 @@ Patch6123: backport-Allow-init-remount-all-file_type-filesystems.patch
 Patch6124: backport-Allow-xenstored-change-its-hard-resource-limits.patch
 Patch6125: backport-Allow-init-map-its-private-tmp-files.patch
 Patch6126: backport-Allow-sss-daemons-read-write-unnamed-pipes-of-cloud-.patch
+Patch6127: backport-Allow-kpropd-read-network-sysctls.patch
+Patch6128: backport-Allow-cups-lpd-read-network-sysctls.patch
+Patch6129: backport-Allow-keepalived-read-the-contents-of-the-sysfs-filesystem.patch
+Patch6130: backport-Allow-cups-lpd-read-network-sysctls-1.patch
+Patch6131: backport-Allow-systemd_hostnamed-label-run-systemd-as-hostnamed_etc_t.patch
+Patch6132: backport-Allow-networkmanager-to-signal-unconfined-process.patch
+Patch6133: backport-Allow-systemd-modules-load-write-to-dev-kmsg-and-send-a-message-to-syslogd.patch
+Patch6134: backport-Allow-postfix-smtp-and-postfix-virtual-read-kerberos-key-table.patch
+Patch6135: backport-Allow-system_dbusd-ioctl-kernel-with-a-unix-stream-sockets.patch
+Patch6136: backport-Allow-chronyc-read-and-write-generic-pty-type.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -869,6 +879,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Jun 30 2023 zcfsite <zhchf2010@126.com> - 35.5-19
+- backport upstream patches
+
 * Thu Jun 08 2023 jinlun <jinlun@huawei.com> - 35.5-18
 - allow init_t create fifo file in net_conf dir.
 
