@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 19
+Release: 20
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -203,6 +203,34 @@ Patch6133: backport-Allow-systemd-modules-load-write-to-dev-kmsg-and-send-a-mess
 Patch6134: backport-Allow-postfix-smtp-and-postfix-virtual-read-kerberos-key-table.patch
 Patch6135: backport-Allow-system_dbusd-ioctl-kernel-with-a-unix-stream-sockets.patch
 Patch6136: backport-Allow-chronyc-read-and-write-generic-pty-type.patch
+Patch6137: backport-Allow-gpg-read-and-write-generic-pty-type.patch
+Patch6138: backport-Add-userdom_view_all_users_keys-interface.patch
+Patch6139: backport-Add-gpg_filetrans_admin_home_content-interface.patch
+Patch6140: backport-Allow-unconfined-and-sysadm-users-transition-for-root-.gnupg.patch
+Patch6141: backport-Update-tor_bind_all_unreserved_ports-interface.patch
+Patch6142: backport-Allow-chronyd-send-and-receive-chronyd-ntp-client-packets.patch
+Patch6143: backport-Allow-systemd-permissions-needed-for-sandboxed-services.patch
+Patch6144: backport-Allow-tor-get-filesystem-attributes.patch
+Patch6145: backport-pidof-executed-by-abrt-can-readlink-proc-exe.patch
+Patch6146: backport-Allow-system_mail-t-read-network-sysctls.patch
+Patch6147: backport-Stop-ignoring-standalone-interface-files.patch
+Patch6148: backport-Allow-sbd-the-sys_ptrace-capability.patch
+Patch6149: backport-Allow-login_userdomain-dbus-chat-with-rhsmcertd.patch
+Patch6150: backport-Allow-pulseaudio-create-gnome-content-.config.patch
+Patch6151: backport-Allow-ftpd-map-ftpd_var_run-files.patch
+Patch6152: backport-Allow-vlock-search-the-contents-of-the-dev-pts-directory.patch
+Patch6153: backport-Allow-aide-to-connect-to-systemd_machined-with-a-unix-socket.patch
+Patch6154: backport-Allow-rotatelogs-read-httpd_log_t-symlinks.patch
+Patch6155: backport-Allow-dirsrv_snmp_t-to-manage-dirsrv_config_t-dirsrv_var_run_t-files.patch
+Patch6156: backport-Allow-fprintd-bpf-capability-to-run-bpf-programs.patch
+Patch6157: backport-Allow-keepalived-bpf-capability-to-run-bpf-programs.patch
+Patch6158: backport-Allow-lldpad-bpf-capability-to-run-bpf-programs.patch
+Patch6159: backport-Allow-pkcs_slotd_t-bpf-capability-to-run-bpf-program.patch
+Patch6160: backport-Allow-netutils-and-traceroute-bpf-capability-to-run-.patch
+Patch6161: backport-Allow-dhcpd-bpf-capability-to-run-bpf-programs.patch
+Patch6162: backport-Add-watch-interfaces.patch
+Patch6163: backport-Add-watch_sb-interfaces.patch
+Patch6164: backport-Add-interface-to-watch-all-filesystems.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -879,6 +907,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Jul 28 2023 huangzq6 <huangzhenqiang2@huawei.com> - 35.5-20
+- backport some selinux-policy upstream patches
+
 * Fri Jun 30 2023 zcfsite <zhchf2010@126.com> - 35.5-19
 - backport upstream patches
 
