@@ -228,9 +228,6 @@ Patch6158: backport-Allow-lldpad-bpf-capability-to-run-bpf-programs.patch
 Patch6159: backport-Allow-pkcs_slotd_t-bpf-capability-to-run-bpf-program.patch
 Patch6160: backport-Allow-netutils-and-traceroute-bpf-capability-to-run-.patch
 Patch6161: backport-Allow-dhcpd-bpf-capability-to-run-bpf-programs.patch
-Patch6162: backport-Add-watch-interfaces.patch
-Patch6163: backport-Add-watch_sb-interfaces.patch
-Patch6164: backport-Add-interface-to-watch-all-filesystems.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
