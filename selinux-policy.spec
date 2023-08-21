@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 18
+Release: 19
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -272,6 +272,9 @@ Patch6202: backport-Allow-rpcd_lsad-setcap-and-use-generic-ptys.patch
 Patch6203: backport-Allow-keepalived-to-set-resource-limits.patch
 Patch6204: backport-Add-the-kernel_read_proc_files-interface.patch
 Patch6205: backport-Allow-pcscd-bpf-capability-to-run-bpf-programs.patch
+Patch6206: backport-Allow-exim-read-network-sysctls.patch
+Patch6207: backport-Allow-kernel-to-manage-its-own-BPF-objects.patch
+Patch6208: backport-Allow-logwatch_mail_t-read-network-sysctls.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -945,6 +948,9 @@ exit 0
 %endif
 
 %changelog
+* Fri Aug 18 2023 jinlun <jinlun@huawei.com> - 35.5-19
+- backport upstream patches.
+
 * Wed Jul 5 2023 jinlun <jinlun@huawei.com> - 35.5-18
 - allow init_t create fifo file in net_conf dir.
 
