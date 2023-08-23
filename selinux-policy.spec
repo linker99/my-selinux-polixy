@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 20
+Release: 21
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -228,6 +228,53 @@ Patch6158: backport-Allow-lldpad-bpf-capability-to-run-bpf-programs.patch
 Patch6159: backport-Allow-pkcs_slotd_t-bpf-capability-to-run-bpf-program.patch
 Patch6160: backport-Allow-netutils-and-traceroute-bpf-capability-to-run-.patch
 Patch6161: backport-Allow-dhcpd-bpf-capability-to-run-bpf-programs.patch
+Patch6162: backport-Add-watch-interfaces.patch
+Patch6163: backport-Add-watch_sb-interfaces.patch
+Patch6164: backport-Add-interface-to-watch-all-filesystems.patch
+Patch6165: backport-Allow-sssd-dbus-chat-with-system-cronjobs.patch
+Patch6166: backport-Allow-systemd-hostnamed-dbus-chat-with-init-scripts.patch
+Patch6167: backport-Add-domain_unix_read_all_semaphores-interface.patch
+Patch6168: backport-Allow-rpc.gssd-read-network-sysctls.patch
+Patch6169: backport-Allow-syslogd-read-network-sysctls.patch
+Patch6170: backport-Allow-systemd-timedated-watch-init-runtime-dir.patch
+Patch6171: backport-Allow-journalctl-relabel-with-var_log_t-and-syslogd_.patch
+Patch6172: backport-Allow-systemd-resolved-watch-tmpfs-directories.patch
+Patch6173: backport-Allow-tlp-read-generic-SSL-certificates.patch
+Patch6174: backport-Allow-apcupsd-dbus-chat-with-systemd-logind.patch
+Patch6175: backport-Allow-systemd-rfkill-the-bpf-capability.patch
+Patch6176: backport-Allow-systemd-userdbd-the-sys_resource-capability.patch
+Patch6177: backport-Allow-systemd-resolved-send-a-datagram-to-journald.patch
+Patch6178: backport-Allow-system_cronjob_t-transition-to-rpm_script_t.patch
+Patch6179: backport-Allow-systemd-coredump-mounton-usr.patch
+Patch6180: backport-Add-journalctl-the-sys_resource-capability.patch
+Patch6181: backport-Allow-logrotate-dbus-chat-with-systemd-hostnamed.patch
+Patch6182: backport-Add-support-for-samba-dcerpcd.patch
+Patch6183: backport-Update-policy-for-samba-dcerpcd.patch
+Patch6184: backport-Update-samba-dcerpcd-policy-for-kerberos-usage.patch
+Patch6185: backport-Allow-winbind_rpcd_t-connect-to-self-over-a-unix_str.patch
+Patch6186: backport-Allow-samba-dcerpcd-work-with-sssd.patch
+Patch6187: backport-Update-samba-dcerpcd-policy-for-kerberos-usage-2.patch
+Patch6188: backport-Update-winbind_rpcd_t.patch
+Patch6189: backport-Allow-samba-bgqd-get-a-printer-list.patch
+Patch6190: backport-Allow-winbind-rpcd-write-to-winbind-pid-files.patch
+Patch6191: backport-Allow-samba-bgqd-to-read-a-printer-list.patch
+Patch6192: backport-Allow-smbd_t-process-noatsecure-permission-for-winbi.patch
+Patch6193: backport-Allow-winbind-rpcd-read-and-write-its-key-ring.patch
+Patch6194: backport-Allow-samba-dcerpcd-use-NSCD-services-over-a-unix-st.patch
+Patch6195: backport-Add-winbind-rpcd-to-samba_enable_home_dirs-boolean.patch
+Patch6196: backport-Allow-winbind-rpcd-use-the-terminal-multiplexor.patch
+Patch6197: backport-Allow-winbind-rpcd-get-attributes-of-device-and-pty-.patch
+Patch6198: backport-Allow-winbind-rpcd-manage-samba_share_t-files-and-di.patch
+Patch6199: backport-Allow-winbind-rpcd-make-a-TCP-connection-to-the-ldap.patch
+Patch6200: backport-Allow-samba-rpcd-work-with-passwords.patch
+Patch6201: backport-Allow-samba-dcerpcd-connect-to-systemd_machined-over.patch
+Patch6202: backport-Allow-rpcd_lsad-setcap-and-use-generic-ptys.patch
+Patch6203: backport-Allow-keepalived-to-set-resource-limits.patch
+Patch6204: backport-Add-the-kernel_read_proc_files-interface.patch
+Patch6205: backport-Allow-pcscd-bpf-capability-to-run-bpf-programs.patch
+Patch6206: backport-Allow-logwatch_mail_t-read-network-sysctls.patch
+Patch6207: backport-Allow-exim-read-network-sysctls.patch
+Patch6208: backport-Allow-kernel-to-manage-its-own-BPF-objects.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -904,6 +951,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Aug 24 2023 wangqingsan <wangqingsan@huawei.com> - 35.5-21
+- backport upstream patches
+
 * Fri Jul 28 2023 huangzq6 <huangzhenqiang2@huawei.com> - 35.5-20
 - backport some selinux-policy upstream patches
 
