@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 19
+Release: 20
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -283,6 +283,7 @@ Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9004: allow-map-postfix_master_t.patch
 Patch9005: add-var_lib_t-for-obs-server.patch
 Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch
+Patch9007: add-rules-for-hostname-to-rpmScript-dbus-chat.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -948,6 +949,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Dec 20 2023 jinlun <jinlun@huawei.com> - 35.5-20
+- add rules for hostnamed to rpmScript dbus chat
+
 * Fri Aug 18 2023 jinlun <jinlun@huawei.com> - 35.5-19
 - backport upstream patches.
 
