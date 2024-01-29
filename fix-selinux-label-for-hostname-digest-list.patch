@@ -15,9 +15,9 @@ index cfafbfa..bb5e759 100644
 @@ -3,6 +3,7 @@ HOME_DIR/\.config/systemd/user(/.*)?		gen_context(system_u:object_r:systemd_unit
  /root/\.local/share/systemd(/.*)?		gen_context(system_u:object_r:systemd_home_t,s0)
  
- /etc/.*hostname.*			--		gen_context(system_u:object_r:hostname_etc_t,s0)
-+/etc/[^/]*hostname.*                    --              gen_context(system_u:object_r:hostname_etc_t,s0)
- /etc/machine-info		--		gen_context(system_u:object_r:hostname_etc_t,s0)
+ /etc/.*hostname.*	--	gen_context(system_u:object_r:hostname_etc_t,s0)
++/etc/[^/]*hostname.*	--	gen_context(system_u:object_r:hostname_etc_t,s0)
+ /etc/machine-info	--	gen_context(system_u:object_r:hostname_etc_t,s0)
  /etc/udev/.*hwdb.*	--	gen_context(system_u:object_r:systemd_hwdb_etc_t,s0)
  
 -- 
