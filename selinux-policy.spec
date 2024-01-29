@@ -11,12 +11,12 @@
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
-Version: 38.21
+Version: 40.7
 Release: 1
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
-Source0: https://github.com/fedora-selinux/selinux-policy/archive/refs/tags/v38.21.tar.gz
+Source0: https://github.com/fedora-selinux/selinux-policy/archive/refs/tags/v40.7.tar.gz
 
 # Tool helps during policy development, to expand system m4 macros to raw allow rules
 # Git repo: https://github.com/fedora-selinux/macro-expander.git
@@ -742,6 +742,19 @@ exit 0
 %endif
 
 %changelog
+* Thu Dec 28 2023 jinlun<jinlun@huawei.com> - 40.7-1
+- update version to 40.7
+  - Allow chronyd-restricted read chronyd key files
+  - Allow systemd-sleep set attributes of efivarfs files
+  - Make name_zone_t and named_var_run_t a part of the mountpoint attribute
+  - Update cifs interfaces to include fs_search_auto_mountpoints()
+  - Allow map xserver_tmpfs_t files when xserver_clients_write_xshm is on
+  - Add map_read map_write to kernel_prog_run_bpf
+  - Add policy for nvme-stas
+  - Make new virt drivers permissive
+  - Allow named and ndc use the io_uring api
+  - Allow sssd send SIGKILL to passket_child running in ipa_otpd_t
+
 * Fri Jul 21 2023 jinlun<jinlun@huawei.com> - 38.21-1
 - update version to 38.21
 
