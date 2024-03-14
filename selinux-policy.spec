@@ -1076,7 +1076,7 @@ exit 0
   backport-Create-chronyd_pid_filetrans-interface.patch
 
 * Sat May 29 2021 luhuaxin <1539327763@qq.com> - 3.14.2-67
-- allow kdump_t net_admin capability
+- allow kdump_t net_admin capability.
 
 * Sat Mar 27 2021 luhuaxin <1539327763@qq.com> - 3.14.2-66
 - allow rpcbind to bind all port
