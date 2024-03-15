@@ -952,7 +952,7 @@ exit 0
 
 %changelog
 * Thu Aug 24 2023 wangqingsan <wangqingsan@huawei.com> - 35.5-21
-- backport upstream patches
+- backport upstream patches.
 
 * Fri Jul 28 2023 huangzq6 <huangzhenqiang2@huawei.com> - 35.5-20
 - backport some selinux-policy upstream patches
