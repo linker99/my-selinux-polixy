@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 20
+Release: 21
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -275,6 +275,7 @@ Patch6205: backport-Allow-pcscd-bpf-capability-to-run-bpf-programs.patch
 Patch6206: backport-Allow-exim-read-network-sysctls.patch
 Patch6207: backport-Allow-kernel-to-manage-its-own-BPF-objects.patch
 Patch6208: backport-Allow-logwatch_mail_t-read-network-sysctls.patch
+Patch6209: backport-Fix-users-for-SELinux-userspace-3.4.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -949,6 +950,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Mar 20 2024 jinlun <jinlun@huawei.com> - 35.5-21
+- fix semodule_package fail
+
 * Wed Dec 20 2023 jinlun <jinlun@huawei.com> - 35.5-20
 - add rules for hostnamed to rpmScript dbus chat
 
