@@ -1100,7 +1100,7 @@ exit 0
 - rebuild selinux-policy with policycoreutils-3.1-5
 
 * Thu Sep 24 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-61
-- add add-firewalld-fc.patch
+- add add-firewalld-fc.patch.
 
 * Tue Sep 22 2020 openEuler Buildteam <buildteam@openeuler.org> - 3.14.2-60
 - add allow-systemd-hostnamed-and-logind-read-policy.patch
