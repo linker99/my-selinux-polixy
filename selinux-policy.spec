@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 18
+Release: 19
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -193,6 +193,7 @@ Patch6123: backport-Allow-init-remount-all-file_type-filesystems.patch
 Patch6124: backport-Allow-xenstored-change-its-hard-resource-limits.patch
 Patch6125: backport-Allow-init-map-its-private-tmp-files.patch
 Patch6126: backport-Allow-sss-daemons-read-write-unnamed-pipes-of-cloud-.patch
+Patch6127: backport-Fix-users-for-SELinux-userspace-3.4.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -866,6 +867,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Mar 25 2024 gengqihu <gengqihu2@h-partners.com> - 35.5-19
+- fix semodule_package fail
+
 * Tue Dec 19 2023 jinlun<jinlun@huawei.com> - 35.5-18
 - add rules for hostnamed to rpmScript dbus chat
 
