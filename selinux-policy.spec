@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 1
+Release: 2
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -742,6 +742,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Apr 11 2024 jinlun<jinlun@huawei.com> - 40.7-2
+- update modules-targeted-contrib.conf
+
 * Thu Dec 28 2023 jinlun<jinlun@huawei.com> - 40.7-1
 - update version to 40.7
   - Allow chronyd-restricted read chronyd key files
