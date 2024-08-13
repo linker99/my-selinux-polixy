@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 2
+Release: 3
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -73,6 +73,7 @@ Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
 Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch 
 Patch9007: Revert-Don-t-allow-kernel_t-to-execute-bin_t-usr_t-binaries.patch
 Patch9008: Policy-for-restoring-kernel_t.patch
+Patch9009: Allow-init_t-nnp-domain-transition-to-abrtd_t.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc procps-ng
@@ -742,6 +743,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Aug 13 2024 liyanan<liyanan61@h-partners.com> - 40.7-3
+- Allow init_t nnp domain transition to abrtd_t
+
 * Thu Apr 11 2024 jinlun<jinlun@huawei.com> - 40.7-2
 - update modules-targeted-contrib.conf
 
