@@ -953,7 +953,7 @@ exit 0
 %endif
 
 %changelog
-* Thu Sep 19 2024 lvzhonglin <lvzhonglin@inspur.com> - 35.5-23
+* Thu Sep 19 2024 lvzhonglin <lvzhonglin@inspur.com> - 35.5-r22
 - fix selinux writeup readdown bug
 
 * Mon Mar 25 2024 gengqihu <gengqihu2@h-partners.com> - 35.5-22
