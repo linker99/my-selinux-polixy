@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 22
+Release: 23
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -284,6 +284,7 @@ Patch9003: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9004: allow-map-postfix_master_t.patch
 Patch9005: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
 Patch9006: allow-init_t-create-fifo-file-in-net_conf-dir.patch
+Patch9007: fix-selinux-writeup-readdown.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
@@ -952,6 +953,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Sep 19 2024 lvzhonglin <lvzhonglin@inspur.com> - 35.5-23
+- fix selinux writeup readdown bug
+
 * Mon Mar 25 2024 gengqihu <gengqihu2@h-partners.com> - 35.5-22
 - fix semodule_package fail
 
