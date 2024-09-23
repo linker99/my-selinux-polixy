@@ -1,0 +1,1063 @@
+[33mcommit 82659116a590fbde846762f9a045127a58d38d97[m[33m ([m[1;36mHEAD -> [m[1;32mhyongkang[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m)[m
+Merge: 8af89b9 2dfaab4
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Tue Aug 13 08:22:42 2024 +0000
+
+    !253 [sync] PR-252: Allow init_t nnp domain transition to abrtd_t
+    
+    From: @openeuler-sync-bot
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 2dfaab4e6a61392d5547ab7aba973357d3969c95[m
+Author: lyn1001 <thistleslyn@163.com>
+Date:   Tue Aug 13 15:21:24 2024 +0800
+
+    Allow init_t nnp domain transition to abrtd_t
+    
+    (cherry picked from commit fa07f7534f24f966474849a308d844ade311954a)
+
+[33mcommit 8af89b9bb5e4f0cff0f445a3e966d75fbc6ad23d[m
+Merge: 27f6587 f1ca975
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Fri Jun 7 07:57:34 2024 +0000
+
+    !250 [sync] PR-249: update modules-targeted-contrib.conf
+    
+    From: @openeuler-sync-bot
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit f1ca975a798502eb818f4093adff1c9f17e71dab[m
+Author: jinlun <jinlun@huawei.com>
+Date:   Thu Apr 11 17:17:08 2024 +0800
+
+    update modules-targeted-contrib.conf
+    
+    (cherry picked from commit 81b001bdf43dc026b5eb5961a14ff087f63bb850)
+
+[33mcommit 27f6587f0eb31a4d8385a0a05f9bcaa3277908e4[m
+Merge: 4f94b5e 77c5b8e
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Mon Jan 29 08:26:46 2024 +0000
+
+    !240 update version to 40.7
+    
+    From: @jinlun123123
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 77c5b8e28435e235b5fac316562e26103a69c3d5[m
+Author: jinlun <jinlun@huawei.com>
+Date:   Thu Dec 28 19:33:26 2023 +0800
+
+    update version to 40.7
+
+[33mcommit 4f94b5ea932d53837757e8a4dde4443512287732[m[33m ([m[1;33mtag: openEuler-23.09-rc5[m[33m, [m[1;31morigin/openEuler-23.09[m[33m)[m
+Merge: 1b601a0 ccec791
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Sat Jul 22 03:45:54 2023 +0000
+
+    !224 selinux-policy:update version to 38.21
+    
+    From: @jinlun123123
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit ccec791b8a1c70922e52a3a58911b7f227193599[m
+Author: jinlun <jinlun@huawei.com>
+Date:   Fri Jul 21 09:43:04 2023 +0800
+
+    selinux-policy:update version to 38.21
+
+[33mcommit 1b601a0825d10c440bf34fa97cd21f75a190a530[m
+Merge: de81d60 ed48d45
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Wed May 31 11:28:27 2023 +0000
+
+    !217 backport some upstream patches
+    
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit ed48d454cb75bf4a842f0b652ee75977b3010b49[m
+Author: Huaxin Lu <luhuaxin1@huawei.com>
+Date:   Wed May 31 09:59:01 2023 +0800
+
+    backport some upstream patches
+
+[33mcommit de81d60d925174e83f1459d1d9c043f1582867df[m
+Merge: 6dfc000 de38b55
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Thu Mar 30 01:20:47 2023 +0000
+
+    !216 allow login_pgm setcap permission
+    
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit de38b55dfe6aa437bf43d9d26814b098a3fb34ae[m
+Author: Huaxin Lu <luhuaxin1@huawei.com>
+Date:   Wed Mar 29 16:41:00 2023 +0800
+
+    allow login_pgm setcap permission
+
+[33mcommit 6dfc00001aa1f07a98b9edf2a989193bc92b54cc[m
+Merge: 7878b97 98ef00f
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Thu Mar 23 10:54:47 2023 +0000
+
+    !215 Don't allow kernel_t to execute bin_t/usr_t binaries without a transition
+    
+    From: @jinlun123123
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 98ef00f443521d2383cdef07fb3b6644f9a14233[m
+Author: jinlun <jinlun@huawei.com>
+Date:   Thu Mar 23 14:59:51 2023 +0800
+
+    Don't allow kernel_t to execute bin_t/usr_t binaries without a transition
+
+[33mcommit 7878b97e6e8edd1b4af98ddca73004e1061988ad[m
+Merge: 036edbe a3e27ea
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Tue Feb 7 02:30:10 2023 +0000
+
+    !209 add avc rules for cloud-init
+    
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit a3e27ea362a7cebd98fd5864e502ca716b026ae1[m
+Author: Huaxin Lu <luhuaxin1@huawei.com>
+Date:   Sun Jan 29 00:38:39 2023 +0800
+
+    add avc rules for cloud-init
+
+[33mcommit 036edbe0d778cb0e4e5fb358bbf4fed9e45b3ac4[m
+Merge: 6ffaf8f bd458c8
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Sat Feb 4 02:16:03 2023 +0000
+
+    !208 update version to 38.6
+    
+    From: @zgzxx
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit bd458c8790d9371ef03d2f89ff72de2a67b5c0df[m
+Author: zgzxx <zhangguangzhi3@huawei.com>
+Date:   Wed Feb 1 16:42:06 2023 +0800
+
+    update version to 38.6
+
+[33mcommit 6ffaf8fb576785a9ba5dab5a74801bf33b73abba[m
+Merge: 93a4b87 d01c30e
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Fri Dec 30 09:57:31 2022 +0000
+
+    !207 add rule for hostnamed to rpmscript dbus chat
+    
+    From: @likou2022
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit d01c30e10412f22ba5936f3c3b27362d396de44b[m
+Author: lixiao <lixiaoemail2017@163.com>
+Date:   Fri Dec 30 11:49:26 2022 +0800
+
+    add rule for hostnamed to rpmscript dbus chat
+
+[33mcommit 93a4b87311a55e44be4f32faf6fbb3dbf50b80a1[m
+Merge: e51c043 3318771
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Mon Dec 26 03:43:54 2022 +0000
+
+    !202 add the dependency between packages
+    
+    From: @likou2022
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 3318771e475cf1be816ed5208d448cac47158e59[m
+Author: lixiao <lixiaoemail2017@163.com>
+Date:   Sat Dec 24 08:12:36 2022 +0000
+
+    add the dependency between packages
+    
+    Signed-off-by: lixiao <lixiaoemail2017@163.com>
+
+[33mcommit e51c04325560720169238cf76445a2ee5ae3860d[m
+Merge: 9ea9984 276d709
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Mon Dec 5 01:15:52 2022 +0000
+
+    !192 modify the patch name for the problem of vendor hard code
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 276d709d83a22540869b56953b8538b3edb92524[m
+Author: xuraoqing <609179072@qq.com>
+Date:   Sat Dec 3 21:23:03 2022 +0800
+
+    modify the patch name for the problem of vendor hard code
+
+[33mcommit 9ea9984d7c481784a4d804182ef7e708e27b0269[m
+Merge: 5517afb 8f5a728
+Author: openeuler-ci-bot <george@openeuler.sh>
+Date:   Mon Nov 28 03:08:29 2022 +0000
+
+    !187 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 8f5a7284a7841792a98c29daccad2b8d40a4776e[m
+Author: lujie42 <lujie54@huawei.com>
+Date:   Sun Nov 27 22:53:05 2022 +0800
+
+    update upstream patches
+
+[33mcommit 5517afbdc61deeb784766f20d8ab4dc979c1a9b2[m
+Merge: 0289bc3 9fe5293
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Sep 19 08:51:16 2022 +0000
+
+    !183 allow map postfix_master_t
+    
+    From: @xinghe_1
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 9fe529338f671b838014267a7617c8c5d2ed4983[m
+Author: xinghe <xinghe2@h-partners.com>
+Date:   Mon Sep 19 15:59:02 2022 +0800
+
+    allow map postfix_master_t
+
+[33mcommit 0289bc3f8b6fb705fcaacfebaed0dd8c14ecb055[m
+Merge: 7de1ff2 bed9e54
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Sep 15 08:51:52 2022 +0000
+
+    !179 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit bed9e54ba5b7bdd343cb206debfe27be301e9bc5[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Thu Sep 15 10:25:08 2022 +0800
+
+    backport upstream patches
+
+[33mcommit 7de1ff268474c8e44276ebacd9c6fbecb6f9a529[m
+Merge: 62ad05c 21f06ca
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Sep 15 01:48:18 2022 +0000
+
+    !175 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 21f06ca0b312fdcf9e596d660a19cec932413bd0[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Thu Sep 15 09:20:10 2022 +0800
+
+    backport upstream patches
+
+[33mcommit 62ad05ce61c51bf870694a7542217bcb93b8f910[m
+Merge: 899a7b1 738fcaf
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Wed Sep 14 09:10:09 2022 +0000
+
+    !171 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 738fcaf614f1873eadc47c1cb49fe15d0eb9aa58[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Tue Sep 13 20:45:40 2022 +0800
+
+    update upstream patches
+
+[33mcommit 899a7b17a328b6b060d96c021c797eafbee0be4c[m
+Merge: 3ef622f 45421a2
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Sep 13 12:25:30 2022 +0000
+
+    !167 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 45421a28ba6bef1e238675809a1cac1738b98c84[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Tue Sep 13 19:52:03 2022 +0800
+
+    update upstream patches
+
+[33mcommit 3ef622fcc2f2193101a1f5a2bd6d29a80db380f4[m
+Merge: 50a98d9 3c7c076
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Sep 5 03:36:03 2022 +0000
+
+    !163 update upstream patches
+    
+    From: @lujie42
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit 3c7c07692627ca1644adc36f184ed13f8c674edd[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Fri Sep 2 15:54:31 2022 +0800
+
+    backport upstream patches
+
+[33mcommit 50a98d956e8ed44dbc560fb5b3acf2ce8fd0a0e2[m
+Merge: 634a717 ef438f3
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Aug 19 02:57:34 2022 +0000
+
+    !159 Allow chage domtrans to sssd
+    
+    From: @wxdl
+    Reviewed-by: @HuaxinLuGitee
+    Signed-off-by: @HuaxinLuGitee
+
+[33mcommit ef438f32fe2160f119586cd7dc2438cf3fbca606[m
+Author: wxdl <490514142@qq.com>
+Date:   Thu Aug 18 11:42:50 2022 +0800
+
+    Allow chage domtrans to sssd
+
+[33mcommit 634a717a51c455328b0a5565c64df159882c83bc[m
+Merge: a3631e7 4fcb059
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Jun 30 12:49:52 2022 +0000
+
+    !156 Allow domain transition to sssd_t and role access to sssd
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 4fcb05937d188beb60fe4f5a206152c008c64c5e[m
+Author: lujie54 <lujie54@huawei.com>
+Date:   Mon Jun 27 21:35:58 2022 +0800
+
+    Allow domain transition to sssd_t and role access to sssd
+
+[33mcommit a3631e7ab5ce1adb5b925992d524581cd124e720[m
+Merge: 1fb1efd 14c13b3
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Jun 25 09:26:31 2022 +0000
+
+    !151 allow httpd to create files in /etc/httpd
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 14c13b3f9c18ebf2372d387f31e21da8a5b3f71c[m
+Author: luhuaxin <luhuaxin1@huawei.com>
+Date:   Sat Jun 25 15:21:34 2022 +0800
+
+    allow httpd to create files in /etc/httpd
+
+[33mcommit 1fb1efdfd1eda661b7660f1793e5512d96238409[m
+Merge: e91cac7 4fb7ff7
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Apr 28 11:03:58 2022 +0000
+
+    !148 add open permission to files_read_inherited_tmp_file
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 4fb7ff7fee307b8b3a8e6cc6b60245110bae2766[m
+Author: luhuaxin <luhuaxin1@huawei.com>
+Date:   Thu Apr 28 17:20:43 2022 +0800
+
+    add open permission to files_read_inherited_tmp_file
+
+[33mcommit e91cac707ed194d023e8b43e8718c0d3d5c54f26[m
+Merge: 101f681 5d8b207
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Mar 1 02:16:52 2022 +0000
+
+    !145 fix context of /usr/bin/rpmdb
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 5d8b207b89bb62ba8d45f2ce434c2e1c3d6526f7[m
+Author: lujie42 <lujie42@huawei.com>
+Date:   Mon Feb 28 14:12:17 2022 +0800
+
+    fix context of /usr/bin/rpmdb
+
+[33mcommit 101f6817a00f37983f98390660be52e41f98ad5f[m
+Merge: c8d151d c098ffa
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Feb 21 12:52:14 2022 +0000
+
+    !143 selinux-requires macro shouldn't depend on policycoreutils-python
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit c098ffa16a791764be34355d3ebd087eaca24090[m
+Author: lujie42 <lujie42@huawei.com>
+Date:   Mon Feb 21 10:26:43 2022 +0800
+
+    selinux-requires macro shouldn't depend on policycoreutils-python
+
+[33mcommit c8d151dfa04302e2a260d0d9090afbfdd3c4d753[m
+Merge: 2238867 6ebc7b5
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Feb 21 01:46:21 2022 +0000
+
+    !141 update selinux-policy-3.14.2 to selinux-policy-35.5-1
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 6ebc7b5b535a52ae558ca3c86c8635470d3776b2[m
+Author: lujie42 <lujie42@huawei.com>
+Date:   Tue Jan 11 20:10:16 2022 +0800
+
+    update selinux-policy-3.14.2 to selinux-policy-35.5-1
+
+[33mcommit 22388671cbb00d428170a7920920434a6bbf79cf[m
+Merge: b0507f8 df3c36d
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Nov 16 04:10:11 2021 +0000
+
+    !134 Fix CVE-2020-24612
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit df3c36d34cc81604dc4f34748efc6db9845eb0e5[m
+Author: lujie42 <572084868@qq.com>
+Date:   Fri Oct 8 11:35:33 2021 +0800
+
+    Fix CVE-2020-24612
+
+[33mcommit b0507f843a004da306838f7cc1778b966ef84ef0[m
+Merge: a44af5a be31537
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Sep 30 07:20:42 2021 +0000
+
+    !131 set httpd_can_network_connect bool true
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit be315378dfbb9e2ff8404983df05ec8087f22946[m
+Author: lujie42 <572084868@qq.com>
+Date:   Wed Sep 22 09:47:17 2021 +0800
+
+    set httpd_can_network_connect bool true
+
+[33mcommit a44af5a0ee74e5ef8de590931896f181e031b89d[m
+Merge: f3b4286 ed7a2bd
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Sep 7 01:43:46 2021 +0000
+
+    !127 Add allow rasdaemon cap_sys_admin
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit ed7a2bd00877103c5b24c4d90465f533d3cbce19[m
+Merge: 77e27bb f3b4286
+Author: lujie42 <572084868@qq.com>
+Date:   Fri Sep 3 20:55:13 2021 +0800
+
+    Merge branch 'master' of https://gitee.com/lujie42/selinux-policy
+
+[33mcommit 77e27bb287812f4fa8b687f6d91b80523d566439[m
+Author: lujie42 <572084868@qq.com>
+Date:   Fri Sep 3 20:45:51 2021 +0800
+
+    Add allow rasdaemon cap_sys_admin
+
+[33mcommit f3b4286d02636436807847f93e1e43c1a48d8eae[m
+Merge: 40252f9 2530406
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Aug 31 12:21:18 2021 +0000
+
+    !126 Allow systemd hostnamed read udev runtime data
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 2530406b8f3dc620f886455d747ca3c08b882cd2[m
+Author: lujie42 <572084868@qq.com>
+Date:   Tue Aug 31 16:06:49 2021 +0800
+
+    Allow systemd hostnamed read udev runtime data
+
+[33mcommit 40252f9d443e8dcc7d30facaa3c020f535acd41c[m
+Merge: f4a5821 ad1f8e0
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Aug 28 06:10:43 2021 +0000
+
+    !124 add avc for systemd selinux page
+    From: @extinctfire
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit ad1f8e0d0d94690aadb9856336ad539a0ad1d3f4[m
+Author: ExtinctFire <shenyining_00@126.com>
+Date:   Sat Aug 28 11:26:03 2021 +0800
+
+    add avc for systemd selinux page
+    
+    Signed-off-by: ExtinctFire <shenyining_00@126.com>
+
+[33mcommit f4a58218c6b5825e2faee8ca523313ded6e41ad7[m
+Merge: ee95a50 a7e5891
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Aug 20 07:04:51 2021 +0000
+
+    !121 Add qemu_exec_t for stratovirt.
+    From: @yangming73
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit a7e58912d2461c8915181f7af88c5c889cebaaef[m
+Author: Ming Yang <yangming73@huawei.com>
+Date:   Fri Aug 20 14:17:15 2021 +0800
+
+    Add qemu_exec_t for stratovirt.
+    
+    Signed-off-by: Ming Yang <yangming73@huawei.com>
+
+[33mcommit ee95a508effae0362cac27aa2e95d03556573f4c[m
+Merge: 106ec7c afff97a
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Jul 31 11:38:01 2021 +0000
+
+    !119 add weak dep of selinux-policy-targeted
+    From: @lujie42
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit afff97ac55ad6403d78ebe9cbc4891982fb878af[m
+Author: lujie42 <572084868@qq.com>
+Date:   Thu Jul 22 20:06:32 2021 +0800
+
+    Add weak dep of selinux-policy-targeted
+
+[33mcommit 106ec7cd525d54aea83fbc0f0ef04a59087f7ff8[m
+Merge: f216084 c1e30c1
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Jun 21 12:50:40 2021 +0000
+
+    !113 [backport] iptables.fc: Add missing legacy-restore and legacy-save entries
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit c1e30c15e937bb226adf263da574a855f511a2ad[m
+Author: luhuaxin <1539327763@qq.com>
+Date:   Thu Jun 17 21:40:29 2021 +0800
+
+    [backport] iptables.fc: Add missing legacy-restore and legacy-save entries
+
+[33mcommit f2160847b603eb8d7db26123371afe8a96f6a9d8[m
+Merge: bbb7898 83e1d46
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Jun 15 11:45:38 2021 +0000
+
+    !112 fix context of ebtables
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 83e1d46407c7024727d0ff5e0a5fdc021f06a369[m
+Author: 卢华歆 <1539327763@qq.com>
+Date:   Wed Jun 9 10:32:09 2021 +0800
+
+    fix context of ebtables
+
+[33mcommit 95b77d54382df891cedc826f5d9e76b172d1c5a7[m
+Author: luhuaxin <1539327763@qq.com>
+Date:   Wed Jun 9 10:24:39 2021 +0800
+
+    fix context of ebtables
+
+[33mcommit bbb7898a9998f88b62fc546ce16cc53e8ab351b4[m
+Merge: a80a853 67a202c
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Jun 1 10:11:42 2021 +0800
+
+    !102 backport upstream patch
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 67a202caa456cad47b9518a783fa93cc571626e1[m
+Author: luhuaxin <1539327763@qq.com>
+Date:   Mon May 31 16:38:15 2021 +0800
+
+    backport some upstream patches
+
+[33mcommit a80a853d59f93d96a28e242ac2e71f1c3e65d5d6[m
+Merge: e5328d3 376ce47
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat May 29 16:33:38 2021 +0800
+
+    !100 allow kdump_t net_admin capability
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 376ce47dad2634d983242e87f588d185f40dda87[m
+Author: luhuaxin <1539327763@qq.com>
+Date:   Sat May 29 14:50:37 2021 +0800
+
+    allow kdump_t net_admin capability
+
+[33mcommit e5328d37b4a5b658191a363f1c50195b9a48bfa9[m
+Merge: 77c0703 f6c6e70
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu May 27 22:10:38 2021 +0800
+
+    !95 allow rpcbind to bind all udp ports
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit f6c6e703eba75f663b4459422da44cdb66f2b44e[m
+Author: luhuaxin <1539327763@qq.com>
+Date:   Thu May 27 20:46:18 2021 +0800
+
+    allow rpcbind to bind all port
+
+[33mcommit 77c0703f3394d9a18b23e5b74b3814b42512ab1f[m
+Merge: 0c24e3d 64b450c
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Mar 5 11:35:29 2021 +0800
+
+    !80 sync modification on other branches
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 64b450cf9949c3a54e706da28466f718a1d6072e[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Fri Mar 5 09:56:07 2021 +0800
+
+    sync modification on other branches
+
+[33mcommit 0c24e3de8b9065c5620f9cb1801050d8325feadd[m
+Merge: 6a2a24f ee48de4
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Mar 4 21:27:47 2021 +0800
+
+    !72 revert sync pr
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit ee48de4148a97306ac824878c8adcb2592436d32[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Thu Mar 4 20:51:15 2021 +0800
+
+    Revert "!63 [sync] PR-61: add patch for allowing systemd services to check selinux status"
+    
+    This reverts commit 6a2a24f73728bc6f9f84ee86a9b9e55f990ab159, reversing
+    changes made to e32b39f7dceeba4920507a916d6f6856d274c076.
+
+[33mcommit 6a2a24f73728bc6f9f84ee86a9b9e55f990ab159[m
+Merge: e32b39f c94c44a
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Mar 4 19:58:02 2021 +0800
+
+    !63 [sync] PR-61: add patch for allowing systemd services to check selinux status
+    From: @openeuler-sync-bot
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit c94c44a3e16ec05cee22327e8d765425a1607f24[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Sat Feb 27 16:27:04 2021 +0800
+
+    add patch
+    
+    (cherry picked from commit 2d0372bd1827949321901de7d997f5c88ee9cd9d)
+
+[33mcommit e32b39f7dceeba4920507a916d6f6856d274c076[m
+Merge: b9f56b9 8e67f05
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sun Dec 13 20:36:02 2020 +0800
+
+    !57 add avc for openEuler on master
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 8e67f056a610a10db9843c675b6ad0c2deec7636[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Sun Dec 13 15:36:39 2020 +0800
+
+    add avc
+
+[33mcommit b9f56b9c5608bf960b5c6467f590383e487259e0[m
+Merge: 3ec8181 262c228
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Dec 10 19:23:24 2020 +0800
+
+    !52 add rule for systemd timedated on master
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 262c228f6121ef81819e0487799fe9ed20b0cbd3[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Tue Dec 8 21:01:54 2020 +0800
+
+    add rule for systemd timedated
+
+[33mcommit 3ec818194a166c2e5c78f3ec43201f28202bd0bb[m
+Merge: d57e5a8 1a12ac8
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Dec 7 09:15:44 2020 +0800
+
+    !47 add release require of policycoreutils on master
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 1a12ac8216dce8181ab7c78f1ff54d3340bfe151[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Fri Dec 4 18:08:16 2020 +0800
+
+    fix spec
+
+[33mcommit d57e5a8d2bf09e444c8e9128068d24a83fc1d3e2[m
+Merge: db13a39 75a1e4b
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Sep 25 09:20:12 2020 +0800
+
+    !34 添加YAML文件
+    From: @caffeaulait
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 75a1e4b90fb86f26803ebe33085d17295e6586bb[m
+Author: caffeaulait <luyang0606@foxmail.com>
+Date:   Thu Sep 24 20:17:16 2020 +0800
+
+    Add yaml file
+
+[33mcommit db13a397f4272f12f7243d538e4f3145b4201c05[m
+Merge: 9364846 3a0f999
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Thu Sep 24 14:07:40 2020 +0800
+
+    !32 add file context for firewalld temporary file
+    From: @nettingsisyphus
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 3a0f999a8132764ec9c846681ee3a261991b3d00[m
+Author: Anakin Zhang <benjamin93@163.com>
+Date:   Thu Sep 24 09:40:51 2020 +0800
+
+    add file context for firewalld temporary file
+
+[33mcommit 9364846f4620349489eaf45c47675a8dcae4b59a[m
+Merge: abf02cd f65bfeb
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Wed Sep 23 12:48:25 2020 +0800
+
+    !31 同步20.09分支补丁到master分支
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit f65bfeb2f7289d5df9aa0c37c7dc40d31b2759f8[m
+Merge: c13c700 5298b81
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Sep 22 21:36:01 2020 +0800
+
+    !30 add patch for systemd hostnamed and logind
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit 5298b813e1f9121faac34d0ffba13c18bad7e845[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Tue Sep 22 21:14:15 2020 +0800
+
+    add patch for systemd hostnamed and logind
+
+[33mcommit c13c700791f6434a19b67e8b3a6641c92de59ff3[m
+Merge: 49142c8 06fcfa3
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Mon Sep 21 12:17:44 2020 +0800
+
+    !29 add patch for machined to delete userdbd socket
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001,@zhujianwei001
+    Signed-off-by: @zhujianwei001,@zhujianwei001
+
+[33mcommit 06fcfa3a98a5ab9fecb8e4bbb310412abe9ccc1a[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Thu Sep 17 17:21:33 2020 +0800
+
+    add patches for machined to delete userdbd socket
+
+[33mcommit 49142c8bddad18b90ed8e349bf9dce27328e1abe[m
+Merge: 63c58d1 a739fb7
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Sep 11 11:33:43 2020 +0800
+
+    !27 add patch for virt
+    From: @HuaxinLuGitee
+    Reviewed-by: @zhujianwei001
+    Signed-off-by: @zhujianwei001
+
+[33mcommit a739fb7124353d6614a83a27db5fa21114ee31f4[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Thu Sep 10 21:03:18 2020 +0800
+
+    add patch for virt
+
+[33mcommit 63c58d14b97a1e337d6a9f7079d70b3a51d5c30f[m
+Merge: abf02cd 68df94f
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Aug 28 23:20:52 2020 +0800
+
+    !21 add add_userman_access_run_dir.patch
+    Merge pull request !21 from 卢华歆/openEuler-20.09
+
+[33mcommit 68df94f5e3114fcaa05209aabca3e008e5f4b167[m
+Author: HuaxinLuGitee <1539327763@qq.com>
+Date:   Fri Aug 28 22:45:33 2020 +0800
+
+    add add_userman_access_run_dir.patch
+
+[33mcommit abf02cdf15b82979ffca5ad22d11540c7a8ad14f[m
+Merge: 4eeae61 52b068a
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Wed Jul 29 16:42:43 2020 +0800
+
+    !19 update to 20200711
+    Merge pull request !19 from guoxiaoqi/next
+
+[33mcommit 52b068a5c680022da150afd3a3055e72b459dc69[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Mon Jul 27 09:36:04 2020 +0800
+
+    update selinux-policy
+
+[33mcommit 4eeae61a0529e69461968ae39eed840f46c17443[m
+Merge: e2be45c 6829f2b
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Jul 21 14:36:56 2020 +0800
+
+    !16 add patch to fixing logind read issue of dist device
+    Merge pull request !16 from steven/master
+
+[33mcommit 6829f2b54dea543cf0aca5c5d3482c53ad8546fa[m
+Author: huangzq6 <huangzhenqiang2@huawei.com>
+Date:   Mon Jul 20 17:40:10 2020 +0800
+
+    add patch to fixing logind read issue of dist device
+
+[33mcommit e2be45cea535c942b9768c7a1190a12e021f57fe[m
+Merge: c00d8c0 dfcc13f
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Jul 7 15:47:49 2020 +0800
+
+    !15 add yaml file
+    Merge pull request !15 from guoxiaoqi/next
+
+[33mcommit dfcc13fd93e129134c7757bd9722caff6780e1df[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Fri Jul 3 15:46:10 2020 +0800
+
+    add yaml file
+
+[33mcommit c00d8c0dbccf1b1d9a706c154a87025120563b98[m
+Merge: 5a2206f 8ad71f4
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Jun 5 20:25:50 2020 +0800
+
+    !13 selinux-policy: add avc for openEuler
+    Merge pull request !13 from guoxiaoqi/next
+
+[33mcommit 8ad71f4dc61f4ea22f6220d332f022d8451de6a4[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Thu Jun 4 20:48:55 2020 +0800
+
+    add avc for openEuler
+
+[33mcommit 5a2206fa24fb0e5611e209f8659c488bfbcf8131[m
+Merge: 0532f2d 899b6a7
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Jun 2 14:23:56 2020 +0800
+
+    !11 selinux-policy: allow passwd to write and map sssd var lib
+    Merge pull request !11 from guoxiaoqi/next
+
+[33mcommit 899b6a7957fce2a594b62848cffa1642c6158bd4[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Sat May 30 10:59:50 2020 +0800
+
+    allow passwd to map and write sssd var lib
+
+[33mcommit 0532f2d6f9b4c2cea9cfe333d81371d4614b6ef2[m[33m ([m[1;33mtag: openEuler-20.03-LTS-tag[m[33m)[m
+Merge: 8a188b6 072717c
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Mar 20 18:21:26 2020 +0800
+
+    !10 use container-selinux of version 2.73
+    Merge pull request !10 from guoxiaoqi/next
+
+[33mcommit 072717ccd5544863a12427ae4213ead13ff5ebc0[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Fri Mar 20 17:29:41 2020 +0800
+
+    use container-selinux.tgz of 2.73
+
+[33mcommit 8a188b6def8fcbe7efe316d09e6197c68ded8de6[m
+Merge: ee1eebb 65e8657
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Tue Mar 17 19:53:20 2020 +0800
+
+    !9 fix upgrade error
+    Merge pull request !9 from guoxiaoqi/host
+
+[33mcommit 65e8657831d358c0ecdff421da16c62acac1f7a8[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Tue Mar 17 18:02:15 2020 +0800
+
+    fix upgrade error
+
+[33mcommit ee1eebbb7e02edc0c92f8790eb64c5780dadfdb4[m
+Merge: d2a37ad 7cd2124
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Fri Mar 13 09:23:57 2020 +0800
+
+    !8 fix upgrade error
+    Merge pull request !8 from guoxiaoqi/host
+
+[33mcommit 7cd212411fdddfddfcba190cf040708ec6e347df[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Thu Mar 12 15:23:53 2020 +0800
+
+    fix upgrade error
+
+[33mcommit d2a37ad8941961c78c7af33dd1d285070569c890[m
+Merge: f4cdc6c f47e6a3
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Feb 29 17:46:48 2020 +0800
+
+    !7 enable selinux
+    Merge pull request !7 from guoxiaoqi/next
+
+[33mcommit f47e6a357b1427c1db8583248587376627ea246a[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Sat Feb 29 14:26:54 2020 +0800
+
+    enable selinux
+
+[33mcommit f4cdc6c2cc077d2721a63c8acaf183f72c75b376[m
+Merge: 4d7d525 32ea5da
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Wed Feb 26 18:38:27 2020 +0800
+
+    !6 selinux-policy: update avc for openEuler
+    Merge pull request !6 from guoxiaoqi/next
+
+[33mcommit 32ea5da14147420fb6550c2f11282731c814887f[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Wed Feb 26 14:13:26 2020 +0800
+
+    update avc for openEuler
+
+[33mcommit 4d7d525568895345ef554df0e61a634908c2a5a3[m[33m ([m[1;31morigin/openEuler1.0-base[m[33m, [m[1;31morigin/openEuler1.0[m[33m)[m
+Merge: 49fe53e d81e448
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sun Jan 19 11:06:37 2020 +0800
+
+    !5 selinux: set selinux to permissive
+    Merge pull request !5 from guoxiaoqi/next
+
+[33mcommit d81e448206a6bd3fed873e2f553b8dddfe004123[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Sun Jan 19 10:55:56 2020 +0800
+
+    set selinux to permissive
+
+[33mcommit 49fe53efe712274c37c24ca8ec1f9443a6efdbe8[m
+Merge: 2db7a5b ee35537
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Jan 18 14:57:39 2020 +0800
+
+    !4 enable selinux
+    Merge pull request !4 from guoxiaoqi/next
+
+[33mcommit ee355371e26c11d6dc2bc69f2c11f95850f62709[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Fri Jan 17 18:18:35 2020 +0800
+
+    enable selinux
+
+[33mcommit 2db7a5b459e289b340357d0d27fd43a36ab209b1[m
+Merge: bd1c260 1466a1c
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Wed Jan 15 22:39:21 2020 +0800
+
+    !2 selinux-policy: clean code
+    Merge pull request !2 from guoxiaoqi/local
+
+[33mcommit 1466a1c64d16a16cfb7506e2901919c4fe585374[m
+Author: openeuler_eason <liufeng111@huawei.com>
+Date:   Wed Jan 15 21:54:30 2020 +0800
+
+    selinux-policy: clean code
+
+[33mcommit bd1c2601f2aab8d42279149c1ba55f81dbde8707[m
+Merge: 8fe7953 e7cf434
+Author: openeuler-ci-bot <80474298@qq.com>
+Date:   Sat Jan 11 17:38:40 2020 +0800
+
+    !1 selinux-policy: update container-selinux.tgz
+    Merge pull request !1 from guoxiaoqi/next
+
+[33mcommit e7cf434c202d9a2d86f8c680c32c4af341e609c1[m
+Author: guoxiaoqi <guoxiaoqi2@huawei.com>
+Date:   Fri Jan 10 15:38:12 2020 +0800
+
+    update container-selinux.tgz
+
+[33mcommit 8fe7953f61c98493cd8f9f944c67bb22ae1c304b[m
+Author: dogsheng <960055655@qq.com>
+Date:   Wed Dec 25 16:07:15 2019 +0800
+
+    Package init
+
+[33mcommit fcfd9753407deaf5166f5dbd2582c91751642a4c[m
+Author: overweight <5324761+overweight@user.noreply.gitee.com>
+Date:   Mon Sep 30 11:16:49 2019 -0400
+
+    Package init

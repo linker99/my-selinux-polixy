@@ -38,3 +38,6 @@ gen_user(sysadm_u, user, sysadm_r, s0, s0 - mls_systemhigh, mcs_allcats)
 gen_user(root, user, sysadm_r staff_r secadm_r auditadm_r system_r, s0, s0 - mls_systemhigh, mcs_allcats)
 gen_user(guest_u, user, guest_r, s0, s0)
 gen_user(xguest_u, user, xguest_r, s0, s0)
+
+gen_user(secadm_u, user, secadm_r system_r, s0, s0 - mls_systemhigh, mcs_allcats)
+gen_user(auditadm_u, user, auditadm_r system_r, s0, s0 - mls_systemhigh, mcs_allcats)
