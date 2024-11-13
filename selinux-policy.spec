@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 2
+Release: 3
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -63,6 +63,7 @@ Patch7:  add-avc-for-os-1.patch
 Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
+Patch11: backport-Add-support-for-secretmem-anon-inode.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -742,6 +743,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Nov 05 2024 Linux_zhang <zhangruifang@h-partners.com> - 40.7-3 
+- Add support for secretmem anon inode
+
 * Thu Apr 11 2024 jinlun<jinlun@huawei.com> - 40.7-2
 - update modules-targeted-contrib.conf
 
