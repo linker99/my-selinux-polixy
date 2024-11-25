@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 3
+Release: 2
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -743,9 +743,6 @@ exit 0
 %endif
 
 %changelog
-* Tue Nov 05 2024 Linux_zhang <zhangruifang@h-partners.com> - 40.7-3 
-- Add support for secretmem anon inode
-
 * Thu Apr 11 2024 jinlun<jinlun@huawei.com> - 40.7-2
 - update modules-targeted-contrib.conf
 
