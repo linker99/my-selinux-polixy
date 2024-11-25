@@ -744,7 +744,7 @@ exit 0
 
 %changelog
 * Mon Nov 25 2024 Wang Jinchao<wangjinchao@xfusion.com> - 40.7-3
-- update modules-targeted-contrib.conf
+- Add support for secretmem anon inode
 
 * Thu Apr 11 2024 jinlun<jinlun@huawei.com> - 40.7-2
 - update modules-targeted-contrib.conf
