@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 35.5
-Release: 21
+Release: 22
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -409,7 +409,7 @@ if %{_sbindir}/selinuxenabled && [ "${SELINUXTYPE}" = %1 -a -f ${FILE_CONTEXT}.p
      %{_sbindir}/fixfiles -C ${FILE_CONTEXT}.pre restore &> /dev/null > /dev/null; \
      rm -f ${FILE_CONTEXT}.pre; \
 fi; \
-%{_sbindir}/restorecon -R /var/lib/rpm \
+%{_sbindir}/restorecon -R /var/lib/rpm /usr/bin /usr/lib /usr/lib64 /usr/sbin \
 if %{_sbindir}/restorecon -e /run/media -R /root /var/log /var/run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null;then \
     continue; \
 fi;
@@ -950,6 +950,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Nov 27 2024 Linux_zhang <zhangruifang@h-partners.com> - 35.5-22
+- Recovering the SELinux Label 
+
 * Wed Mar 20 2024 jinlun <jinlun@huawei.com> - 35.5-21
 - fix semodule_package fail
 
