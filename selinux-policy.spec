@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 5
+Release: 6
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -64,6 +64,7 @@ Patch8:  allow-rpcbind-to-bind-all-port.patch
 Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
 Patch11: backport-Add-support-for-secretmem-anon-inode.patch
+Patch12: add-avc-for-haveged.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -744,6 +745,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Feb 25 2025 Linux_zhang <zhangruifang@h-partners.com> - 40.7-6
+- add avc for haveged
+
 * Mon Dec 09 2024 wangjiang <app@cameyan.com> - 40.7-5
 - Recovering the SELinux Label
 
