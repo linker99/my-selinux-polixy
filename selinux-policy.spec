@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 6
+Release: 7
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -65,6 +65,7 @@ Patch9:  add-avc-for-systemd-journald.patch
 Patch10: add-avc-for-systemd.patch
 Patch11: backport-Add-support-for-secretmem-anon-inode.patch
 Patch12: add-avc-for-haveged.patch
+Patch13: Allow-init_t-nnp-domain-transition-to-rngd_t.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -745,6 +746,9 @@ exit 0
 %endif
 
 %changelog
+* Wed Feb 26 2025 yixiangzhike <yixiangzhike007@163.com> - 40.7-7
+- Allow init_t nnp domain transition to rngd_t
+
 * Tue Feb 25 2025 Linux_zhang <zhangruifang@h-partners.com> - 40.7-6
 - add avc for haveged
 
