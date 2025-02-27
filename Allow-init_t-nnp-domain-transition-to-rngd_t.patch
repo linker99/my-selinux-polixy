@@ -1,0 +1,28 @@
+From 0e0d86f6800e8e939bfd55e97c1824ab5e82c584 Mon Sep 17 00:00:00 2001
+From: yixiangzhike <yixiangzhike007@163.com>
+Date: Wed, 26 Feb 2025 11:19:57 +0800
+Subject: [PATCH] Allow init_t nnp domain transition to rngd_t
+
+The permission is required when rngd.service contains
+systemd option "NoNewPrivileges=true".
+
+Resolves: https://gitee.com/src-openeuler/rng-tools/issues/IBOPVZ
+---
+ policy/modules/contrib/rngd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/rngd.te b/policy/modules/contrib/rngd.te
+index ca8c996..89f47db 100644
+--- a/policy/modules/contrib/rngd.te
++++ b/policy/modules/contrib/rngd.te
+@@ -15,6 +15,7 @@ gen_tunable(rngd_execmem, false)
+ type rngd_t;
+ type rngd_exec_t;
+ init_daemon_domain(rngd_t, rngd_exec_t)
++init_nnp_daemon_domain(rngd_t)
+ 
+ type rngd_initrc_exec_t;
+ init_script_file(rngd_initrc_exec_t)
+-- 
+2.33.0
+
