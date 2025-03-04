@@ -17,7 +17,7 @@ index 7e63592..5b5a2ec 100644
  allow entropyd_t self:process signal_perms;
  
 +fs_rw_inherited_tmpfs_files(entropyd_t)
-+allow entropyd_t tmpfs_t:file {map getattr open}; 
++allow entropyd_t tmpfs_t:file {manage_file_perms map}; 
 +
  manage_files_pattern(entropyd_t, entropyd_var_run_t, entropyd_var_run_t)
  files_pid_filetrans(entropyd_t, entropyd_var_run_t, file)
