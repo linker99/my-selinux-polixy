@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 7
+Release: 8
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -746,6 +746,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Mar 04 2025 Linux_zhang <zhangruifang@h-partners.com> - 40.7-8
+- add more avc(eg:create link unlink) for haveged 
+
 * Wed Feb 26 2025 yixiangzhike <yixiangzhike007@163.com> - 40.7-7
 - Allow init_t nnp domain transition to rngd_t
 
