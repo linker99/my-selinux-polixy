@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 81
+Release: 82
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -112,6 +112,8 @@ Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
 Patch6039: backport-Add-file-context-for-.config-Yubico.patch
 Patch6040: backport-Change-transitions-for-.config-Yubico.patch
+Patch6041: backport-Label-etc-redis-as-redis_conf_t.patch
+Patch6042: backport-Relabel-usr-sbin-charon-systemd-as-ipsec_exec_t.patch
 
 Patch9000: allow-httpd-to-put-files-in-httpd-config-dir.patch
 Patch9001: add-rule-for-hostnamed-to-rpmscript-dbus-chat.patch
@@ -784,6 +786,11 @@ exit 0
 %endif
 
 %changelog
+* Sat Nov 25 2023 beta <beta@yfqm.date> - 3.14.2-82
+- backport some upstream patches
+  backport-Label-etc-redis-as-redis_conf_t.patch
+  backport-Relabel-usr-sbin-charon-systemd-as-ipsec_exec_t.patch
+
 * Tue Nov 7 2023 jinlun<jinlun@huawei.com> - 3.14.2-81
 - enforcing selinux
 
