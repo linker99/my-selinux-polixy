@@ -1,0 +1,20 @@
+From 736057fd513a64a21c3b75108da8d640c901eae8 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 18 Dec 2023 17:54:34 +0100
+Subject: [PATCH] Label /etc/redis.conf with redis_conf_t
+
+---
+ policy/modules/contrib/redis.fc | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/redis.fc b/policy/modules/contrib/redis.fc
+index 53e58bacb9..124846f428 100644
+--- a/policy/modules/contrib/redis.fc
++++ b/policy/modules/contrib/redis.fc
+@@ -1,5 +1,6 @@
+ /etc/rc\.d/init\.d/redis	--	gen_context(system_u:object_r:redis_initrc_exec_t,s0)
+ 
++/etc/redis\.conf		--	gen_context(system_u:object_r:redis_conf_t,s0)
+ /etc/redis(/.*)?			gen_context(system_u:object_r:redis_conf_t,s0)
+ /etc/redis-sentinel.*		--	gen_context(system_u:object_r:redis_conf_t,s0)
+ 
