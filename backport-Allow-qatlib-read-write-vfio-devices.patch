@@ -1,0 +1,27 @@
+From 5187234e444d5ae9d957678bf257ea21529b2818 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 21 Dec 2023 09:44:16 +0100
+Subject: [PATCH] Allow qatlib read/write vfio devices
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(12.12.2023 09:16:26.851:299) : proctitle=/usr/sbin/qatmgr --policy=0
+type=SYSCALL msg=audit(12.12.2023 09:16:26.851:299) : arch=x86_64 syscall=ioctl success=yes exit=0 a0=0x5 a1=0x3b69 a2=0x3 a3=0x70000000004 items=0 ppid=1 pid=63688 auid=unset uid=root gid=qat euid=root suid=root fsuid=root egid=qat sgid=qat fsgid=qat tty=(none) ses=unset comm=qatmgr exe=/usr/sbin/qatmgr subj=system_u:system_r:qatlib_t:s0 key=(null)
+type=AVC msg=audit(12.12.2023 09:16:26.851:299) : avc:  denied  { ioctl } for  pid=63688 comm=qatmgr path=/dev/vfio/465 dev="devtmpfs" ino=2030 ioctlcmd=0x3b69 scontext=system_u:system_r:qatlib_t:s0 tcontext=system_u:object_r:vfio_device_t:s0 tclass=chr_file permissive=1
+
+Resolves: RHEL-19051
+---
+ policy/modules/contrib/qatlib.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/qatlib.te b/policy/modules/contrib/qatlib.te
+index 0e0cf2242d..23d8039ac7 100644
+--- a/policy/modules/contrib/qatlib.te
++++ b/policy/modules/contrib/qatlib.te
+@@ -43,6 +43,7 @@ corecmd_exec_bin(qatlib_t)
+ 
+ dev_create_sysfs_files(qatlib_t)
+ dev_rw_sysfs(qatlib_t)
++dev_rw_vfio_dev(qatlib_t)
+ dev_setattr_generic_dirs(qatlib_t)
+ 
+ domain_use_interactive_fds(qatlib_t)
