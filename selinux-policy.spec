@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 8
+Release: 9
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -66,6 +66,20 @@ Patch10: add-avc-for-systemd.patch
 Patch11: backport-Add-support-for-secretmem-anon-inode.patch
 Patch12: add-avc-for-haveged.patch
 Patch13: Allow-init_t-nnp-domain-transition-to-rngd_t.patch
+Patch14: backport-Allow-some-domains-use-sd_notify_1.patch
+Patch15: backport-Allow-dovecot_auth_t-connect-to-postgresql-using-UNI.patch
+Patch16: backport-Allow-keepalived_t-to-use-sys_ptrace-of-cap_userns.patch
+Patch17: backport-Allow-init-create-and-use-netlink-netfilter-socket.patch
+Patch18: backport-Allow-qatlib-read-write-vfio-devices.patch
+Patch19: backport-Label-etc-redis.conf-with-redis_conf_t.patch
+Patch20: backport-Allow-init-read-all-non-security-socket-files.patch
+Patch21: backport-Add-additions-to-dnsmasq-interface.patch
+Patch22: backport-Allow-nvme_stas_t-create-and-use-netlink-kobject-uev.patch
+Patch23: backport-Allow-systemd-sleep-send-a-message-to-syslog-over-a-.patch
+Patch24: backport-Allow-hypervkvp_t-write-access-to-NetworkManager_etc.patch
+Patch25: backport-Add-interface-for-write-only-access-to-NetworkManager.patch
+Patch26: backport-Allow-the-sysadm-user-use-the-secretmem-API.patch
+Patch27: backport-Update-kernel_secretmem_use.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -746,6 +760,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Aug 18 2025 fuanan <fuanan3@h-partners.com> - 40.7-9
+- backport upstream patches to add some interface for NM
+
 * Tue Mar 04 2025 Linux_zhang <zhangruifang@h-partners.com> - 40.7-8
 - add more avc(eg:create link unlink) for haveged 
 
