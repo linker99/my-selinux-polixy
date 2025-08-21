@@ -1,0 +1,32 @@
+From 48593ca48ec2df52a28d65cc3d87d95f393578fc Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Tue, 19 Dec 2023 14:34:20 +0100
+Subject: [PATCH] Allow hypervkvp_t write access to NetworkManager_etc_rw_t
+
+Addresses following AVCs:
+
+type=AVC msg=audit(11/06/23 01:25:41.614:77) : avc:  denied  { search } for  pid=1724 comm=cp name=system-connections dev="sda4" ino=17122767 scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=dir permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.614:77) : avc:  denied  { search } for  pid=1724 comm=cp name=NetworkManager dev="sda4" ino=17122764 scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_t:s0 tclass=dir permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.615:78) : avc:  denied  { write open } for  pid=1724 comm=cp path=/etc/NetworkManager/system-connections/eth0.nmconnection dev="sda4" ino=17123100 scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=file permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.615:78) : avc:  denied  { create } for  pid=1724 comm=cp name=eth0.nmconnection scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=file permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.615:78) : avc:  denied  { add_name } for  pid=1724 comm=cp name=eth0.nmconnection scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=dir permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.615:78) : avc:  denied  { write } for  pid=1724 comm=cp name=system-connections dev="sda4" ino=17122767 scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=dir permissive=1
+type=AVC msg=audit(11/06/23 01:25:41.615:79) : avc:  denied  { ioctl } for  pid=1724 comm=cp path=/etc/NetworkManager/system-connections/eth0.nmconnection dev="sda4" ino=17123100 ioctlcmd=0x9409 scontext=system_u:system_r:hypervkvp_t:s0 tcontext=system_u:object_r:NetworkManager_etc_rw_t:s0 tclass=file permissive=1
+
+Resolves: RHEL-14505
+---
+ policy/modules/contrib/hypervkvp.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/hypervkvp.te b/policy/modules/contrib/hypervkvp.te
+index 50a15b9fcb..213e650f21 100644
+--- a/policy/modules/contrib/hypervkvp.te
++++ b/policy/modules/contrib/hypervkvp.te
+@@ -140,6 +140,7 @@ optional_policy(`
+ optional_policy(`
+     networkmanager_read_pid_files(hypervkvp_t)
+     networkmanager_dbus_chat(hypervkvp_t)
++    networkmanager_write_rw_conf(hypervkvp_t)
+ ')
+ 
+ optional_policy(`
