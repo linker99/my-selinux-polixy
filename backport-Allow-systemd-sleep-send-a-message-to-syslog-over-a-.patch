@@ -1,0 +1,29 @@
+From 8c600db3483b0deaaba2ccc18cba74f2dfa5d680 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 15 Dec 2023 19:43:42 +0100
+Subject: [PATCH] Allow systemd-sleep send a message to syslog over a unix
+ dgram socket
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1702592947.333:248): avc:  denied  { sendto } for  pid=7245 comm="systemd-sleep" path="/run/systemd/journal/socket" scontext=system_u:system_r:systemd_sleep_t:s0 tcontext=system_u:system_r:syslogd_t:s0 tclass=unix_dgram_socket permissive=0
+
+Resolves: rhbz#2254628
+---
+ policy/modules/system/systemd.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index b3512c726d..ab4cb05169 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1607,6 +1607,10 @@ init_search_var_lib_dirs(systemd_sleep_t)
+ storage_getattr_fixed_disk_dev(systemd_sleep_t)
+ storage_getattr_removable_dev(systemd_sleep_t)
+ 
++optional_policy(`
++	logging_dgram_send(systemd_sleep_t)
++')
++
+ optional_policy(`
+ 	sysstat_domtrans(systemd_sleep_t)
+ ')

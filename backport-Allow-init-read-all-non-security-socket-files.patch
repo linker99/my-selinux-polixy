@@ -1,0 +1,73 @@
+From 52cbc15d014b7cbc457bf3c926a738b1e1d83053 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 27 Jan 2023 17:04:26 +0100
+Subject: [PATCH] Allow init read all non-security socket files
+
+Systemd uses the LoadCredential option to pass a credential to the unit.
+Credentials here are small objects that may be passed to unit processes,
+typically  cryptographic keys or certificates, user account information
+or identity information from host to services.
+The credential files/IPC sockets must be accessible to the service manager,
+but don't have to be directly accessible to the unit's processes: the
+credential data is read and copied into separate, read-only copies for
+the unit that are accessible to appropriately privileged processes.
+
+Consequently, when LoadCredential is set to point to a socket file,
+systemd needs the read permission for the sock_file security class:
+
+LoadCredential=id:/run/wg-credentials.socket
+
+Systemd in its read_full_file_full() function checks exit code of
+xfopenat() and in case of -ENXIO connects to the AF_UNIX socket.
+
+The files_read_non_security_sock_files() interface was added.
+
+Addresses the following AVC denial:
+type=AVC msg=audit(1672210323.355:1362): avc:  denied  { read } for  pid=4490 comm="(sd-mkdcreds)" name="wg-credentials.socket" dev="tmpfs" ino=1033 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:var_run_t:s0 tclass=sock_file permissive=0
+---
+ policy/modules/kernel/files.if | 19 +++++++++++++++++++
+ policy/modules/system/init.te  |  1 +
+ 2 files changed, 20 insertions(+)
+
+diff --git a/policy/modules/kernel/files.if b/policy/modules/kernel/files.if
+index 088102504a..d41ac6a30a 100644
+--- a/policy/modules/kernel/files.if
++++ b/policy/modules/kernel/files.if
+@@ -1149,6 +1149,25 @@ interface(`files_read_non_security_files',`
+ 	read_lnk_files_pattern($1, non_security_file_type, non_security_file_type)
+ ')
+ 
++########################################
++## <summary>
++##	Read all non-security socket files.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++## <rolecap/>
++#
++interface(`files_read_non_security_sock_files',`
++	gen_require(`
++		attribute non_security_file_type;
++	')
++
++	read_sock_files_pattern($1, non_security_file_type, non_security_file_type)
++')
++
+ ########################################
+ ## <summary>
+ ##	Map all non-security files.
+diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
+index 6e6b171488..3e7862ca81 100644
+--- a/policy/modules/system/init.te
++++ b/policy/modules/system/init.te
+@@ -329,6 +329,7 @@ files_mounton_etc(init_t)
+ files_create_default_dir(init_t)
+ files_remount_rootfs(init_t)
+ files_create_var_dirs(init_t)
++files_read_non_security_sock_files(init_t)
+ files_watch_non_security_dirs(init_t)
+ files_watch_non_security_files(init_t)
+ files_watch_non_security_lnk_files(init_t)
