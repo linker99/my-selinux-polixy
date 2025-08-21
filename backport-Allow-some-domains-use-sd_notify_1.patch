@@ -1,0 +1,32 @@
+From ea76c5e8b5864a983737d2431d675b32db388823 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 14 Jul 2022 10:30:12 +0200
+Subject: [PATCH] Allow some domains use sd_notify()
+
+sd_notify() and a few similar systemd library functions may be called by
+a service to notify the service manager about state changes. It can be
+used to send arbitrary information. Most importantly, it can be used for
+start-up completion notification.
+
+With this commit, all types in the daemon and login_userdomain
+attributes and unconfined_service_t can connect to init (PID 1) and
+init can write back to the fifo_file created by the domain.
+
+Resolves: rhbz#1903305
+---
+ policy/modules/system/userdomain.te |  2 ++
+ 1 files changed, 2 insertions(+)
+
+diff --git a/policy/modules/system/userdomain.te b/policy/modules/system/userdomain.te
+index 3ac8c12c11..098024756a 100644
+--- a/policy/modules/system/userdomain.te
++++ b/policy/modules/system/userdomain.te
+@@ -400,6 +400,8 @@ files_watch_generic_tmp_dirs(login_userdomain)
+ fs_create_cgroup_files(login_userdomain)
+ fs_watch_cgroup_files(login_userdomain)
+ 
++init_use_notify(login_userdomain)
++
+ libs_watch_lib_dirs(login_userdomain)
+ 
+ miscfiles_watch_fonts_dirs(login_userdomain)
