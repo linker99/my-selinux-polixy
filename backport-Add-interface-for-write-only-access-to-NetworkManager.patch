@@ -1,0 +1,49 @@
+From e1b6447c4b3490149e1f7b57841102eac89fa986 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Tue, 19 Dec 2023 14:30:36 +0100
+Subject: [PATCH] Add interface for write-only access to NetworkManager rw conf
+
+Some applications (for example hypervkvp) need to load a new
+NetworkManager configuration file. This is only possible from paths
+where NetworkManager expects the configurations to reside.
+
+This patch adds a new interface which allows write only access to
+NetworkManager_etc_rw_t to selected type.
+
+Resolves: RHEL-14505
+---
+ policy/modules/contrib/networkmanager.if | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/policy/modules/contrib/networkmanager.if b/policy/modules/contrib/networkmanager.if
+index 45fb5520ce..6c668c2880 100644
+--- a/policy/modules/contrib/networkmanager.if
++++ b/policy/modules/contrib/networkmanager.if
+@@ -279,6 +279,27 @@ interface(`networkmanager_read_lib_files',`
+ 	allow $1 NetworkManager_var_lib_t:file map;
+ ')
+ 
++#######################################
++## <summary>
++##  Write NetworkManager rw conf files.
++## </summary>
++## <param name="domain">
++##  <summary>
++##  Domain allowed access.
++##  </summary>
++## </param>
++#
++interface(`networkmanager_write_rw_conf',`
++	gen_require(`
++		type NetworkManager_etc_t;
++		type NetworkManager_etc_rw_t;
++	')
++
++	allow $1 NetworkManager_etc_t:dir list_dir_perms;
++	create_files_pattern($1, NetworkManager_etc_rw_t, NetworkManager_etc_rw_t)
++	write_files_pattern($1, NetworkManager_etc_rw_t, NetworkManager_etc_rw_t)
++')
++
+ #######################################
+ ## <summary>
+ ##  Read NetworkManager conf files.
