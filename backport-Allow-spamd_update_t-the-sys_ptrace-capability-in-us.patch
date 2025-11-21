@@ -1,0 +1,29 @@
+From bd5e92bdebcb58c1536dbf73ba7146d049f90a0e Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 21 Dec 2023 17:33:14 +0100
+Subject: [PATCH] Allow spamd_update_t the sys_ptrace capability in user
+ namespace
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1702854015.017:42859): avc:  denied  { sys_ptrace } for  pid=1077477 comm="pgrep" capability=19  scontext=system_u:system_r:spamd_update_t:s0 tcontext=system_u:system_r:spamd_update_t:s0 tclass=cap_userns permissive=1
+
+Resolves: rhbz#2252484
+---
+ policy/modules/contrib/spamassassin.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/spamassassin.te b/policy/modules/contrib/spamassassin.te
+index 2d3ccb1fc..6059c8837 100644
+--- a/policy/modules/contrib/spamassassin.te
++++ b/policy/modules/contrib/spamassassin.te
+@@ -610,6 +610,7 @@ allow spamd_update_t self:fifo_file manage_fifo_file_perms;
+ allow spamd_update_t self:unix_dgram_socket create_socket_perms;
+ allow spamd_update_t self:unix_stream_socket create_stream_socket_perms;
+ allow spamd_update_t self:capability { dac_read_search dac_override };
++allow spamd_update_t self:cap_userns sys_ptrace;
+ 
+ manage_dirs_pattern(spamd_update_t, spamd_tmp_t, spamd_tmp_t)
+ manage_files_pattern(spamd_update_t, spamd_tmp_t, spamd_tmp_t)
+-- 
+2.33.0
+
