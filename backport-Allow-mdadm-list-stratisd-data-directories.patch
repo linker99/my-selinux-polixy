@@ -1,0 +1,65 @@
+From b0a2582ca4f13fe2ed7745fa368c6687ea7102fa Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 11 Jan 2024 20:41:00 +0100
+Subject: [PATCH] Allow mdadm list stratisd data directories
+
+The permissions to list stratisd data directories and follow
+symlinks were added.
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(01/11/2024 12:29:49.252:365) : proctitle=/usr/sbin/mdadm --detail --no-devices --export /dev/md0
+type=SYSCALL msg=audit(01/11/2024 12:29:49.252:365) : arch=x86_64 syscall=openat success=yes exit=5 a0=0x4 a1=0x55e65a174065 a2=O_RDONLY|O_NONBLOCK|O_DIRECTORY a3=0x0 items=1 ppid=48598 pid=48600 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=mdadm exe=/usr/sbin/mdadm subj=system_u:system_r:mdadm_t:s0-s0:c0.c1023 key=(null)
+type=AVC msg=audit(01/11/2024 12:29:49.252:365) : avc:  denied  { open } for  pid=48600 comm=mdadm path=/dev/stratis dev="devtmpfs" ino=42187 scontext=system_u:system_r:mdadm_t:s0-s0:c0.c1023 tcontext=system_u:object_r:stratisd_data_t:s0 tclass=dir permissive=1
+type=AVC msg=audit(01/11/2024 12:29:49.252:365) : avc:  denied  { read } for  pid=48600 comm=mdadm name=stratis dev="devtmpfs" ino=42187 scontext=system_u:system_r:mdadm_t:s0-s0:c0.c1023 tcontext=system_u:object_r:stratisd_data_t:s0 tclass=dir permissive=1
+
+Resolves: RHEL-19276
+---
+ policy/modules/contrib/raid.te     |  5 +++++
+ policy/modules/contrib/stratisd.if | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/policy/modules/contrib/raid.te b/policy/modules/contrib/raid.te
+index 82d0b822e..c4c8d4c55 100644
+--- a/policy/modules/contrib/raid.te
++++ b/policy/modules/contrib/raid.te
+@@ -183,6 +183,11 @@ optional_policy(`
+ 	seutil_sigchld_newrole(mdadm_t)
+ ')
+ 
++optional_policy(`
++	stratisd_data_list_dirs(mdadm_t)
++	stratisd_data_read_lnk_files(mdadm_t)
++')
++
+ optional_policy(`
+ 	udev_read_db(mdadm_t)
+ ')
+diff --git a/policy/modules/contrib/stratisd.if b/policy/modules/contrib/stratisd.if
+index 32e7e66ef..31fcdc697 100644
+--- a/policy/modules/contrib/stratisd.if
++++ b/policy/modules/contrib/stratisd.if
+@@ -133,3 +133,21 @@ interface(`stratisd_data_read_lnk_files',`
+ 
+ 	allow $1 stratisd_data_t:lnk_file read_lnk_file_perms;
+ ')
++
++########################################
++## <summary>
++##	Read stratisd data directories
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`stratisd_data_list_dirs',`
++	gen_require(`
++		type stratisd_data_t;
++	')
++
++	list_dirs_pattern($1, stratisd_data_t, stratisd_data_t)
++')
+-- 
+2.33.0
+

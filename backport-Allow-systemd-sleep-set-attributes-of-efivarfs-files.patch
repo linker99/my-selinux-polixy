@@ -1,0 +1,28 @@
+From 369ff9260dcf3c57165813d89b89f42462909123 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Tue, 2 Jan 2024 11:12:05 +0100
+Subject: [PATCH] Allow systemd-sleep set attributes of efivarfs files
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1703311625.363:336): avc:  denied  { setattr } for  pid=3817 comm="systemd-sleep" path="/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67" dev="efivarfs" ino=510 scontext=system_u:system_r:systemd_sleep_t:s0 tcontext=system_u:object_r:efivarfs_t:s0 tclass=file permissive=0
+
+Resolves: rhbz#2255693
+---
+ policy/modules/system/systemd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index ab4cb0516..2e5b94fb0 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1597,6 +1597,7 @@ dev_rw_sysfs(systemd_sleep_t)
+ dev_write_kmsg(systemd_sleep_t)
+ 
+ fs_create_efivarfs_files(systemd_sleep_t)
++fs_setattr_efivarfs_files(systemd_sleep_t)
+ fs_rw_efivarfs_files(systemd_sleep_t)
+ 
+ fstools_rw_swap_files(systemd_sleep_t)
+-- 
+2.33.0
+
