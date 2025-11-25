@@ -1,0 +1,28 @@
+From fd4b3d80c8dae1ad144e16b351c1a26312ee528d Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Tue, 2 Jan 2024 15:06:12 +0100
+Subject: [PATCH] Allow samba-dcerpcd read public files
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1704134675.693:18923): avc:  denied  { read write } for  pid=3960899 comm="samba-dcerpcd" path=2F7372762F70726976646174612F4D6F6E65792F47544C2F54617865732042442F42696E676E696E6720546178657320323032322D323032332E6F6473 dev="dm-2" ino=3146018 scontext=system_u:system_r:winbind_rpcd_t:s0 tcontext=system_u:object_r:public_content_rw_t:s0 tclass=file permissive=0
+
+Related: rhbz#2122904
+---
+ policy/modules/contrib/samba.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/samba.te b/policy/modules/contrib/samba.te
+index c43a4529e..5eed73a50 100644
+--- a/policy/modules/contrib/samba.te
++++ b/policy/modules/contrib/samba.te
+@@ -1272,6 +1272,7 @@ optional_policy(`
+ 
+ optional_policy(`
+ 	miscfiles_read_generic_certs(winbind_rpcd_t)
++	miscfiles_read_public_files(winbind_rpcd_t)
+ ')
+ 
+ optional_policy(`
+-- 
+2.33.0
+
