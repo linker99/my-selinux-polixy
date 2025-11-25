@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 5
+Release: 6
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -78,6 +78,13 @@ Patch22: backport-Allow-hypervkvp_t-write-access-to-NetworkManager_etc.patch
 Patch23: backport-Add-interface-for-write-only-access-to-NetworkManager.patch
 Patch24: backport-Allow-the-sysadm-user-use-the-secretmem-API.patch
 Patch25: backport-Update-kernel_secretmem_use.patch
+Patch26: backport-Allow-alsa-get-attributes-filesystems-with-extended-.patch
+Patch27: backport-Allow-bluetooth-devices-work-with-alsa.patch
+Patch28: backport-Allow-spamd_update_t-the-sys_ptrace-capability-in-us.patch
+Patch29: backport-Allow-samba-dcerpcd-read-public-files.patch
+Patch30: backport-Allow-systemd-sleep-set-attributes-of-efivarfs-files.patch
+Patch31: backport-Allow-syslogd_t-nnp_transition-to-syslogd_unconfined.patch
+Patch32: backport-Allow-mdadm-list-stratisd-data-directories.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -757,6 +764,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Nov 25 2025 ExtinctFire<shenyining_00@126.com> - 40.7-6
+- backport upstream patches
+
 * Tue Aug 26 2025 zcfsite <zhchf2010@126.com> - 40.7-5
 - backport upstream patches to add some interface for NM
 
