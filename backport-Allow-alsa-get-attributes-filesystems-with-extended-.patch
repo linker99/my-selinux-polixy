@@ -1,0 +1,30 @@
+From aa8dc82e86f0dcff4cb7ac0c637a7297d1900ee6 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 22 Dec 2023 17:25:53 +0100
+Subject: [PATCH] Allow alsa get attributes filesystems with extended
+ attributes
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1700102760.194:134): avc:  denied  { getattr } for  pid=1349 comm="rm" name="/" dev="dm-0" ino=2 scontext=system_u:system_r:alsa_t:s0 tcontext=system_u:object_r:fs_t:s0 tclass=filesystem permissive=0
+
+Resolves: rhbz#2249960
+---
+ policy/modules/contrib/alsa.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/alsa.te b/policy/modules/contrib/alsa.te
+index 3f1a7b0ef..fd5d24634 100644
+--- a/policy/modules/contrib/alsa.te
++++ b/policy/modules/contrib/alsa.te
+@@ -88,6 +88,8 @@ dev_write_sound(alsa_t)
+ 
+ files_search_var_lib(alsa_t)
+ 
++fs_getattr_xattr_fs(alsa_t)
++
+ modutils_domtrans_kmod(alsa_t)
+ 
+ term_dontaudit_use_console(alsa_t)
+-- 
+2.33.0
+
