@@ -1,0 +1,26 @@
+From 28c2ee5fb5dfba79004bfa8dece14dfb62967319 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Sat, 4 May 2024 22:51:53 +0200
+Subject: [PATCH] Allow virtqemud read vfio devices
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(04/05/24 17:01:42.433:362) : avc:  denied  { read write } for  pid=8259 comm=qemu-system-x86 name=21 dev="tmpfs" ino=8 scontext=system_u:system_r:virtqemud_t:s0 tcontext=system_u:object_r:vfio_device_t:s0 tclass=chr_file permissive=1
+---
+ policy/modules/contrib/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 6c4111b77..836dff446 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2100,6 +2100,7 @@ dev_delete_urand(virtqemud_t)
+ dev_read_cpuid(virtqemud_t)
+ dev_read_sysfs(virtqemud_t)
+ dev_read_urand(virtqemud_t)
++dev_rw_vfio_dev(virtqemud_t)
+ dev_relabel_all_dev_nodes(virtqemud_t)
+ dev_rw_kvm(virtqemud_t)
+ dev_rw_lvm_control(virtqemud_t)
+-- 
+2.43.0
+

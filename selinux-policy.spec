@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 6
+Release: 7
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -85,6 +85,91 @@ Patch29: backport-Allow-samba-dcerpcd-read-public-files.patch
 Patch30: backport-Allow-systemd-sleep-set-attributes-of-efivarfs-files.patch
 Patch31: backport-Allow-syslogd_t-nnp_transition-to-syslogd_unconfined.patch
 Patch32: backport-Allow-mdadm-list-stratisd-data-directories.patch
+Patch33: backport-Allow-systemd-domains-watch-system-dbus-pid-socket-f.patch
+Patch34: backport-Allow-httpd-work-with-PrivateTmp.patch
+Patch35: backport-Allow-polkit-status-systemd-services.patch
+Patch36: backport-Allow-systemd-networkd-manage-its-runtime-socket-fil.patch
+Patch37: backport-Allow-conntrackd_t-to-use-bpf-capability2.patch
+Patch38: backport-Allow-chronyd-restricted-read-chronyd-key-files.patch
+Patch39: backport-Allow-smbd_t-to-watch-user_home_dir_t-if-samba_enabl.patch
+Patch40: backport-Allow-su-domains-write-login-records.patch
+Patch41: backport-Allow-unix-dgram-sendto-between-exim-processes.patch
+Patch42: backport-Allow-login_userdomain-delete-session-dbusd-tmp-sock.patch
+Patch43: backport-Label-dev-iommu-with-iommu_device_t.patch
+Patch44: backport-Allow-login_userdomain-name_bind-to-howl-and-xmsg-ud.patch
+Patch45: backport-Allow-gpg-manage-rpm-cache.patch
+Patch46: backport-Allow-load_policy-read-and-write-generic-ptys.patch
+Patch47: backport-Allow-polkit-status-all-systemd-services.patch
+Patch48: backport-Update-dbus_role_template-to-allow-user-service-stat.patch
+Patch49: backport-Replace-init-domtrans-rule-for-confined-users-to-all.patch
+Patch50: backport-Update-afterburn-policy.patch
+Patch51: backport-Allow-init-to-inherit-fds-from-syslogd.patch
+Patch52: backport-Allow-init-to-inherit-system-DBus-file-descriptors.patch
+Patch53: backport-Update-ssh_role_template-for-user-ssh-agent-type.patch
+Patch54: backport-Allow-admin-user-read-write-on-fixed_disk_device_t.patch
+Patch55: backport-Allow-utempter_t-use-ptmx.patch
+Patch56: backport-Add-crontab_domtrans-interface.patch
+Patch57: backport-Transition-from-sudodomains-to-crontab_t-when-execut.patch
+Patch58: backport-Fix-label-of-pseudoterminals-created-from-sudodomain.patch
+Patch59: backport-Add-crontab_admin_domtrans-interface.patch
+Patch60: backport-Allow-login_userdomain-map-files-in-var.patch
+Patch61: backport-Allow-krb5kdc_t-map-krb5kdc_principal_t-files.patch
+Patch62: backport-systemd-allow-systemd_notify_t-to-send-data-to-kerne.patch
+Patch63: backport-systemd-allow-sys_admin-capability-for-systemd_notif.patch
+Patch64: backport-Allow-samba-to-have-dac_override-capability.patch
+Patch65: backport-Allow-virtqemud-create-and-unlink-files-in-etc-libvirt.patch
+Patch66: backport-Allow-userdomain-get-attributes-of-files-on-an-nsfs-.patch
+Patch67: backport-Modify-sudo_role_template-to-allow-getpgid.patch
+Patch68: backport-Allow-sulogin-relabel-tty1.patch
+Patch69: backport-Allow-linuxptp-configure-phc2sys-and-chronyd-over-a-.patch
+Patch70: backport-Allow-wdmd-list-the-contents-of-the-sysfs-directorie.patch
+Patch71: backport-Allow-wdmd-read-hardware-state-information.patch
+Patch72: backport-Allow-cgred_t-to-get-attributes-of-cgroup-filesystem.patch
+Patch73: backport-Allow-journalctl_t-read-filesystem-sysctls.patch
+Patch74: backport-Allow-plymouthd-log-during-shutdown.patch
+Patch75: backport-Update-mmap_rw_file_perms-to-include-the-lock-permis.patch
+Patch76: backport-Allow-dhcpc-read-run-netns-files.patch
+Patch77: backport-Allow-dhcpcd-use-unix_stream_socket.patch
+Patch78: backport-Allow-NetworkManager-the-sys_ptrace-capability-in-us.patch
+Patch79: backport-Allow-logwatch-read-logind-sessions-files.patch
+Patch80: backport-Allow-logwatch_mail_t-read-write-to-init-over-a-unix.patch
+Patch81: backport-policy-support-pidfs.patch
+Patch82: backport-postfix-allow-qmgr-to-delete-mails-in-bounce-directo.patch
+Patch83: backport-Allow-qemu-ga-read-vm-sysctls.patch
+Patch84: backport-Allow-keyutils-dns-resolver-connect-to-the-system-lo.patch
+Patch85: backport-Allow-systemd-timedated-get-the-timemaster-service-s.patch
+Patch86: backport-Allow-system-dbusd-service-status-systemd-services.patch
+Patch87: backport-Allow-nut-to-statfs.patch
+Patch88: backport-fix-hibernate-on-btrfs-swapfile-F40.patch
+Patch89: backport-Allow-plymouthd-read-efivarfs-files.patch
+Patch90: backport-Allow-abrt-dump-journal-core-connect-to-systemd-user.patch
+Patch91: backport-Allow-systemd-sleep-read-raw-disk-data.patch
+Patch92: backport-Define-transitions-for-run-libvirt-common-and-run-li.patch
+Patch93: backport-Allow-dbus-broker-read-write-inherited-user-ttys.patch
+Patch94: backport-Allow-sssd-create-and-use-io_uring.patch
+Patch95: backport-Allow-abrt-dump-journal-core-connect-to-systemd-mach.patch
+Patch96: backport-Allow-virtqemud-get-attributes-of-NFS-filesystems.patch
+Patch97: backport-Allow-virtstoraged-use-the-io_uring-API.patch
+Patch98: backport-Allow-virtnodevd_t-map-var-lib-files.patch
+Patch99: backport-Allow-svirt_t-read-vm-sysctls.patch
+Patch100: backport-Allow-virtstoraged-execute-lvm-programs-in-the-lvm-d.patch
+Patch101: backport-Allow-virt_domain-read-and-write-usb-devices-conditi.patch
+Patch102: backport-Allow-virtqemud-read-vfio-devices.patch
+Patch103: backport-Allow-virtqemud-create-and-unlink-files-in-etc-libvi.patch
+Patch104: backport-Allow-staff_t-use-the-io_uring-API.patch
+Patch105: backport-Allow-staff_t-the-io_uring-sqpoll-permission.patch
+Patch106: backport-Allow-system_cronjob_t-dbus-chat-with-avahi_t.patch
+Patch107: backport-Allow-various-services-read-and-write-z90crypt-devic.patch
+Patch108: backport-Allow-sudodomain-list-files-in-var.patch
+Patch109: backport-Allow-sysadm-execute-dmidecode-using-sudo.patch
+Patch110: backport-Allow-systemd-hostnamed-read-the-vsock-device.patch
+Patch111: backport-Label-run-systemd-machine-with-systemd_machined_var_.patch
+Patch112: backport-Ensure-dbus-communication-is-allowed-bidirectionally.patch
+Patch113: backport-Allow-journald-read-systemd-config-files-and-directo.patch
+Patch114: backport-Allow-virtqemud-get-attributes-of-filesystems-with-e.patch
+Patch115: backport-Allow-virtqemud-get-attributes-of-a-tmpfs-filesystem.patch
+Patch126: backport-Allow-virtqemud-get-attributes-of-cifs-files.patch
+Patch127: backport-Add-interfaces-for-watching-and-reading-ifconfig_var.patch
 
 Patch9000: add-qemu_exec_t-for-stratovirt.patch
 Patch9001: fix-context-of-usr-bin-rpmdb.patch
@@ -764,6 +849,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Dec 1 2025 yanglongkang <yanglongkang@h-partners.com> - 40.7-7
+- backport upstream patches
+
 * Fri Nov 21 2025 yanglongkang <yanglongkang@h-partners.com> - 40.7-6
 - backport upstream patches
 
