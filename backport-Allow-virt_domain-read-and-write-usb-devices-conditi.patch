@@ -1,0 +1,30 @@
+From 66aa26d0ce49a9255366594a103067a4ba0500e7 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 3 May 2024 16:51:53 +0200
+Subject: [PATCH] Allow virt_domain read and write usb devices conditionally
+
+The permissions are allowed when the virt_use_usb boolean is turned on.
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1714717414.882:227): avc:  denied  { read write } for  pid=7286 comm="qemu-system-x86" name="005" dev="devtmpfs" ino=1044 scontext=unconfined_u:unconfined_r:svirt_t:s0:c492,c519 tcontext=system_u:object_r:usb_device_t:s0 tclass=chr_file permissive=0
+
+Resolves: rhbz#2278803
+---
+ policy/modules/contrib/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 039b1a344..10cbb246e 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -1171,6 +1171,7 @@ tunable_policy(`virt_use_samba',`
+ ')
+ 
+ tunable_policy(`virt_use_usb',`
++	dev_rw_generic_usb_dev(virt_domain)
+ 	dev_rw_usbfs(virt_domain)
+ 	dev_read_sysfs(virt_domain)
+ 	fs_getattr_dos_fs(virt_domain)
+-- 
+2.43.0
+
