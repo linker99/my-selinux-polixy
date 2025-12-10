@@ -1,0 +1,35 @@
+From 1132949d7a8c6ab7fbb0849499de56e214a92bd5 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 21 Mar 2024 16:35:33 +0100
+Subject: [PATCH] Allow logwatch_mail_t read/write to init over a unix stream
+ socket
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(03/21/2024 11:32:44.115:178) : proctitle=/usr/sbin/sendmail -t
+type=PATH msg=audit(03/21/2024 11:32:44.115:178) : item=1 name=/lib64/ld-linux-x86-64.so.2 inode=9425 dev=00:1f mode=file,755 ouid=root ogid=root rdev=00:00 obj=system_u:object_r:ld_so_t:s0 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(03/21/2024 11:32:44.115:178) : item=0 name=/usr/sbin/sendmail inode=107481 dev=00:1f mode=file,sgid,755 ouid=root ogid=smmsp rdev=00:00 obj=system_u:object_r:sendmail_exec_t:s0 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=EXECVE msg=audit(03/21/2024 11:32:44.115:178) : argc=2 a0=/usr/sbin/sendmail a1=-t
+type=SYSCALL msg=audit(03/21/2024 11:32:44.115:178) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x55881f10ea90 a1=0x55881f0dd480 a2=0x55881f10aee0 a3=0x8 items=2 ppid=2597 pid=2611 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=smmsp sgid=smmsp fsgid=smmsp tty=(none) ses=unset comm=sendmail exe=/usr/sbin/sendmail.sendmail subj=system_u:system_r:logwatch_mail_t:s0 key=(null)
+type=AVC msg=audit(03/21/2024 11:32:44.115:178) : avc:  denied  { read write } for  pid=2611 comm=sendmail path=socket:[19924] dev="sockfs" ino=19924 scontext=system_u:system_r:logwatch_mail_t:s0 tcontext=system_u:system_r:init_t:s0 tclass=unix_stream_socket permissive=0
+
+Resolves: rhbz#2270484
+---
+ policy/modules/contrib/logwatch.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/logwatch.te b/policy/modules/contrib/logwatch.te
+index debee6fc8..c104f870a 100644
+--- a/policy/modules/contrib/logwatch.te
++++ b/policy/modules/contrib/logwatch.te
+@@ -209,6 +209,8 @@ dev_read_rand(logwatch_mail_t)
+ dev_read_urand(logwatch_mail_t)
+ dev_read_sysfs(logwatch_mail_t)
+ 
++init_rw_stream_sockets(logwatch_mail_t)
++
+ logging_read_all_logs(logwatch_mail_t)
+ 
+ mta_read_home(logwatch_mail_t)
+-- 
+2.43.0
+

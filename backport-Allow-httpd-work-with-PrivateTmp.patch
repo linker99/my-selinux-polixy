@@ -1,0 +1,33 @@
+From a655e9a31d3153bf2ca66565fe261a1338f27da2 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 18 Jan 2024 20:54:32 +0100
+Subject: [PATCH] Allow httpd work with PrivateTmp
+
+In particular, assign httpd_tmp_t to the systemd_private_tmp_type attribute.
+
+The commit addresses the following AVC denial example:
+type=AVC msg=audit(1705486932.024:438): avc:  denied  { remove_name } for  pid=8044 comm="(sd-rmrf)" name="test" dev="tmpfs" ino=169 scontext=system_u:system_r:init_t:s0 tcontext=system_u:object_r:httpd_tmp_t:s0 tclass=dir permissive=0
+
+Resolves: rhbz#2258637
+---
+ policy/modules/contrib/apache.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/contrib/apache.te b/policy/modules/contrib/apache.te
+index a3b15cf89..7ebcdc71f 100644
+--- a/policy/modules/contrib/apache.te
++++ b/policy/modules/contrib/apache.te
+@@ -1372,6 +1372,10 @@ optional_policy(`
+ 	')
+ ')
+ 
++optional_policy(`
++	systemd_private_tmp(httpd_php_tmp_t)
++')
++
+ ########################################
+ #
+ # Apache suexec local policy
+-- 
+2.43.0
+

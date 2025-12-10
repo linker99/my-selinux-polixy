@@ -1,0 +1,31 @@
+From 1652297104e4e6f9b3dfe4482d04e8bb3360df4d Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 29 Apr 2024 10:51:56 +0200
+Subject: [PATCH] Allow abrt-dump-journal-core connect to systemd-machined
+
+abrt-dump-journal-core was allowed to connect to systemd-machined
+over a unix socket.
+
+The commit addresses the following AVC denial and 2 related ones:
+type=AVC msg=audit(1714352016.324:249): avc:  denied  { connectto } for  pid=2471 comm="abrt-dump-journ" path="/run/systemd/userdb/io.systemd.Machine" scontext=system_u:system_r:abrt_dump_oops_t:s0 tcontext=system_u:system_r:systemd_machined_t:s0 tclass=unix_stream_socket permissive=0
+
+Resolves: rhbz#2277658
+---
+ policy/modules/contrib/abrt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/abrt.te b/policy/modules/contrib/abrt.te
+index a933b4c9c..d6a343a53 100644
+--- a/policy/modules/contrib/abrt.te
++++ b/policy/modules/contrib/abrt.te
+@@ -594,6 +594,7 @@ optional_policy(`
+ ')
+ 
+ optional_policy(`
++	systemd_machined_stream_connect(abrt_dump_oops_t)
+ 	systemd_userdbd_stream_connect(abrt_dump_oops_t)
+ ')
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,29 @@
+From 11828f16e3f852874fd72882eeed7076d33d0e3b Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 2 May 2024 13:55:45 +0200
+Subject: [PATCH] Allow virtstoraged use the io_uring API
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(04/24/2024 14:19:15.239:260) : avc: denied { create } for pid=4518 comm=qemu-img anonclass=[io_uring] scontext=system_u:system_r:virtstoraged_t:s0 tcontext=system_u:object_r:io_uring_t:s0 tclass=anon_inode permissive=1
+
+Resolves: rhbz#2278123
+---
+ policy/modules/contrib/virt.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 81a416e5c..039b1a344 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2204,6 +2204,8 @@ manage_files_pattern(virtstoraged_t, virt_var_lib_t, virt_var_lib_t)
+ 
+ manage_lnk_files_pattern(virtstoraged_t, virt_etc_rw_t, virt_etc_rw_t)
+ 
++kernel_io_uring_use(virtstoraged_t)
++
+ corecmd_exec_bin(virtstoraged_t)
+ 
+ fs_getattr_all_fs(virtstoraged_t)
+-- 
+2.43.0
+

@@ -1,0 +1,28 @@
+From ced017b6e399cdebc2afba77bdc3a37aeaaa29f0 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 2 May 2024 12:49:49 +0200
+Subject: [PATCH] Allow virtnodevd_t map /var/lib files
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1713915556.702:327): avc:  denied  { map } for  pid=6585 comm="daemon-init" path="/var/lib/flatpak/exports/share/mime/mime.cache" dev="dm-0" ino=23772517 scontext=system_u:system_r:virtnodedevd_t:s0 tcontext=system_u:object_r:var_lib_t:s0 tclass=file permissive=0
+
+Resolves: rhbz#2276779
+---
+ policy/modules/contrib/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 945b4db86..c266c71c1 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -1933,6 +1933,7 @@ corecmd_exec_shell(virtnodedevd_t)
+ 
+ dev_rw_mtrr(virtnodedevd_t)
+ 
++files_map_var_lib_files(virtnodedevd_t)
+ files_watch_etc_dirs(virtnodedevd_t)
+ 
+ miscfiles_read_hwdata(virtnodedevd_t)
+-- 
+2.43.0
+
