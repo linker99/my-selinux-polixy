@@ -1,0 +1,54 @@
+From 06e629e915fff1f2711a6fe93d302f78123e4c37 Mon Sep 17 00:00:00 2001
+From: Ondrej Mosnacek <omosnace@redhat.com>
+Date: Thu, 8 Feb 2024 12:41:03 +0100
+Subject: [PATCH] Allow init to inherit fds from syslogd
+
+This is required by systemd when domain_fd_use is turned off.
+
+Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
+---
+ policy/modules/system/init.te    |  1 +
+ policy/modules/system/logging.if | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
+index 6931f72df..1bf95a531 100644
+--- a/policy/modules/system/init.te
++++ b/policy/modules/system/init.te
+@@ -399,6 +399,7 @@ logging_manage_audit_config(init_t)
+ logging_create_syslog_netlink_audit_socket(init_t)
+ logging_write_var_log_dirs(init_t)
+ logging_manage_var_log_symlinks(init_t)
++logging_fd_use(init_t)
+ 
+ seutil_read_config(init_t)
+ seutil_read_login_config(init_t)
+diff --git a/policy/modules/system/logging.if b/policy/modules/system/logging.if
+index 85b997c35..d413e49f3 100644
+--- a/policy/modules/system/logging.if
++++ b/policy/modules/system/logging.if
+@@ -1806,3 +1806,21 @@ interface(`logging_dgram_send',`
+ 
+ 	allow $1 syslogd_t:unix_dgram_socket sendto;
+ ')
++
++#######################################
++## <summary>
++##	Use file descriptors from syslogd.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`logging_fd_use',`
++	gen_require(`
++		type syslogd_t;
++	')
++
++	allow $1 syslogd_t:fd use;
++')
+-- 
+2.43.0
+

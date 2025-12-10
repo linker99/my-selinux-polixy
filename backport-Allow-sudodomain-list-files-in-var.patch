@@ -1,0 +1,33 @@
+From a026c04a0b71aa2145600a82e1e7336dd959d7a6 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 13 May 2024 17:01:16 +0200
+Subject: [PATCH] Allow sudodomain list files in /var
+
+This permission is required when the iolog_dir directive is configured
+in the sudoers file for the sudo command input/output log directory.
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(11/09/2023 08:46:34.833:368) : proctitle=sudo dmidecode
+type=SYSCALL msg=audit(11/09/2023 08:46:34.833:368) : arch=x86_64 syscall=openat success=no exit=EACCES(Permission denied) a0=AT_FDCWD a1=0x7fff7f989ef0 a2=O_RDONLY|O_NONBLOCK a3=0x0 items=0 ppid=4561 pid=29408 auid=sysadm uid=sysadm gid=sysadm euid=root suid=root fsuid=root egid=root sgid=sysadm fsgid=root tty=pts1 ses=8 comm=sudo exe=/usr/bin/sudo subj=sysadm_u:sysadm_r:sysadm_sudo_t:s0-s0:c0.c1023 key=(null)
+type=AVC msg=audit(11/09/2023 08:46:34.833:368) : avc:  denied  { read } for  pid=29408 comm=sudo name=var dev="dm-0" ino=33575046 scontext=sysadm_u:sysadm_r:sysadm_sudo_t:s0-s0:c0.c1023 tcontext=system_u:object_r:var_t:s0 tclass=dir permissive=0
+
+Resolves: RHEL-16104
+---
+ policy/modules/admin/sudo.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/admin/sudo.te b/policy/modules/admin/sudo.te
+index febc1e95b..51ed4ecd4 100644
+--- a/policy/modules/admin/sudo.te
++++ b/policy/modules/admin/sudo.te
+@@ -70,6 +70,7 @@ domain_sigchld_interactive_fds(sudodomain)
+ domain_getattr_all_entry_files(sudodomain)
+ 
+ files_read_etc_files(sudodomain)
++files_list_var(sudodomain)
+ files_read_var_files(sudodomain)
+ files_read_usr_files(sudodomain)
+ # for some PAM modules and for cwd
+-- 
+2.43.0
+
