@@ -1,0 +1,32 @@
+From c7eaa7fd99e7c46a17656785b0f113e4d0f29d92 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 13 May 2024 17:01:58 +0200
+Subject: [PATCH] Allow sysadm execute dmidecode using sudo
+
+When an unprivileged user in the sysadm_r role executes dmidecode
+through sudo, it transitions into sysadm_sudo_t domain by default.
+With this commit, the process transitions to dmidecode_t.
+
+Resolves: RHEL-16104
+---
+ policy/modules/admin/sudo.if | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/admin/sudo.if b/policy/modules/admin/sudo.if
+index 7dba6630a..17aeead9c 100644
+--- a/policy/modules/admin/sudo.if
++++ b/policy/modules/admin/sudo.if
+@@ -96,6 +96,10 @@ template(`sudo_role_template',`
+ 	    rpm_run($1_sudo_t, $2)
+     ')
+ 
++	optional_policy(`
++		dmidecode_domtrans($1_sudo_t)
++	')
++
+ 	optional_policy(`
+ 	    	kerberos_manage_host_rcache($1_sudo_t)
+ 		kerberos_read_config($1_sudo_t)
+-- 
+2.43.0
+
