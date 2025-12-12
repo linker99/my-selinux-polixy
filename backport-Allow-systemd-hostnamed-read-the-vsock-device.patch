@@ -1,0 +1,29 @@
+From 32938af534c77d1e4201019b7a183c73d53ba141 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 10 May 2024 22:33:52 +0200
+Subject: [PATCH] Allow systemd-hostnamed read the vsock device
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(05/10/2024 14:57:37.213:1388) : proctitle=/usr/lib/systemd/systemd-hostnamed
+type=PATH msg=audit(05/10/2024 14:57:37.213:1388) : item=0 name=/dev/vsock inode=346 dev=00:06 mode=character,666 ouid=root ogid=root rdev=0a:7a obj=system_u:object_r:vsock_device_t:s0 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=SYSCALL msg=audit(05/10/2024 14:57:37.213:1388) : arch=x86_64 syscall=openat success=no exit=EACCES(Permission denied) a0=AT_FDCWD a1=0x7fc898b3e5be a2=O_RDONLY|O_CLOEXEC a3=0x0 items=1 ppid=1 pid=17773 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-hostnam exe=/usr/lib/systemd/systemd-hostnamed subj=system_u:system_r:systemd_hostnamed_t:s0 key=(null)
+type=AVC msg=audit(05/10/2024 14:57:37.213:1388) : avc:  denied  { open } for  pid=17773 comm=systemd-hostnam path=/dev/vsock dev="devtmpfs" ino=346 scontext=system_u:system_r:systemd_hostnamed_t:s0 tcontext=system_u:object_r:vsock_device_t:s0 tclass=chr_file permissive=0
+---
+ policy/modules/system/systemd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 7f4d872a7..d30677d36 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -920,6 +920,7 @@ kernel_dgram_send(systemd_hostnamed_t)
+ kernel_read_xen_state(systemd_hostnamed_t)
+ kernel_read_sysctl(systemd_hostnamed_t)
+ 
++dev_read_vsock(systemd_hostnamed_t)
+ dev_write_kmsg(systemd_hostnamed_t)
+ dev_read_sysfs(systemd_hostnamed_t)
+ dev_rw_crypto(systemd_hostnamed_t)
+-- 
+2.43.0
+

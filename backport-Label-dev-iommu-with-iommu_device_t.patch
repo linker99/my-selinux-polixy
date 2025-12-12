@@ -1,0 +1,48 @@
+From 378eba1dc299b0c756cecb36e963dc7fbe617220 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 22 Jan 2024 10:16:48 +0100
+Subject: [PATCH] Label /dev/iommu with iommu_device_t
+
+The /dev/iommu framework provides an unified interface for managing
+I/O page tables for passthrough devices. Existing passthrough
+frameworks are expected to use this interface instead of continuing
+their ad-hoc implementations.
+
+Resolves: RHEL-22063
+---
+ policy/modules/kernel/devices.fc | 1 +
+ policy/modules/kernel/devices.te | 6 ++++++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/policy/modules/kernel/devices.fc b/policy/modules/kernel/devices.fc
+index 2ab822c42..99ae622ba 100644
+--- a/policy/modules/kernel/devices.fc
++++ b/policy/modules/kernel/devices.fc
+@@ -206,6 +206,7 @@ ifdef(`distro_suse', `
+ /dev/input/mice		-c	gen_context(system_u:object_r:mouse_device_t,s0)
+ /dev/input/js.*		-c	gen_context(system_u:object_r:mouse_device_t,s0)
+ /dev/input/uinput	-c	gen_context(system_u:object_r:event_device_t,s0)
++/dev/iommu		-c	gen_context(system_u:object_r:iommu_device_t,s0)
+ 
+ /dev/mapper/control	-c	gen_context(system_u:object_r:lvm_control_t,s0)
+ 
+diff --git a/policy/modules/kernel/devices.te b/policy/modules/kernel/devices.te
+index 9153cb4ec..8d414cb71 100644
+--- a/policy/modules/kernel/devices.te
++++ b/policy/modules/kernel/devices.te
+@@ -176,6 +176,12 @@ dev_node(infiniband_device_t)
+ type infiniband_mgmt_device_t;
+ dev_node(infiniband_mgmt_device_t)
+ 
++#
++# Type for /dev/iommu devices
++#
++type iommu_device_t;
++dev_node(iommu_device_t)
++
+ #
+ # Type for /dev/kmsg
+ #
+-- 
+2.43.0
+
