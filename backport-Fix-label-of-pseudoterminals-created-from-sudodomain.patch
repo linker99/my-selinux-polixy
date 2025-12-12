@@ -1,0 +1,41 @@
+From b3ca7065d555b0f228f88fbcb2c9f9e35bc5a1f5 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Thu, 8 Feb 2024 19:25:09 +0100
+Subject: [PATCH] Fix label of pseudoterminals created from sudodomain
+
+When sudo is configured with "Defaults use_pty" and ran as "sudo -i",
+it creates a new pseudoterminal. However, when confined user runs sudo,
+this pseudoterminal is created as devpts_t instead of user_devpts_t due
+to missing transition from sudodomain types. It also allows setattr.
+
+Addresses this AVC:
+type=PROCTITLE msg=audit(07/17/2023 10:38:01.277:528) : proctitle=crontab -l
+type=EXECVE msg=audit(07/17/2023 10:38:01.277:528) : argc=2 a0=crontab a1=-l
+type=SYSCALL msg=audit(07/17/2023 10:38:01.277:528) : arch=x86_64 syscall=execve success=yes exit=0 a0=0x561829ebdd40 a1=0x561829ea0cd0 a2=0x561829ebf400 a3=0x8 items=0 ppid=4553 pid=4554 auid=staff uid=USER gid=USER euid=root suid=root fsuid=root egid=USER sgid=USER fsgid=USER tty=(none) ses=13 comm=crontab exe=/usr/bin/crontab subj=staff_u:staff_r:crontab_t:s0-s0:c0.c1023 key=(null)
+type=AVC msg=audit(07/17/2023 10:38:01.277:528) : avc: denied { read write } for pid=4554 comm=crontab path=/dev/pts/3 dev="devpts" ino=6 scontext=staff_u:staff_r:crontab_t:s0-s0:c0.c1023 tcontext=staff_u:object_r:devpts_t:s0 tclass=chr_file permissive=0
+type=AVC msg=audit(07/17/2023 10:38:01.277:528) : avc: denied { read write } for pid=4554 comm=crontab path=/dev/pts/3 dev="devpts" ino=6 scontext=staff_u:staff_r:crontab_t:s0-s0:c0.c1023 tcontext=staff_u:object_r:devpts_t:s0 tclass=chr_file permissive=0
+type=AVC msg=audit(07/17/2023 10:38:01.277:528) : avc: denied { read write } for pid=4554 comm=crontab path=/dev/pts/3 dev="devpts" ino=6 scontext=staff_u:staff_r:crontab_t:s0-s0:c0.c1023 tcontext=staff_u:object_r:devpts_t:s0 tclass=chr_file permissive=0
+type=AVC msg=audit(07/17/2023 10:38:01.277:528) : avc: denied { read write } for pid=4554 comm=crontab path=/dev/pts/3 dev="devpts" ino=6 scontext=staff_u:staff_r:crontab_t:s0-s0:c0.c1023 tcontext=staff_u:object_r:devpts_t:s0 tclass=chr_file permissive=0
+
+Resolves: RHEL-1388
+---
+ policy/modules/admin/sudo.te | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/policy/modules/admin/sudo.te b/policy/modules/admin/sudo.te
+index 23caf07e5..febc1e95b 100644
+--- a/policy/modules/admin/sudo.te
++++ b/policy/modules/admin/sudo.te
+@@ -110,6 +110,9 @@ userdom_manage_user_home_content_symlinks(sudodomain)
+ userdom_manage_user_tmp_files(sudodomain)
+ userdom_manage_user_tmp_symlinks(sudodomain)
+ userdom_use_user_terminals(sudodomain)
++userdom_create_user_pty(sudodomain)
++userdom_setattr_user_ptys(sudodomain)
++userdom_setattr_user_ttys(sudodomain)
+ userdom_signal_all_users(sudodomain)
+ userdom_exec_user_home_content_files(sudodomain)
+ # for some PAM modules and for cwd
+-- 
+2.43.0
+

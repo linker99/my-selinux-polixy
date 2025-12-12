@@ -1,0 +1,50 @@
+From 2ed432052a6e3e6ff3805077345853fbb0abd0f9 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 19 Jan 2024 18:44:05 +0100
+Subject: [PATCH] Update afterburn policy
+
+Resolves: rhbz#2254975
+---
+ policy/modules/contrib/afterburn.te | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/policy/modules/contrib/afterburn.te b/policy/modules/contrib/afterburn.te
+index 14abb2968..aff609cf8 100644
+--- a/policy/modules/contrib/afterburn.te
++++ b/policy/modules/contrib/afterburn.te
+@@ -21,7 +21,9 @@ permissive afterburn_t;
+ allow afterburn_t self:capability { setgid setuid sys_admin };
+ allow afterburn_t self:process { fork setpgid };
+ allow afterburn_t self:fifo_file rw_fifo_file_perms;
++allow afterburn_t self:unix_dgram_socket create_socket_perms;
+ 
++kernel_dgram_send(afterburn_t)
+ kernel_read_all_proc(afterburn_t)
+ 
+ corenet_tcp_connect_http_port(afterburn_t)
+@@ -34,10 +36,22 @@ optional_policy(`
+ 	auth_use_nsswitch(afterburn_t)
+ ')
+ 
++optional_policy(`
++	logging_write_syslog_pid_socket(afterburn_t)
++')
++
+ optional_policy(`
+ 	miscfiles_read_localization(afterburn_t)
+ ')
+ 
++optional_policy(`
++	networkmanager_dbus_chat(afterburn_t)
++')
++
++optional_policy(`
++	ssh_filetrans_home_content(afterburn_t)
++')
++
+ optional_policy(`
+ 	sysnet_dns_name_resolve(afterburn_t)
+ ')
+-- 
+2.43.0
+

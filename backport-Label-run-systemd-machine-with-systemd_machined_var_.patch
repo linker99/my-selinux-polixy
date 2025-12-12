@@ -1,0 +1,48 @@
+From 68f3d5a769bd91f5707aeb43d21903adcf18fb59 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 10 May 2024 22:35:05 +0200
+Subject: [PATCH] Label /run/systemd/machine with systemd_machined_var_run_t
+
+Along with that, a transition for systemd-machined for this
+directory was defined.
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(05/10/2024 12:11:33.651:224) : proctitle=/usr/lib/systemd/systemd-machined
+type=PATH msg=audit(05/10/2024 12:11:33.651:224) : item=1 name=/run/systemd/machine nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(05/10/2024 12:11:33.651:224) : item=0 name=/run/systemd/ inode=2 dev=00:1a mode=dir,755 ouid=root ogid=root rdev=00:00 obj=system_u:object_r:init_var_run_t:s0 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=SYSCALL msg=audit(05/10/2024 12:11:33.651:224) : arch=x86_64 syscall=mkdirat success=no exit=EACCES(Permission denied) a0=AT_FDCWD a1=0x5635d5a3cc21 a2=0755 a3=0x0 items=2 ppid=1 pid=4216 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-machine exe=/usr/lib/systemd/systemd-machined subj=system_u:system_r:systemd_machined_t:s0 key=(null)
+type=AVC msg=audit(05/10/2024 12:11:33.651:224) : avc:  denied  { create } for  pid=4216 comm=systemd-machine name=machine scontext=system_u:system_r:systemd_machined_t:s0 tcontext=system_u:object_r:init_var_run_t:s0 tclass=dir permissive=0
+
+Resolves: rhbz#2279923
+---
+ policy/modules/system/systemd.fc | 1 +
+ policy/modules/system/systemd.te | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/policy/modules/system/systemd.fc b/policy/modules/system/systemd.fc
+index 08bb872df..1d81f94ef 100644
+--- a/policy/modules/system/systemd.fc
++++ b/policy/modules/system/systemd.fc
+@@ -113,6 +1113,7 @@ HOME_DIR/\.config/systemd/user(/.*)?		gen_context(system_u:object_r:systemd_unit
+ /var/run/systemd/inhibit(/.*)?	gen_context(system_u:object_r:systemd_logind_inhibit_var_run_t,s0)
+ /var/run/systemd/ask-password-block(/.*)?	gen_context(system_u:object_r:systemd_passwd_var_run_t,s0)
+ /var/run/systemd/ask-password(/.*)?	gen_context(system_u:object_r:systemd_passwd_var_run_t,s0)
++/run/systemd/machine(/.*)?	gen_context(system_u:object_r:systemd_machined_var_run_t,s0)
+ /var/run/systemd/machines(/.*)?	gen_context(system_u:object_r:systemd_machined_var_run_t,s0)
+ /var/run/systemd/machines.lock	--	gen_context(system_u:object_r:systemd_machined_var_run_t,s0)
+ /var/run/systemd/resolve(/.*)?	gen_context(system_u:object_r:systemd_resolved_var_run_t,s0)
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index d30677d36..761f1fba7 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -463,6 +463,7 @@ manage_dirs_pattern(systemd_machined_t, systemd_machined_var_run_t, systemd_mach
+ manage_files_pattern(systemd_machined_t, systemd_machined_var_run_t, systemd_machined_var_run_t)
+ manage_lnk_files_pattern(systemd_machined_t, systemd_machined_var_run_t, systemd_machined_var_run_t)
+ init_pid_filetrans(systemd_machined_t, systemd_machined_var_run_t, dir, "machines")
++init_pid_filetrans(systemd_machined_t, systemd_machined_var_run_t, dir, "machine")
+ 
+ manage_dirs_pattern(systemd_machined_t, systemd_machined_var_lib_t, systemd_machined_var_lib_t)
+ manage_files_pattern(systemd_machined_t, systemd_machined_var_lib_t, systemd_machined_var_lib_t)
+-- 
+2.43.0
+

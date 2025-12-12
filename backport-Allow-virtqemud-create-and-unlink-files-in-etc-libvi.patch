@@ -1,0 +1,32 @@
+From e41f5ff38ec7691652ec28f022db2506b392a9a6 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 3 May 2024 17:42:08 +0200
+Subject: [PATCH] Allow virtqemud create and unlink files in /etc/libvirt/
+
+With the 4d8d0154a097 ("Allow virtqemud create and unlink files in
+/etc/libvirt/") commit, permissions were expected to add for virtqemud,
+but were actually added for virtnetworkd by mistake.
+
+Resolves: rhbz#2245233
+---
+ policy/modules/contrib/virt.te | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 061476471..162130536 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2040,8 +2040,8 @@ allow virtqemud_t virt_var_run_t:file map;
+ allow virtqemud_t virtlogd_t:fifo_file rw_inherited_fifo_file_perms;
+ allow virtqemud_t virtlogd_t:unix_stream_socket connectto;
+ 
+-create_lnk_files_pattern(virtnetworkd_t, virt_etc_rw_t, virt_etc_rw_t)
+-delete_lnk_files_pattern(virtnetworkd_t, virt_etc_rw_t, virt_etc_rw_t)
++create_lnk_files_pattern(virtqemud_t, virt_etc_rw_t, virt_etc_rw_t)
++delete_lnk_files_pattern(virtqemud_t, virt_etc_rw_t, virt_etc_rw_t)
+ 
+ manage_files_pattern(virtqemud_t, virtqemud_lock_t, virtqemud_lock_t)
+ files_lock_filetrans(virtqemud_t, virtqemud_lock_t, file)
+-- 
+2.43.0
+

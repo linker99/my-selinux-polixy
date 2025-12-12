@@ -1,0 +1,42 @@
+From afd6ecc850b85f793379d2b1eafc2673ad10c237 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Fri, 9 Feb 2024 15:33:39 +0100
+Subject: [PATCH] Add crontab_domtrans interface
+
+This interface allows a domain to execute crontab and transition to
+crontab_t domain.
+
+Resolves: RHEL-1388
+---
+ policy/modules/contrib/cron.if | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/policy/modules/contrib/cron.if b/policy/modules/contrib/cron.if
+index 80419572c..d5987694d 100644
+--- a/policy/modules/contrib/cron.if
++++ b/policy/modules/contrib/cron.if
+@@ -1079,3 +1079,21 @@ interface(`cron_system_spool_entrypoint',`
+ 	')
+ 	allow $1 system_cron_spool_t:file entrypoint;
+ ')
++
++########################################
++## <summary>
++##	Execute crontab in the crontab domain.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed to transition.
++##	</summary>
++## </param>
++#
++interface(`crontab_domtrans',`
++	gen_require(`
++		type crontab_exec_t, crontab_t;
++	')
++
++	domtrans_pattern($1, crontab_exec_t, crontab_t)
++')
+-- 
+2.43.0
+

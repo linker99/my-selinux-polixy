@@ -1,0 +1,52 @@
+From 40266ea67915c736e19b69155a0bc71c9694caa0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+Date: Thu, 15 Feb 2024 12:32:17 +0100
+Subject: [PATCH] systemd: allow sys_admin capability for systemd_notify_t
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+See [RHEL-25605 - AVCs "sys_admin" when executing systemd-notify from a service unit](https://issues.redhat.com/browse/RHEL-25701).
+
+Reproducer:
+
+1. Create /etc/systemd/system/repro.service with content below
+
+  [Service]
+  Type=notify
+  NotifyAccess=all
+  ExecStart=/bin/sh -c "sleep 3; systemd-notify --ready"
+
+2. Reload systemd and start the service
+
+  # systemctl daemon-reload
+  # systemctl start repro
+
+AVC:
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+type=PROCTITLE msg=audit(02/15/2024 10:55:23.848:260) : proctitle=systemd-notify --ready
+type=SYSCALL msg=audit(02/15/2024 10:55:23.848:260) : arch=x86_64 syscall=sendmsg success=no exit=EPERM(Operation not permitted) a0=0x3 a1=0x7fff3972ed90 a2=MSG_NOSIGNAL a3=0x7fff3972ed14 items=0 ppid=25967 pid=25969 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-notify exe=/usr/bin/systemd-notify subj=system_u:system_r:systemd_notify_t:s0 key=(null)
+type=AVC msg=audit(02/15/2024 10:55:23.848:260) : avc:  denied  { sys_admin } for  pid=25969 comm=systemd-notify capability=sys_admin  scontext=system_u:system_r:systemd_notify_t:s0 tcontext=system_u:system_r:systemd_notify_t:s0 tclass=capability permissive=0
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+
+Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+---
+ policy/modules/system/systemd.te | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index 48f89e5a1..d1b677078 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -793,7 +793,7 @@ optional_policy(`
+ #
+ # systemd_notify local policy
+ #
+-allow systemd_notify_t self:capability chown;
++allow systemd_notify_t self:capability { chown sys_admin };
+ allow systemd_notify_t self:process { fork setfscreate setsockcreate };
+ 
+ allow systemd_notify_t self:fifo_file rw_fifo_file_perms;
+-- 
+2.43.0
+
