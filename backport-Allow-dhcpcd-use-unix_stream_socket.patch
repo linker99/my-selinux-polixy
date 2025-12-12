@@ -1,0 +1,28 @@
+From 40912d06ea8434dc0e4a2b454bcb41dcb459aeae Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Wed, 20 Mar 2024 15:23:14 +0100
+Subject: [PATCH] Allow dhcpcd use unix_stream_socket
+
+The commit addresses the following AVC denial:
+AVC avc:  denied  { connectto } for  pid=769 comm="dhcpcd" path="/run/dhcpcd/eth0-4.unpriv.sock" scontext=system_u:system_r:dhcpc_t:s0 tcontext=system_u:system_r:dhcpc_t:s0 tclass=unix_stream_socket permissive=0
+
+Resolves: rhbz#2270461
+---
+ policy/modules/system/sysnetwork.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/sysnetwork.te b/policy/modules/system/sysnetwork.te
+index abdb3710d..02961b81a 100644
+--- a/policy/modules/system/sysnetwork.te
++++ b/policy/modules/system/sysnetwork.te
+@@ -77,6 +77,7 @@ allow dhcpc_t self:netlink_generic_socket create_socket_perms;
+ allow dhcpc_t self:netlink_route_socket { create_socket_perms nlmsg_read nlmsg_write };
+ allow dhcpc_t self:netlink_kobject_uevent_socket create_socket_perms;
+ allow dhcpc_t self:unix_dgram_socket sendto;
++allow dhcpc_t self:unix_stream_socket connectto;
+ 
+ allow dhcpc_t dhcp_etc_t:dir list_dir_perms;
+ read_lnk_files_pattern(dhcpc_t, dhcp_etc_t, dhcp_etc_t)
+-- 
+2.43.0
+

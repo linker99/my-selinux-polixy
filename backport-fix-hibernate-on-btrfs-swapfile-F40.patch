@@ -1,0 +1,29 @@
+From 7d14b3522e90e617a3af24e126e59b3a4d3ac022 Mon Sep 17 00:00:00 2001
+From: dawg <code@dawg.eu>
+Date: Tue, 9 Apr 2024 07:51:06 +0200
+Subject: [PATCH] fix hibernate on btrfs swapfile (F40)
+
+- https://github.com/systemd/systemd/pull/29382 double-checks the configured resume offset of the swapfile
+- this needs CAP_SYS_ADMIN for [BTRFS_IOC_TREE_SEARCH](https://btrfs.readthedocs.io/en/latest/btrfs-ioctl.html)
+- stopped working in Fedora 40 beta
+---
+ policy/modules/system/systemd.te | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index d516b5e9b..b023d5607 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1595,7 +1595,8 @@ systemd_read_efivarfs(systemd_userdbd_t)
+ # systemd_sleep local policy
+ #
+ 
+-allow systemd_sleep_t self:capability { linux_immutable sys_resource };
++# systemd-sleep wants cap_sys_admin to check btrfs swapfile offset (https://github.com/systemd/systemd/pull/29382)
++allow systemd_sleep_t self:capability { linux_immutable sys_resource sys_admin };
+ # systemd-sleep needs to set timer for suspend-then-hibernate
+ allow systemd_sleep_t self:capability2 wake_alarm;
+ dontaudit systemd_sleep_t self:capability sys_ptrace;
+-- 
+2.43.0
+
