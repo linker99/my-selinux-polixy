@@ -1,0 +1,35 @@
+From 210bb812c1d727318cf8d977b5440437135f02a0 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Mon, 22 Jan 2024 16:30:21 +0100
+Subject: [PATCH] Allow smbd_t to watch user_home_dir_t if
+ samba_enable_home_dirs is on
+
+When samba is allowed to access home directory, it sometimes needs to
+add watch on the whole home directory to respond to watch requests from
+clients (for example from Windows).
+
+Addresses the following denial:
+type=AVC msg=audit(1705933921.682:202): avc:  denied  { watch } for pid=11956 comm="smbd-notifyd" path="/home/test" dev="vda4" ino=912095 scontext=system_u:system_r:smbd_t:s0 tcontext=unconfined_u:object_r:user_home_dir_t:s0 tclass=dir permissive=0
+
+Resolves: RHEL-14735
+---
+ policy/modules/contrib/samba.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/samba.te b/policy/modules/contrib/samba.te
+index 5eed73a50..4587846f2 100644
+--- a/policy/modules/contrib/samba.te
++++ b/policy/modules/contrib/samba.te
+@@ -481,7 +481,9 @@ tunable_policy(`samba_domain_controller',`
+ 
+ tunable_policy(`samba_enable_home_dirs',`
+ 	userdom_manage_user_home_content(smbd_t)
++	userdom_watch_user_home_dirs(smbd_t)
+ 	userdom_manage_user_home_content(winbind_rpcd_t)
++	userdom_watch_user_home_dirs(winbind_rpcd_t)
+ ')
+ 
+ optional_policy(`
+-- 
+2.43.0
+

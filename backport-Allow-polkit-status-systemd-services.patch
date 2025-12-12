@@ -1,0 +1,31 @@
+From c122d7d08781eb9e5d2fb05a5f59a4ad3c6d6c63 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 22 Jan 2024 14:27:26 +0100
+Subject: [PATCH] Allow polkit status systemd services
+
+To track processes, Polkit v124 uses method_get_unit_by_pidfd()
+if available which checks the user-instance user@ service.
+If the method fails, polkit falls back to legacy pid check.
+https://github.com/polkit-org/polkit/commit/82f0924dc0eb23b9df68e88dbaf9e07c81940a5a
+
+The commit addresses the following USER_AVC denial:
+type=USER_AVC msg=audit(1705928748.141:203): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='avc:  denied  { status } for auid=n/a uid=114 gid=114 path="/usr/lib/systemd/system/user@.service" cmdline="/usr/lib/polkit-1/polkitd --no-debug" function="method_get_unit_by_pidfd" scontext=system_u:system_r:policykit_t:s0 tcontext=system_u:object_r:systemd_unit_file_t:s0 tclass=service permissive=0 exe="/usr/lib/systemd/systemd" sauid=0 hostname=? addr=? terminal=?'
+---
+ policy/modules/contrib/policykit.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/policykit.te b/policy/modules/contrib/policykit.te
+index 642630e63..7f3968cf2 100644
+--- a/policy/modules/contrib/policykit.te
++++ b/policy/modules/contrib/policykit.te
+@@ -152,6 +152,7 @@ optional_policy(`
+ 	systemd_read_logind_sessions_files(policykit_t)
+ 	systemd_login_list_pid_dirs(policykit_t)
+ 	systemd_login_read_pid_files(policykit_t)
++	systemd_status_systemd_services(policykit_t)
+ ')
+ 
+ ########################################
+-- 
+2.43.0
+

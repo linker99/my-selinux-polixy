@@ -1,0 +1,33 @@
+From 656aa7dee84d233c24e0be8f86ba8468bbaa05a4 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Fri, 9 Feb 2024 12:08:24 +0100
+Subject: [PATCH] Transition from sudodomains to crontab_t when executing
+ crontab_exec_t
+
+When confined user executes crontab with sudo (for example to edit the
+crontab of an another user), the crontab would stay in the sudodomain,
+which is incorrect. This patch add the necessary transition.
+
+Resolves: RHEL-1388
+---
+ policy/modules/admin/sudo.if | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/admin/sudo.if b/policy/modules/admin/sudo.if
+index 43fb688df..fb4b52cbe 100644
+--- a/policy/modules/admin/sudo.if
++++ b/policy/modules/admin/sudo.if
+@@ -117,6 +117,10 @@ template(`sudo_role_template',`
+ 	optional_policy(`
+ 		usermanage_domtrans_passwd($1_sudo_t)
+ 	')
++
++	optional_policy(`
++		crontab_domtrans($1_sudo_t)
++	')
+ ')
+ 
+ ########################################
+-- 
+2.43.0
+

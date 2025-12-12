@@ -1,0 +1,28 @@
+From dc98c54983569572791d0237989110a29ed7faa4 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 8 Apr 2024 13:59:50 +0200
+Subject: [PATCH] Allow keyutils-dns-resolver connect to the system log service
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1712345086.525:270): avc:  denied  { read } for  pid=5751 comm="key.dns_resolve" name="log" dev="devtmpfs" ino=198 scontext=system_u:system_r:keyutils_dns_resolver_t:s0 tcontext=system_u:object_r:devlog_t:s0 tclass=lnk_file permissive=0
+
+Resolves: rhbz#2273707
+---
+ policy/modules/contrib/keyutils.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/contrib/keyutils.te b/policy/modules/contrib/keyutils.te
+index 57917e5e7..e35b30ae4 100644
+--- a/policy/modules/contrib/keyutils.te
++++ b/policy/modules/contrib/keyutils.te
+@@ -44,3 +44,7 @@ sysnet_read_config(keyutils_dns_resolver_t)
+ optional_policy(`
+ 	avahi_stream_connect(keyutils_dns_resolver_t)
+ ')
++
++optional_policy(`
++	logging_send_syslog_msg(keyutils_dns_resolver_t)
++')
+-- 
+2.43.0
+

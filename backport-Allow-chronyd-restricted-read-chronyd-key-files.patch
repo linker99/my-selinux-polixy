@@ -1,0 +1,29 @@
+From 1c4b591ba635c2dfeb4f0b97046a3d290c3e1bcb Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Tue, 23 Jan 2024 17:15:41 +0100
+Subject: [PATCH] Allow chronyd-restricted read chronyd key files
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1706021857.079:1326): avc:  denied  { read } for  pid=25023 comm="chronyd" name="chrony.keys" dev="xvda4" ino=17299976 scontext=system_u:system_r:chronyd_restricted_t:s0 tcontext=system_u:object_r:chronyd_keys_t:s0 tclass=file permissive=0
+
+Resolves: RHEL-18219
+---
+ policy/modules/contrib/chronyd.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/chronyd.te b/policy/modules/contrib/chronyd.te
+index 232849cbf..c5dfdffec 100644
+--- a/policy/modules/contrib/chronyd.te
++++ b/policy/modules/contrib/chronyd.te
+@@ -208,6 +208,8 @@ allow chronyd_restricted_t self:tcp_socket create_stream_socket_perms;
+ allow chronyd_restricted_t self:udp_socket create_socket_perms;
+ allow chronyd_restricted_t self:unix_dgram_socket create_socket_perms;
+ 
++allow chronyd_restricted_t chronyd_keys_t:file read_file_perms;
++
+ manage_files_pattern(chronyd_restricted_t, chronyd_var_lib_t, chronyd_var_lib_t)
+ 
+ allow chronyd_restricted_t chronyd_var_log_t:dir getattr_dir_perms;
+-- 
+2.43.0
+
