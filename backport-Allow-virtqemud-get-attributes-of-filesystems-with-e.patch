@@ -1,0 +1,29 @@
+From 1f6c3093b7fdd569e45a8ae4dbd009a2b1d389f0 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 3 May 2024 16:57:10 +0200
+Subject: [PATCH] Allow virtqemud get attributes of filesystems with extended
+ attributes
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1711545603.763:248): avc:  denied  { getattr } for  pid=3395 comm="rpc-virtqemud" name="/" dev="dm-0" ino=256 scontext=system_u:system_r:virtqemud_t:s0 tcontext=system_u:object_r:fs_t:s0 tclass=filesystem permissive=1
+
+Resolves: rhbz#2271831
+---
+ policy/modules/contrib/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index b0407c204..3f12125bd 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2110,6 +2110,7 @@ files_read_all_symlinks(virtqemud_t)
+ fs_getattr_cgroup(virtqemud_t)
+ fs_getattr_hugetlbfs(virtqemud_t)
+ fs_getattr_nfs(virtqemud_t)
++fs_getattr_xattr_fs(virtqemud_t)
+ fs_delete_tmpfs_files(virtqemud_t)
+ fs_manage_hugetlbfs_dirs(virtqemud_t)
+ fs_manage_cgroup_dirs(virtqemud_t)
+-- 
+2.43.0
+
