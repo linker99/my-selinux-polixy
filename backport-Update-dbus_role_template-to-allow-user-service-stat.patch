@@ -1,0 +1,30 @@
+From 5ecdef001490a956f7f5cfa5d177b4062d205c64 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 5 Feb 2024 14:45:41 +0100
+Subject: [PATCH] Update dbus_role_template() to allow user service status
+
+Update dbus_role_template() so that the user dbusd type (e.g. staff_dbusd_t)
+is allowed to status user unit type (e.g. staff_t).
+
+The commit addresses the following AVC denial:
+Feb 05 13:38:08 fedora systemd[11867]: selinux: avc:  denied  { status } for auid=1001 uid=1001 gid=1001 cmdline="/usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user" function="reply_unit_path" scontext=staff_u:staff_r:staff_dbusd_t:s0-s0:c0.c1023 tcontext=staff_u:staff_r:staff_t:s0-s0:c0.c1023 tclass=system permissive=0
+---
+ policy/modules/contrib/dbus.if | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/policy/modules/contrib/dbus.if b/policy/modules/contrib/dbus.if
+index 48f9a8481..ba78957af 100644
+--- a/policy/modules/contrib/dbus.if
++++ b/policy/modules/contrib/dbus.if
+@@ -97,7 +97,7 @@ template(`dbus_role_template',`
+     allow $3 $1_dbusd_t:process { noatsecure rlimitinh siginh };
+     allow $1_dbusd_t $3:dbus send_msg;
+     allow $3 $1_dbusd_t:dbus send_msg;
+-    allow $1_dbusd_t $3:system { start reload };
++    allow $1_dbusd_t $3:system { reload start status };
+     allow $1_dbusd_t session_dbusd_tmp_t:service { start stop };
+     allow $3 session_dbusd_tmp_t:dir manage_dir_perms;
+     allow $3 session_dbusd_tmp_t:file manage_file_perms;
+-- 
+2.43.0
+

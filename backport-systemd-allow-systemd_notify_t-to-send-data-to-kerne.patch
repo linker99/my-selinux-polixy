@@ -1,0 +1,63 @@
+From 6fad839829ec97fc59013e21f8380f3658b772ec Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+Date: Thu, 15 Feb 2024 12:53:16 +0100
+Subject: [PATCH] systemd: allow systemd_notify_t to send data to kernel_t
+ datagram sockets
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This is required because of systemd's notify socket is created while in
+the initramfs, hence as kernel_t.
+Once SELinux permits relabeling socket objects created before the policy
+is loaded, this should be removed and systemd fixed to relabel the
+socket appropriately.
+Tracked by [systemd PR](https://github.com/systemd/systemd/pull/31336).
+
+Reproducer:
+
+1. Create /etc/systemd/system/repro.service with content below
+
+  [Service]
+  Type=notify
+  NotifyAccess=all
+  ExecStart=/bin/sh -c "sleep 3; systemd-notify --ready"
+
+2. Reload systemd and start the service
+
+  # systemctl daemon-reload
+  # systemctl start repro
+
+AVC:
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+type=PROCTITLE msg=audit(02/14/2024 14:52:56.813:249) : proctitle=systemd-notify --ready
+type=SYSCALL msg=audit(02/14/2024 14:52:56.813:249) : arch=x86_64 syscall=sendmsg success=no exit=EACCES(Permission denied) a0=0x3 a1=0x7ffe64bf5410 a2=MSG_NOSIGNAL a3=0x7ffe64bf5394 items=0 ppid=1798 pid=1802 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=systemd-notify exe=/usr/bin/systemd-notify subj=system_u:system_r:systemd_notify_t:s0 key=(null)
+type=AVC msg=audit(02/14/2024 14:52:56.813:249) : avc:  denied  { sendto } for  pid=1802 comm=systemd-notify path=/run/systemd/notify scontext=system_u:system_r:systemd_notify_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=unix_dgram_socket permissive=0
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+
+Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+---
+ policy/modules/system/systemd.te | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index d521b5bfd..48f89e5a1 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -800,6 +800,13 @@ allow systemd_notify_t self:fifo_file rw_fifo_file_perms;
+ allow systemd_notify_t self:unix_stream_socket create_stream_socket_perms;
+ allow systemd_notify_t self:unix_dgram_socket create_socket_perms;
+ 
++# FIXME: this is required because of systemd's notify socket is created while
++# in the initramfs, hence as kernel_t. Once SELinux permits relabeling socket
++# objects created before the policy is loaded, this should be removed and
++# systemd fixed to relabel the socket appropriately.
++# Tracked by [systemd PR](https://github.com/systemd/systemd/pull/31336).
++allow systemd_notify_t kernel_t:unix_dgram_socket sendto;
++
+ dev_write_kmsg(systemd_notify_t)
+ 
+ domain_use_interactive_fds(systemd_notify_t)
+-- 
+2.43.0
+

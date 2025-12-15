@@ -1,0 +1,38 @@
+From 471437a05d18a759a7d675c29b42839c1b7d72a4 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 11 Apr 2024 21:27:57 +0200
+Subject: [PATCH] Define transitions for /run/libvirt/common and
+ /run/libvirt/qemu
+
+These particular changes were applied:
+- virtlxcd can create the /run/libvirt/common directory with the correct label
+- virtqemud can create the /run/libvirt/qemu directory with the correct label
+
+Resolves: rhbz#2262587
+---
+ policy/modules/contrib/virt.te | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 9a2f43202..67737d9c9 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -1473,6 +1473,7 @@ manage_files_pattern(virtd_lxc_t, virt_lxc_var_run_t, virt_lxc_var_run_t)
+ manage_sock_files_pattern(virtd_lxc_t, virt_lxc_var_run_t, virt_lxc_var_run_t)
+ files_pid_filetrans(virtd_lxc_t, virt_lxc_var_run_t, { file dir })
+ filetrans_pattern(virtd_lxc_t, virt_var_run_t, virt_lxc_var_run_t, dir, "lxc")
++filetrans_pattern(virtd_lxc_t, virt_var_run_t, virt_common_var_run_t, dir, "common")
+ 
+ manage_dirs_pattern(virtd_lxc_t, container_file_t, container_file_t)
+ manage_files_pattern(virtd_lxc_t, container_file_t, container_file_t)
+@@ -2058,6 +2059,7 @@ files_tmp_filetrans(virtqemud_t, virtqemud_tmp_t, { file dir sock_file})
+ manage_dirs_pattern(virtqemud_t, qemu_var_run_t, qemu_var_run_t)
+ manage_files_pattern(virtqemud_t, qemu_var_run_t, qemu_var_run_t)
+ manage_sock_files_pattern(virtqemud_t, qemu_var_run_t, qemu_var_run_t)
++filetrans_pattern(virtqemud_t, virt_var_run_t, qemu_var_run_t, dir, "qemu")
+ 
+ manage_dirs_pattern(virtqemud_t, svirt_image_t, svirt_image_t)
+ manage_fifo_files_pattern(virtqemud_t, svirt_image_t, svirt_image_t)
+-- 
+2.43.0
+

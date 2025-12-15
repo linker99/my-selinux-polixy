@@ -1,0 +1,31 @@
+From 888c9a4ce611bf97739243cb8da6d24499a2bf83 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Thu, 2 May 2024 13:03:21 +0200
+Subject: [PATCH] Allow virtstoraged execute lvm programs in the lvm domain
+
+The commit addresses the following AVC denial:
+type=AVC msg=audit(1713910708.990:1840): avc:  denied  { unlink } for  pid=40570 comm="lvs" name="V_vm-pool:aux" dev="tmpfs" ino=5836 scontext=system_u:system_r:virtstoraged_t:s0 tcontext=system_u:object_r:lvm_lock_t:s0 tclass=file permissive=1
+
+Resolves: rhbz#2276768
+---
+ policy/modules/contrib/virt.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index c266c71c1..81a416e5c 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2214,6 +2214,10 @@ optional_policy(`
+ 	dnsmasq_filetrans_named_content_fromdir(virtstoraged_t, virtstoraged_var_run_t)
+ ')
+ 
++optional_policy(`
++	lvm_domtrans(virtstoraged_t)
++')
++
+ #######################################
+ #
+ # virtvboxd local policy
+-- 
+2.43.0
+
