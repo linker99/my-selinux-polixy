@@ -1,0 +1,68 @@
+From 2280f1d61922c3827b7b39ead8121531eae683b1 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 4 Mar 2024 16:26:59 +0100
+Subject: [PATCH] Allow sulogin relabel tty1
+
+Permissions to relabel from tty_device_t to user_tty_device_t and
+backwards were allowed for sulogin which is executed e.g. from the
+emergency.target system service.
+
+The commit addresses the following AVC denial:
+Mar 04 14:02:36 localhost audit[661]: AVC avc:  denied  { relabelfrom } for  pid=661 comm="sulogin" name="tty1" dev="devtmpfs" ino=20 scontext=system_u:system_r:sulogin_t:s0-s0:c0.c1023 tcontext=system_u:object_r:tty_device_t:s0 tclass=chr_file permissive=1
+Mar 04 14:02:36 localhost audit[661]: AVC avc:  denied  { relabelto } for  pid=661 comm="sulogin" name="tty1" dev="devtmpfs" ino=20 scontext=system_u:system_r:sulogin_t:s0-s0:c0.c1023 tcontext=unconfined_u:object_r:user_tty_device_t:s0 tclass=chr_file permissive=1
+---
+ policy/modules/system/locallogin.te |  3 +++
+ policy/modules/system/userdomain.if | 19 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/policy/modules/system/locallogin.te b/policy/modules/system/locallogin.te
+index 55dfd74fc..790f5cee9 100644
+--- a/policy/modules/system/locallogin.te
++++ b/policy/modules/system/locallogin.te
+@@ -257,10 +257,13 @@ logging_send_syslog_msg(sulogin_t)
+ seutil_read_config(sulogin_t)
+ seutil_read_default_contexts(sulogin_t)
+ 
++term_relabel_unallocated_ttys(sulogin_t)
++
+ userdom_use_unpriv_users_fds(sulogin_t)
+ 
+ userdom_search_admin_dir(sulogin_t)
+ userdom_search_user_home_dirs(sulogin_t)
++userdom_relabel_user_ttys(sulogin_t)
+ userdom_use_user_ptys(sulogin_t)
+ 
+ term_use_console(sulogin_t)
+diff --git a/policy/modules/system/userdomain.if b/policy/modules/system/userdomain.if
+index 937915bbe..c3d0b0a98 100644
+--- a/policy/modules/system/userdomain.if
++++ b/policy/modules/system/userdomain.if
+@@ -4728,6 +4728,25 @@ interface(`userdom_dontaudit_use_user_ttys',`
+ 	dontaudit $1 user_tty_device_t:chr_file rw_inherited_file_perms;
+ ')
+ 
++#######################################
++## <summary>
++##	Relabel from and to user ttys.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`userdom_relabel_user_ttys',`
++	gen_require(`
++		type user_tty_device_t;
++	')
++
++	dev_list_all_dev_nodes($1)
++	allow $1 user_tty_device_t:chr_file relabel_chr_file_perms;
++')
++
+ ########################################
+ ## <summary>
+ ##	Read the process state of all user domains.
+-- 
+2.43.0
+

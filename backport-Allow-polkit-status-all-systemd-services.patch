@@ -1,0 +1,48 @@
+From 72ce5db32d5cf0ceb9a63e1a1022ebd3a17c594c Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 5 Feb 2024 14:34:47 +0100
+Subject: [PATCH] Allow polkit status all systemd services
+
+With the c122d7d08 ("Allow polkit status systemd services") commit,
+polkit was allowed to status systemd services with the unspecific
+systemd_unit_file_t type. It turns out polkit actually needs access to
+all unit files to be able to pair every process requesting an
+authorization with a particular systemd unit using the "GetUnitByPIDFD"
+method:
+
+  result = g_dbus_connection_call_with_unix_fd_list_sync (connection,
+        "org.freedesktop.systemd1",         /* name */
+        "/org/freedesktop/systemd1",        /* object path */
+        "org.freedesktop.systemd1.Manager", /* interface name */
+        "GetUnitByPIDFD",                   /* method */
+        g_variant_new ("(h)", fd_id),
+        G_VARIANT_TYPE ("(osay)"),
+        G_DBUS_CALL_FLAGS_NONE,
+        -1,
+        fd_list,
+        NULL,
+        NULL,
+        &error);
+
+The commit addresses the following USER_AVC denial:
+type=USER_AVC msg=audit(02/01/2024 00:24:13.131:21233) : pid=1 uid=root auid=unset ses=unset subj=system_u:system_r:init_t:s0 msg='avc:  denied  { status } for auid=unset uid=root gid=polkitd path=/usr/lib/systemd/system/systemd-networkd.service cmdline="/usr/lib/polkit-1/polkitd --no-debug" function="method_get_unit_by_pidfd" scontext=system_u:system_r:policykit_t:s0 tcontext=system_u:object_r:systemd_networkd_unit_file_t:s0 tclass=service permissive=0 exe=/usr/lib/systemd/systemd sauid=root hostname=? addr=? terminal=?'
+---
+ policy/modules/contrib/policykit.te | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/policy/modules/contrib/policykit.te b/policy/modules/contrib/policykit.te
+index 7f3968cf2..b7c49ccad 100644
+--- a/policy/modules/contrib/policykit.te
++++ b/policy/modules/contrib/policykit.te
+@@ -152,7 +152,7 @@ optional_policy(`
+ 	systemd_read_logind_sessions_files(policykit_t)
+ 	systemd_login_list_pid_dirs(policykit_t)
+ 	systemd_login_read_pid_files(policykit_t)
+-	systemd_status_systemd_services(policykit_t)
++	systemd_status_all_unit_files(policykit_t)
+ ')
+ 
+ ########################################
+-- 
+2.43.0
+

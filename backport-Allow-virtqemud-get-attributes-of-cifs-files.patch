@@ -1,0 +1,28 @@
+From e9edc9950b22da858dcb17d9753164a398b742e9 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Fri, 3 May 2024 17:05:25 +0200
+Subject: [PATCH] Allow virtqemud get attributes of cifs files
+
+The commit addresses the following AVC denial:
+Apr 23 16:40:36 xps13a.happyassassin.net audit[6908]: AVC avc:  denied  { getattr } for  pid=6908 comm="rpc-virtqemud" name="/" dev="cifs" ino=137234957 scontext=system_u:system_r:virtqemud_t:s0 tcontext=system_u:object_r:cifs_t:s0 tclass=filesystem permissive=1
+
+Resolves: rhbz#2274414
+---
+ policy/modules/contrib/virt.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/virt.te b/policy/modules/contrib/virt.te
+index 3f12125bd..061476471 100644
+--- a/policy/modules/contrib/virt.te
++++ b/policy/modules/contrib/virt.te
+@@ -2108,6 +2108,7 @@ files_mounton_non_security(virtqemud_t)
+ files_read_all_symlinks(virtqemud_t)
+ 
+ fs_getattr_cgroup(virtqemud_t)
++fs_getattr_cifs(virtqemud_t)
+ fs_getattr_hugetlbfs(virtqemud_t)
+ fs_getattr_nfs(virtqemud_t)
+ fs_getattr_tmpfs(virtqemud_t)
+-- 
+2.43.0
+
