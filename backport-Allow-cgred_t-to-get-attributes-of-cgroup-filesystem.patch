@@ -1,0 +1,28 @@
+From d2f6c78e8342a07282ed0c9c8f047337bd3f4f07 Mon Sep 17 00:00:00 2001
+From: Naoki Tanaka <naoki.tanaka@oracle.com>
+Date: Sat, 9 Mar 2024 00:10:29 +0000
+Subject: [PATCH] Allow cgred_t to get attributes of cgroup filesystems
+
+Need to allow cgred_t to get attributes of cgroup filesystems
+as libcgroup package adds support for systemd.
+
+Signed-off-by: Naoki Tanaka <naoki.tanaka@oracle.com>
+---
+ policy/modules/contrib/cgroup.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/cgroup.te b/policy/modules/contrib/cgroup.te
+index b04669b2a..aca4a02ec 100644
+--- a/policy/modules/contrib/cgroup.te
++++ b/policy/modules/contrib/cgroup.te
+@@ -105,6 +105,7 @@ files_getattr_all_files(cgred_t)
+ files_getattr_all_sockets(cgred_t)
+ files_read_all_symlinks(cgred_t)
+ 
++fs_getattr_cgroup(cgred_t)
+ fs_manage_cgroup_dirs(cgred_t)
+ fs_manage_cgroup_files(cgred_t)
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,31 @@
+From 5c1c6248da111065d56c8bd7e7e1447134d5c527 Mon Sep 17 00:00:00 2001
+From: Juraj Marcin <jmarcin@redhat.com>
+Date: Mon, 22 Jan 2024 16:00:18 +0100
+Subject: [PATCH] Allow conntrackd_t to use bpf capability2
+
+When conntrackd filters packets using kernelspace filter, it needs the
+capability to do so efficiently.
+
+Addresses following AVC denials:
+type=AVC msg=audit(01/22/2024 12:46:49.999:248) : avc:  denied  { bpf } for  pid=1927 comm=conntrackd capability=bpf  scontext=system_u:system_r:conntrackd_t:s0 tcontext=system_u:system_r:conntrackd_t:s0 tclass=capability2 permissive=0
+
+Resolves: RHEL-22277
+---
+ policy/modules/contrib/conntrackd.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/contrib/conntrackd.te b/policy/modules/contrib/conntrackd.te
+index 5093ed600..06ae69f84 100644
+--- a/policy/modules/contrib/conntrackd.te
++++ b/policy/modules/contrib/conntrackd.te
+@@ -34,6 +34,7 @@ files_lock_file(conntrackd_var_lock_t)
+ #
+ 
+ allow conntrackd_t self:capability { sys_nice net_admin };
++allow conntrackd_t self:capability2 { bpf };
+ allow conntrackd_t self:netlink_route_socket rw_netlink_socket_perms;
+ allow conntrackd_t self:netlink_netfilter_socket create_socket_perms;
+ allow conntrackd_t self:udp_socket create_socket_perms;
+-- 
+2.43.0
+

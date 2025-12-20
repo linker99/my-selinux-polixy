@@ -1,0 +1,42 @@
+From 95ac1bb0e4d0d6d0a339528ab32d4d99e5a95e23 Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 12 Feb 2024 17:38:22 +0100
+Subject: [PATCH] Allow plymouthd log during shutdown
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(01/02/2024 10:27:30.470:537) : proctitle=/usr/sbin/plymouthd --mode=reboot --attach-to-session
+type=PATH msg=audit(01/02/2024 10:27:30.470:537) : item=0 name=/dev/kmsg inode=10 dev=00:05 mode=character,644 ouid=root ogid=root rdev=01:0b obj=system_u:object_r:kmsg_device_t:s0 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0
+type=SYSCALL msg=audit(01/02/2024 10:27:30.470:537) : arch=x86_64 syscall=openat success=yes exit=9 a0=AT_FDCWD a1=0x7f20c822f50a a2=O_RDWR|O_NONBLOCK a3=0x0 items=1 ppid=22623 pid=22627 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=plymouthd exe=/usr/sbin/plymouthd subj=system_u:system_r:plymouthd_t:s0 key=(null)
+type=AVC msg=audit(01/02/2024 10:27:30.470:537) : avc:  denied  { syslog_read } for  pid=22627 comm=plymouthd scontext=system_u:system_r:plymouthd_t:s0 tcontext=system_u:system_r:kernel_t:s0 tclass=system permissive=1
+type=AVC msg=audit(01/02/2024 10:27:30.470:537) : avc:  denied  { open } for  pid=22627 comm=plymouthd path=/dev/kmsg dev="devtmpfs" ino=10 scontext=system_u:system_r:plymouthd_t:s0 tcontext=system_u:object_r:kmsg_device_t:s0 tclass=chr_file permissive=1
+type=AVC msg=audit(01/02/2024 10:27:30.470:537) : avc:  denied  { read write } for  pid=22627 comm=plymouthd name=kmsg dev="devtmpfs" ino=10 scontext=system_u:system_r:plymouthd_t:s0 tcontext=system_u:object_r:kmsg_device_t:s0 tclass=chr_file permissive=1
+
+Resolves: rhbz#2256442
+---
+ policy/modules/contrib/plymouthd.te | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/policy/modules/contrib/plymouthd.te b/policy/modules/contrib/plymouthd.te
+index 08c7d278f..63bdff4c6 100644
+--- a/policy/modules/contrib/plymouthd.te
++++ b/policy/modules/contrib/plymouthd.te
+@@ -57,6 +57,7 @@ manage_dirs_pattern(plymouthd_t, plymouthd_var_run_t, plymouthd_var_run_t)
+ manage_files_pattern(plymouthd_t, plymouthd_var_run_t, plymouthd_var_run_t)
+ files_pid_filetrans(plymouthd_t, plymouthd_var_run_t, { file dir })
+ 
++kernel_read_ring_buffer(plymouthd_t)
+ kernel_read_system_state(plymouthd_t)
+ kernel_request_load_module(plymouthd_t)
+ kernel_change_ring_buffer_level(plymouthd_t)
+@@ -68,6 +69,8 @@ dev_read_sysfs(plymouthd_t)
+ dev_read_framebuffer(plymouthd_t)
+ dev_write_framebuffer(plymouthd_t)
+ dev_map_framebuffer(plymouthd_t)
++dev_read_kmsg(plymouthd_t)
++dev_write_kmsg(plymouthd_t)
+ dev_rw_xserver_misc(plymouthd_t)
+ 
+ domain_use_interactive_fds(plymouthd_t)
+-- 
+2.43.0
+

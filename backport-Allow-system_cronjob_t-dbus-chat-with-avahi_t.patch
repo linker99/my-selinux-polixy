@@ -1,0 +1,31 @@
+From ffde9842e384c461715e3d1bc1ab6cda40e52efc Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 13 May 2024 17:19:24 +0200
+Subject: [PATCH] Allow system_cronjob_t dbus chat with avahi_t
+
+The commit addresses the following USER_AVC denial:
+type=USER_AVC msg=audit(04/10/2024 03:09:01.517:310) : pid=553 uid=dbus auid=unset ses=unset subj=system_u:system_r:system_dbusd_t:s0-s0:c0.c1023 msg='avc:  denied  { send_msg } for  scontext=system_u:system_r:avahi_t:s0 tcontext=system_u:system_r:system_cronjob_t:s0-s0:c0.c1023 tclass=dbus permissive=1 exe=/usr/bin/dbus-broker sauid=dbus hostname=? addr=? terminal=?'
+
+Resolves: RHEL-32290
+---
+ policy/modules/contrib/cron.te | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/policy/modules/contrib/cron.te b/policy/modules/contrib/cron.te
+index 91da141fc..20eac0207 100644
+--- a/policy/modules/contrib/cron.te
++++ b/policy/modules/contrib/cron.te
+@@ -573,6 +573,10 @@ optional_policy(`
+ 	apache_delete_cache_files(system_cronjob_t)
+ ')
+ 
++optional_policy(`
++	avahi_dbus_chat(system_cronjob_t)
++')
++
+ optional_policy(`
+ 	bind_read_config(system_cronjob_t)
+ ')
+-- 
+2.43.0
+
