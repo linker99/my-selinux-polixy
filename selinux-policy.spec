@@ -761,7 +761,7 @@ exit 0
 
 %changelog
 * Mon Aug 18 2025 fuanan <fuanan3@h-partners.com> - 40.7-9
-- backport upstream patches to add some interface for NM
+- backport upstream patches to add some interface for NM.
 
 * Tue Mar 04 2025 Linux_zhang <zhangruifang@h-partners.com> - 40.7-8
 - add more avc(eg:create link unlink) for haveged 
