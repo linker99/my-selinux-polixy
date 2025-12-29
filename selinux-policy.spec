@@ -5,14 +5,14 @@
 %define BUILD_TARGETED 1
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
-%define POLICYVER 33
+%define POLICYVER 35
 %define POLICYCOREUTILSVER 3.4
 %define CHECKPOLICYVER 3.2
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 9
+Release: 11
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -137,7 +137,10 @@ touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local \
 touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local.bin \
 cp %{SOURCE23} %{buildroot}%{_sysconfdir}/selinux/%1 \
 rm -f %{buildroot}%{_datadir}/selinux/%1/*pp*  \
+echo "-----------gengqihu-test-start---------------"
+ls -l %{buildroot}%{_sysconfdir}/selinux/%1/policy/
 %{_bindir}/sha512sum %{buildroot}%{_sysconfdir}/selinux/%1/policy/policy.%{POLICYVER} | cut -d' ' -f 1 > %{buildroot}%{_sysconfdir}/selinux/%1/.policy.sha512; \
+echo "-----------gengqihu-test-end---------------"
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/contexts/netfilter_contexts  \
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/modules/active/policy.kern \
 rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
