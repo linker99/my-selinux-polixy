@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 9
+Release: 90
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -137,7 +137,8 @@ touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local \
 touch %{buildroot}%{_sysconfdir}/selinux/%1/contexts/files/file_contexts.local.bin \
 cp %{SOURCE23} %{buildroot}%{_sysconfdir}/selinux/%1 \
 rm -f %{buildroot}%{_datadir}/selinux/%1/*pp*  \
-%{_bindir}/sha512sum %{buildroot}%{_sysconfdir}/selinux/%1/policy/policy.%{POLICYVER} | cut -d' ' -f 1 > %{buildroot}%{_sysconfdir}/selinux/%1/.policy.sha512; \
+PPOLICYVER=$(sestatus -v | grep "Max kernel policy version" | awk '{print $NF}') \
+%{_bindir}/sha512sum %{buildroot}%{_sysconfdir}/selinux/%1/policy/policy.${PPOLICYVER} | cut -d' ' -f 1 > %{buildroot}%{_sysconfdir}/selinux/%1/.policy.sha512; \
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/contexts/netfilter_contexts  \
 rm -rf %{buildroot}%{_sysconfdir}/selinux/%1/modules/active/policy.kern \
 rm -f %{buildroot}%{_sharedstatedir}/selinux/%1/active/*.linked \
@@ -318,6 +319,9 @@ end
 %build
 
 %prep 
+checkpolicy -V
+#PPOLICYVER=$(sestatus -v | grep "Max kernel policy version" | awk '{print $NF}')
+#echo ${PPOLICYVER}
 %setup -n %{name}-%{version} -q
 tar -C policy/modules/contrib -xf %{SOURCE35}
 
