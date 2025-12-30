@@ -5,14 +5,14 @@
 %define BUILD_TARGETED 1
 %define BUILD_MINIMUM 1
 %define BUILD_MLS 1
-%define POLICYVER 33
+%define POLICYVER %(checkpolicy -V | awk '{print $1}')
 %define POLICYCOREUTILSVER 3.4
 %define CHECKPOLICYVER 3.2
 
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 40.7
-Release: 9
+Release: 90
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
