@@ -1,0 +1,59 @@
+From 15a394d804cc5912d478f4119399b85435a534be Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 19 Feb 2024 16:42:25 +0100
+Subject: [PATCH] Allow login_userdomain map files in /var
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(02/19/2024 16:12:10.631:242) : proctitle=/usr/libexec/DiscoverNotifier
+type=MMAP msg=audit(02/19/2024 16:12:10.631:242) : fd=16 flags=MAP_PRIVATE
+type=SYSCALL msg=audit(02/19/2024 16:12:10.631:242) : arch=x86_64 syscall=mmap success=no exit=EACCES(Permission denied) a0=0x0 a1=0xc9f9bb a2=PROT_READ a3=MAP_PRIVATE items=0 ppid=1231 pid=1993 auid=user uid=user gid=user euid=user suid=user fsuid=user egid=user sgid=user fsgid=user tty=(none) ses=5 comm=DiscoverNotifie exe=/usr/libexec/DiscoverNotifier subj=user_u:user_r:user_t:s0 key=(null)
+type=AVC msg=audit(02/19/2024 16:12:10.631:242) : avc:  denied  { map } for  pid=1993 comm=DiscoverNotifie path=/var/cache/swcatalog/cache/en-US-os-catalog.xb dev="vda3" ino=761212 scontext=user_u:user_r:user_t:s0 tcontext=unconfined_u:object_r:var_t:s0 tclass=file permissive=0
+---
+ policy/modules/kernel/files.if      | 18 ++++++++++++++++++
+ policy/modules/system/userdomain.te |  1 +
+ 2 files changed, 19 insertions(+)
+
+diff --git a/policy/modules/kernel/files.if b/policy/modules/kernel/files.if
+index 634ba050c..146b2d5aa 100644
+--- a/policy/modules/kernel/files.if
++++ b/policy/modules/kernel/files.if
+@@ -7921,6 +7921,24 @@ interface(`files_read_var_files',`
+ 	read_files_pattern($1, var_t, var_t)
+ ')
+ 
++########################################
++## <summary>
++##	Map and read files in the /var directory.
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed access.
++##	</summary>
++## </param>
++#
++interface(`files_map_read_var_files',`
++	gen_require(`
++		type var_t;
++	')
++
++	mmap_read_files_pattern($1, var_t, var_t)
++')
++
+ ########################################
+ ## <summary>
+ ##	Append files in the /var directory.
+diff --git a/policy/modules/system/userdomain.te b/policy/modules/system/userdomain.te
+index 44350943e..b9c147d03 100644
+--- a/policy/modules/system/userdomain.te
++++ b/policy/modules/system/userdomain.te
+@@ -398,6 +398,7 @@ corecmd_watch_bin_dirs(login_userdomain)
+ dev_watch_generic_dirs(login_userdomain)
+ dev_watch_video_dev(login_userdomain)
+ 
++files_map_read_var_files(login_userdomain)
+ files_map_var_lib_files(login_userdomain)
+ files_read_var_lib_symlinks(login_userdomain)
+ files_watch_etc_dirs(login_userdomain)
+-- 
+2.43.0
+

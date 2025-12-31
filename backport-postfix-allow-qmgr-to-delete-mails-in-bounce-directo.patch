@@ -1,0 +1,51 @@
+From 8f7df9d4ab7cd7687fc8ad34e3ff637fd8955eba Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Renaud=20M=C3=A9trich?= <rmetrich@redhat.com>
+Date: Mon, 25 Mar 2024 14:52:17 +0100
+Subject: [PATCH] postfix: allow qmgr to delete mails in bounce/ directory
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+See [RHEL-30271 - postfix qmgr cannot delete mails in bounce/ directory](https://issues.redhat.com/browse/RHEL-30271).
+
+AVC:
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+... type=PROCTITLE msg=...: proctitle=qmgr-l-tunix-u
+... type=PATH msg=...: item=1 name=bounce/E40A741281B ... obj=system_u:object_r:postfix_spool_bounce_t:s0 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+... type=PATH msg=...: item=0 name=bounce/ ... obj=system_u:object_r:postfix_spool_bounce_t:s0 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+... type=CWD msg=...: cwd=/var/spool/postfix
+... type=SYSCALL msg=...: arch=c000003e syscall=87 success=no exit=-13 ... comm=qmgr exe=/usr/libexec/postfix/qmgr subj=system_u:system_r:postfix_qmgr_t:s0 key=(null)
+... type=AVC msg=...: avc:  denied  { write } for  pid=2012444 comm=qmgr name=bounce ... scontext=system_u:system_r:postfix_qmgr_t:s0 tcontext=system_u:object_r:postfix_spool_bounce_t:s0 tclass=dir permissive=0
+-------- 8< ---------------- 8< ---------------- 8< ---------------- 8< --------
+
+Signed-off-by: Renaud Métrich <rmetrich@redhat.com>
+---
+ policy/modules/contrib/postfix.te | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/policy/modules/contrib/postfix.te b/policy/modules/contrib/postfix.te
+index 36fa0589c..945c9822e 100644
+--- a/policy/modules/contrib/postfix.te
++++ b/policy/modules/contrib/postfix.te
+@@ -632,14 +632,14 @@ manage_files_pattern(postfix_qmgr_t, postfix_spool_t, postfix_spool_t)
+ manage_lnk_files_pattern(postfix_qmgr_t, postfix_spool_t, postfix_spool_t)
+ files_spool_filetrans(postfix_qmgr_t, postfix_spool_t, dir)
+ 
+-allow postfix_qmgr_t postfix_spool_bounce_t:dir list_dir_perms;
+-allow postfix_qmgr_t postfix_spool_bounce_t:file read_file_perms;
+-allow postfix_qmgr_t postfix_spool_bounce_t:lnk_file read_lnk_file_perms;
+-
+ manage_files_pattern(postfix_qmgr_t, postfix_spool_maildrop_t, postfix_spool_maildrop_t)
+ manage_dirs_pattern(postfix_qmgr_t, postfix_spool_maildrop_t, postfix_spool_maildrop_t)
+ allow postfix_qmgr_t postfix_spool_maildrop_t:lnk_file read_lnk_file_perms;
+ 
++manage_dirs_pattern(postfix_qmgr_t, postfix_spool_bounce_t, postfix_spool_bounce_t)
++manage_files_pattern(postfix_qmgr_t, postfix_spool_bounce_t, postfix_spool_bounce_t)
++manage_lnk_files_pattern(postfix_qmgr_t, postfix_spool_bounce_t, postfix_spool_bounce_t)
++
+ corecmd_exec_bin(postfix_qmgr_t)
+ 
+ ########################################
+-- 
+2.43.0
+

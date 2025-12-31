@@ -1,0 +1,28 @@
+From e6e2575cb4007540f4747aa6791c27de28dd413c Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 13 May 2024 10:42:14 +0200
+Subject: [PATCH] Allow staff_t the io_uring sqpoll permission
+
+The commit addresses the following AVC denial:
+type=PROCTITLE msg=audit(10.5.2024 18:11:00.485:871) : proctitle=/opt/app
+type=SYSCALL msg=audit(10.5.2024 18:11:00.485:871) : arch=x86_64 syscall=io_uring_setup success=yes exit=7 a0=0x40 a1=0x7ffe85d540b0 a2=0x53 a3=0x1aa800238600 items=0 ppid=83930 pid=84132 auid=username uid=username gid=username euid=username suid=username fsuid=username egid=username sgid=username fsgid=username tty=(none) ses=3 comm=freetube exe=/opt/FreeTube/freetube subj=staff_u:staff_r:staff_t:s0-s0:c0.c1023 key=(null)
+type=AVC msg=audit(10.5.2024 18:11:00.485:871) : avc:  denied  { sqpoll } for  pid=84132 comm=freetube scontext=staff_u:staff_r:staff_t:s0-s0:c0.c1023 tcontext=staff_u:staff_r:staff_t:s0-s0:c0.c1023 tclass=io_uring permissive=1
+---
+ policy/modules/roles/staff.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/roles/staff.te b/policy/modules/roles/staff.te
+index f7147b819..be10299fa 100644
+--- a/policy/modules/roles/staff.te
++++ b/policy/modules/roles/staff.te
+@@ -23,6 +23,7 @@ gen_tunable(staff_use_svirt, false)
+ #
+ 
+ allow staff_t self:cap_userns { setpcap };
++allow staff_t self:io_uring sqpoll;
+ allow staff_t self:netlink_generic_socket { create_socket_perms };
+ 
+ corenet_ib_access_unlabeled_pkeys(staff_t)
+-- 
+2.43.0
+
