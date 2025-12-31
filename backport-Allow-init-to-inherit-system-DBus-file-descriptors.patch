@@ -1,0 +1,27 @@
+From fdc45d2eec987bdeccd16dd015e024bbdc571dd9 Mon Sep 17 00:00:00 2001
+From: Ondrej Mosnacek <omosnace@redhat.com>
+Date: Thu, 8 Feb 2024 12:50:52 +0100
+Subject: [PATCH] Allow init to inherit system DBus file descriptors
+
+Required by systemd when domain_fd_use is turned off.
+
+Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
+---
+ policy/modules/system/init.te | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/policy/modules/system/init.te b/policy/modules/system/init.te
+index 1bf95a531..312e76d28 100644
+--- a/policy/modules/system/init.te
++++ b/policy/modules/system/init.te
+@@ -805,6 +805,7 @@ optional_policy(`
+     dbus_manage_session_tmp_dirs(init_t)
+ 	dbus_read_pid_sock_files(init_t)
+ 	dbus_watch_pid_sock_files(init_t)
++	dbus_use_system_bus_fds(init_t)
+ 
+ 	optional_policy(`
+ 		devicekit_dbus_chat_power(init_t)
+-- 
+2.43.0
+
