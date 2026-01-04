@@ -1,0 +1,55 @@
+From 6028f0a8fec45f86d211393c37e5c933c1ccd3aa Mon Sep 17 00:00:00 2001
+From: Zdenek Pytela <zpytela@redhat.com>
+Date: Mon, 15 Apr 2024 11:11:12 +0200
+Subject: [PATCH] Allow systemd-timedated get the timemaster service status
+
+Resolves: RHEL-25978
+---
+ policy/modules/contrib/linuxptp.if | 18 ++++++++++++++++++
+ policy/modules/system/systemd.te   |  4 ++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/policy/modules/contrib/linuxptp.if b/policy/modules/contrib/linuxptp.if
+index cddf96b96..ab8cda53a 100644
+--- a/policy/modules/contrib/linuxptp.if
++++ b/policy/modules/contrib/linuxptp.if
+@@ -158,3 +158,21 @@ interface(`phc2sys_rw_shm',`
+ 	read_lnk_files_pattern($1, timemaster_tmpfs_t, timemaster_tmpfs_t)
+ 	fs_search_tmpfs($1)
+ ')
++
++#######################################
++## <summary>
++##	Get timemaster services status
++## </summary>
++## <param name="domain">
++##	<summary>
++##	Domain allowed to transition.
++##	</summary>
++## </param>
++#
++interface(`timemaster_service_status',`
++	gen_require(`
++		type timemaster_unit_file_t;
++	')
++
++	allow $1 timemaster_unit_file_t:service status;
++')
+diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
+index d1b677078..d516b5e9b 100644
+--- a/policy/modules/system/systemd.te
++++ b/policy/modules/system/systemd.te
+@@ -1115,6 +1115,10 @@ optional_policy(`
+ 	policykit_read_reload(systemd_timedated_t)
+ ')
+ 
++optional_policy(`
++	timemaster_service_status(systemd_timedated_t)
++')
++
+ optional_policy(`
+ 	xserver_manage_config(systemd_timedated_t)
+     xserver_read_state_xdm(systemd_timedated_t)
+-- 
+2.43.0
+

@@ -1,0 +1,42 @@
+From 85bbb6d1bc69e84ea2440cff647e426b74f1b40a Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Fri, 23 Feb 2024 12:32:32 +0100
+Subject: [PATCH] policy: support pidfs
+
+pidfds are ported to a tiny in-kernel filesystem that is not mountable
+in userspace. This is comparable to sockfs, pipefs, nsfs, or
+anon_inodefs to name a few examples.
+
+Before pidfs it wasn't possible for selinux to manage them because they
+didn't go through security_file_open(). They now do making it possible
+for selinux to manage them.
+
+pidfds are used in systemd, dbus, LXC, polkit etc. and they currently
+start failing because selinux denies pidfs:
+
+Feb 23 12:09:58 fed1 audit[353]: AVC avc:  denied  { read write open } for  pid=353 comm="systemd-userdbd" path="pidfd:[709]" dev="pidfs" ino=709 scontext=system_u:system_r:systemd_userdbd_t:>
+
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+---
+ policy/modules/kernel/filesystem.te | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/policy/modules/kernel/filesystem.te b/policy/modules/kernel/filesystem.te
+index 7e783399c..f9a561a4a 100644
+--- a/policy/modules/kernel/filesystem.te
++++ b/policy/modules/kernel/filesystem.te
+@@ -169,6 +169,11 @@ type oprofilefs_t;
+ fs_type(oprofilefs_t)
+ genfscon oprofilefs / gen_context(system_u:object_r:oprofilefs_t,s0)
+ 
++type pidfs_t;
++fs_type(pidfs_t)
++files_mountpoint(pidfs_t)
++genfscon pidfs_t / gen_context(system_u:object_r:pidfs_t,s0)
++
+ type pstore_t alias pstorefs_t;
+ fs_type(pstore_t)
+ files_mountpoint(pstore_t)
+-- 
+2.43.0
+
