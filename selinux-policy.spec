@@ -12,7 +12,7 @@
 Summary: SELinux policy configuration
 Name:    selinux-policy
 Version: 3.14.2
-Release: 76
+Release: 77
 License: GPLv2+
 URL:     https://github.com/fedora-selinux/selinux-policy/
 
@@ -112,6 +112,7 @@ Patch6037: backport-iptables.fc-Add-missing-legacy-entries.patch
 Patch6038: backport-iptables.fc-Add-missing-legacy-restore-and-legacy-sa.patch
 Patch6039: backport-Add-file-context-for-.config-Yubico.patch
 Patch6040: backport-Change-transitions-for-.config-Yubico.patch
+Patch6041: backport-Allow-systemd-coredump-the-kill-capability-in-the-user-namespace.patch
 
 BuildArch: noarch
 BuildRequires:  python3 gawk checkpolicy >= %{CHECKPOLICYVER} m4 policycoreutils-devel >= %{POLICYCOREUTILSVER} bzip2 gcc
