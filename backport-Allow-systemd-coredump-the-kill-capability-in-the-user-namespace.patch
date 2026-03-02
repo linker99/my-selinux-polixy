@@ -5,7 +5,9 @@ Subject: [PATCH] Allow systemd-coredump the kill capability in the user
  namespace
 
 The commit addresses the following AVC denial:
-type=AVC msg=audit(1764740444.595:818): avc:  denied  { kill } for  pid=181196 comm="systemd-coredum" capability=5  scontext=system_u:system_r:systemd_coredump_t:s0 tcontext=system_u:system_r:systemd_coredump_t:s0 tclass=cap_userns permissive=1
+type=AVC msg=audit(1764740444.595:818): avc:  denied  { kill } for  pid=181196
+comm="systemd-coredum" capability=5 scontext=system_u:system_r:systemd_coredump_t:s0
+tcontext=system_u:system_r:systemd_coredump_t:s0 tclass=cap_userns permissive=1
 
 Resolves: https://bugzilla.redhat.com/show_bug.cgi?id=2418563
 ---
@@ -16,14 +18,14 @@ diff --git a/policy/modules/system/systemd.te b/policy/modules/system/systemd.te
 index 2cf3be83d0..03756717d6 100644
 --- a/policy/modules/system/systemd.te
 +++ b/policy/modules/system/systemd.te
-@@ -1316,7 +1316,7 @@ systemd_read_efivarfs(systemd_sysctl_t)
- # setpcap - to drop capabilities
- allow systemd_coredump_t self:capability { dac_read_search net_admin setgid setpcap setuid sys_admin sys_chroot sys_ptrace };
- dontaudit systemd_coredump_t self:capability sys_resource;
--allow systemd_coredump_t self:cap_userns { dac_read_search dac_override setgid setuid sys_admin sys_chroot sys_ptrace };
-+allow systemd_coredump_t self:cap_userns { dac_read_search dac_override kill setgid setuid sys_admin sys_chroot sys_ptrace };
+@@ -984,7 +984,7 @@
+ #
+ # systemd_coredump domains
+ #
+-allow systemd_coredump_t self:cap_userns sys_ptrace;
++allow systemd_coredump_t self:cap_userns { sys_ptrace kill };
  
- # To set its capability set
- allow systemd_coredump_t self:process setcap;
+ manage_files_pattern(systemd_coredump_t, systemd_coredump_tmpfs_t, systemd_coredump_tmpfs_t)
+ fs_tmpfs_filetrans(systemd_coredump_t, systemd_coredump_tmpfs_t, file )
 -- 
 1.8.3.1
